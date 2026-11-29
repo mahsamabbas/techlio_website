@@ -1,0 +1,94 @@
+{
+  "slug": "llmops-on-aws-what-running-an-ai-feature-costs-each-month",
+  "title": "LLMOps on AWS: what running an AI feature costs each month",
+  "metaTitle": "LLMOps on AWS: Monthly Cost of Running an AI Feature",
+  "description": "The line items that make up the monthly AWS bill for an AI feature, which ones dominate, and the Amazon Bedrock settings that change the total most.",
+  "category": "Guide",
+  "date": "2026-11-29",
+  "updated": "2026-11-29",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "The monthly bill for an AI feature on AWS has four parts: model tokens, the compute that runs your application, retrieval storage, and logging and monitoring. For most features the token line dominates and scales with usage, while the rest is a fairly flat base. There is no honest single figure, so the useful work is estimating tokens per request and choosing the Bedrock options that fit each workload.",
+  "sections": [
+    {
+      "heading": "The four lines on the bill",
+      "text": "Every AI feature we run on AWS produces the same four kinds of charge.",
+      "bullets": [
+        "Model inference. Amazon Bedrock on-demand pricing is charged per million input tokens and per million output tokens, and the rate depends on the model.",
+        "Application compute. The API, workers and queues that call the model, usually containers or serverless functions.",
+        "Retrieval and data. A vector index or database for RAG, plus the pipeline that keeps it current.",
+        "Operations. Logs, metrics, alarms, guardrail checks and the eval runs that tell you whether quality is holding."
+      ]
+    },
+    {
+      "heading": "Tokens: the line that moves",
+      "text": "Token cost is requests multiplied by tokens per request multiplied by the model's rate. The rate is the part people look up. The tokens per request is the part they get wrong, because a production request carries a system prompt, retrieved documents, tool definitions and conversation history, not only the user's question.\n\nOn the Bedrock price tables we checked, output tokens cost more than input tokens, and reasoning tokens are billed as output. In a test AWS published in November 2026, running Claude Opus 5 at high reasoning effort produced a median of 169% more output tokens than low effort on an agent task.\n\nWe are not quoting per-model rates here because they change often and differ by region. Check the Bedrock pricing page on the day you estimate.",
+      "bullets": []
+    },
+    {
+      "heading": "Four Bedrock settings that change the total",
+      "text": "These are the choices that most affect the token line. All figures are from AWS pages we opened on 29 November 2026.",
+      "bullets": [
+        "Batch inference. AWS prices batch at 50% below on-demand for selected models. Use it for work nobody is waiting on: classification, enrichment, nightly summaries, eval runs.",
+        "Service tier. The pricing page lists Flex at a 50% discount to Standard and Priority at a 75% premium. Flex is not offered on every model. AWS notes that Claude Sonnet 5 and Opus 5 reject Flex requests.",
+        "Prompt caching. For Claude Sonnet 5 and Opus 5, AWS states a cache read costs 0.1 times the input rate, a 5-minute cache write 1.25 times, and a 1-hour write 2 times. Caching pays when a long system prompt or document set repeats across requests. It does not work with batch inference.",
+        "Output limits and reasoning effort. Set a maximum output length that fits the task and the lowest reasoning effort that passes your evals."
+      ]
+    },
+    {
+      "heading": "The flat base: compute, retrieval and logs",
+      "text": "The rest of the bill is easier to predict. Using the US East (N. Virginia) rates in the examples on the AWS Fargate pricing page, one always-on Linux x86 task with 1 vCPU and 2 GB of memory works out to about 35 US dollars for a 30-day month. Fargate bills per second with a one-minute minimum, and you will normally run at least two tasks for availability.\n\nFor retrieval, a managed PostgreSQL database with pgvector is enough for most company-knowledge workloads, and the same database can serve the application.\n\nLogging is the line teams forget. The examples on the CloudWatch pricing page use 0.50 dollars per GB ingested and 0.03 dollars per GB archived per month in N. Virginia, with custom metrics at 0.30 dollars each per month for the first 10,000. Storing every full prompt and response adds up at volume, so sample and set a retention period.",
+      "bullets": []
+    },
+    {
+      "heading": "How to estimate before you build, and track after",
+      "text": "Take 50 to 100 real requests, run them through the candidate model and record input and output tokens. Multiply the average by expected monthly volume and the current rate, then add the flat base. Run the same sample against a smaller model, because routing simple requests to a cheaper model is usually the largest saving available.\n\nAfter launch, tag resources by feature and review the bill monthly. Since October 2026, AWS Cost Explorer and Budgets can break Bedrock spend down by model, model provider, inference type and feature at no extra charge. Set a budget alert on the Bedrock line from the first day.\n\nWe would not recommend Reserved capacity or self-hosted GPU instances for a new feature. Both commit you to spend before you know your real traffic. Start on-demand, measure for a few months, then decide.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is it cheaper to call the model provider directly than to use Bedrock?",
+      "answer": "Not necessarily, and price is rarely the deciding factor. Compare both current price pages. Bedrock keeps billing, access control and logging inside your AWS account, which matters for security reviews."
+    },
+    {
+      "question": "What usually causes a surprise AI bill?",
+      "answer": "Prompts that grow over time, retries and agent loops with no step limit, high reasoning effort left on by default, and full request logging at volume. A budget alert and a per-request cost metric catch all four early."
+    },
+    {
+      "question": "Can you give a typical monthly figure?",
+      "answer": "No, because the token line can differ by orders of magnitude between a low-volume internal tool and a customer-facing feature. A token sample from real requests gives you a figure you can defend."
+    }
+  ],
+  "related": [
+    "cloud-devops",
+    "ai-architecture-sprint",
+    "ai-agents"
+  ],
+  "sources": [
+    {
+      "title": "AWS: Amazon Bedrock Pricing",
+      "url": "https://aws.amazon.com/bedrock/pricing/"
+    },
+    {
+      "title": "AWS Machine Learning Blog: Four Amazon Bedrock inference choices that affect cost",
+      "url": "https://aws.amazon.com/blogs/machine-learning/four-amazon-bedrock-inference-choices-that-affect-cost/"
+    },
+    {
+      "title": "Amazon Bedrock User Guide: Service tiers for optimizing performance and cost",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html"
+    },
+    {
+      "title": "AWS: AWS Fargate Pricing",
+      "url": "https://aws.amazon.com/fargate/pricing/"
+    },
+    {
+      "title": "AWS: Amazon CloudWatch Pricing",
+      "url": "https://aws.amazon.com/cloudwatch/pricing/"
+    },
+    {
+      "title": "AWS: Cost Explorer, Budgets, and Dashboards now support Amazon Bedrock product attributes",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/aws-bedrock-attributes-in-cost-explorer/"
+    }
+  ]
+}
