@@ -1,0 +1,93 @@
+{
+  "slug": "what-is-an-mcp-server-and-does-your-saas-need-one",
+  "title": "What is an MCP server, and does your SaaS product need one?",
+  "metaTitle": "What Is an MCP Server? Does Your SaaS Need One?",
+  "description": "A plain explanation of MCP servers for SaaS founders and CTOs: what one does, when customers will expect it, when to wait, and what a production build involves.",
+  "category": "Explainer",
+  "date": "2026-11-29",
+  "updated": "2026-11-29",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "An MCP server is a service that exposes your product's actions and data to AI assistants through the Model Context Protocol, an open standard, so a customer can use your product from the assistant they already work in. Your SaaS needs one when customers do repeatable work in your product that they would hand to an assistant, and you already have a stable API and permission model. If neither is true yet, fix the API first.",
+  "sections": [
+    {
+      "heading": "What an MCP server is",
+      "text": "The Model Context Protocol is a common interface between AI clients and outside systems. An MCP server publishes a list of tools, each with a name, a description and a typed input schema. An AI client reads that list, decides which tool fits the user's request, calls it and uses the result.\n\nFor a SaaS company the server is usually remote: it runs on your infrastructure, speaks HTTP, and customers connect to it by signing in with their existing account. It sits beside your API, not in place of it.",
+      "bullets": []
+    },
+    {
+      "heading": "How it differs from the API you already have",
+      "text": "A REST API is written for developers who read documentation and write code. An MCP server is written for a model that reads tool descriptions at run time and for a user who never sees the call. That changes the design:",
+      "bullets": [
+        "Fewer, larger tools. A model handles ten well-described tasks better than two hundred endpoints. Design around what the user wants done, not around your database tables.",
+        "Descriptions are part of the product. The model chooses tools from their descriptions, so vague wording produces wrong calls.",
+        "Per-user authorization. Every call runs as the signed-in customer, with exactly the permissions they have in your app.",
+        "Results sized for a model. Return the fields that matter, paginated, instead of full raw records."
+      ]
+    },
+    {
+      "heading": "When your product needs one",
+      "text": "The protocol is no longer experimental. Anthropic reported in July 2026 that MCP SDK downloads had passed 400 million a month and that its connectors directory listed more than 950 MCP servers.\n\nBuild one when these are true:",
+      "bullets": [
+        "Customers ask to use your product from their AI assistant, or already paste data between the two.",
+        "The work in your product is repeatable and multi-step: creating records, pulling reports, setting up campaigns or experiments.",
+        "You have a public API, or at least clean internal services, with a working permission model.",
+        "You would otherwise build separate integrations for several AI clients. One MCP server covers all the clients that support the standard."
+      ]
+    },
+    {
+      "heading": "When to wait",
+      "text": "We would not recommend an MCP server as a shortcut around a missing API. If your business logic lives in controllers and front-end code, the server will be fragile, and the time is better spent on the service layer first.\n\nWait too if your permission model cannot express what a single user may do, or if the main actions in your product are irreversible and have no approval step. An assistant acting for a user will make wrong calls sometimes, and the product has to be safe when it does.",
+      "bullets": []
+    },
+    {
+      "heading": "What a production build involves in late 2026",
+      "text": "The current specification revision is dated 28 July 2026, and it changed how remote servers are run. The protocol core is now stateless: the session handshake and session ID header were removed, so any request can be served by any instance behind an ordinary load balancer. The older HTTP+SSE transport is deprecated in favour of Streamable HTTP. Dynamic client registration is deprecated in favour of client ID metadata documents, and authorization checks were tightened.\n\nIf you are building now, build to this revision. If you shipped a server earlier, plan the migration inside the deprecation window, which the changelog sets at a minimum of twelve months.",
+      "bullets": [
+        "Authorization through your existing identity provider, with scopes that match your roles.",
+        "Input validation on every tool, and confirmation for destructive or billable actions.",
+        "Rate limits and an audit log per user and per tool.",
+        "An eval set of real user requests, so you can measure whether clients pick the right tool after each change.",
+        "Versioning and monitoring, as for any public API."
+      ]
+    },
+    {
+      "heading": "An example from our own work",
+      "text": "Convert.com is an A/B testing and experimentation platform. Its customers wanted to automate their experimentation cycle through AI tooling, which needed a stable MCP server. As part of a wider engagement we built a remote MCP server that lets teams automate that cycle, from hypothesis to analysis, with AI assistants. The fit was good for the reasons above: repeatable multi-step work and customers who asked for it.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is MCP only for Claude?",
+      "answer": "No. It is an open standard, run as a Linux Foundation project, and supported by a growing number of AI clients and developer tools. One server works across the clients that implement it."
+    },
+    {
+      "question": "Is an MCP server a security risk?",
+      "answer": "It is another public entry point, so treat it like one. Each call should run with the signed-in user's permissions, inputs should be validated, high-impact actions should need confirmation, and every call should be logged."
+    },
+    {
+      "question": "Do we need a public API first?",
+      "answer": "Not a published one, but you need clean services with enforced permissions behind the server. If those do not exist, building them is the first stage of the project."
+    }
+  ],
+  "related": [
+    "product-development",
+    "ai-agents",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "Model Context Protocol Blog: The 2026-07-28 Specification",
+      "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+    },
+    {
+      "title": "Model Context Protocol: Specification 2026-07-28 changelog",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+    },
+    {
+      "title": "Claude Blog: Bringing MCP 2026-07-28 to Claude",
+      "url": "https://claude.com/fr/blog/bringing-mcp-2026-07-28-to-claude"
+    }
+  ]
+}
