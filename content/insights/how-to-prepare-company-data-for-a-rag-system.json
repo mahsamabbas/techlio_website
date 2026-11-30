@@ -1,0 +1,96 @@
+{
+  "slug": "how-to-prepare-company-data-for-a-rag-system",
+  "title": "How to prepare company data for a RAG system",
+  "metaTitle": "How to Prepare Company Data for a RAG System",
+  "description": "A practical order of work for getting company documents ready for retrieval-augmented generation: test questions, document audit, chunking, metadata, permissions and freshness.",
+  "category": "Guide",
+  "date": "2026-11-30",
+  "updated": "2026-11-30",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Start from the questions the system must answer, not from every document you own. Choose the small set of sources that answer those questions, remove duplicates and outdated versions, split documents along their own structure, attach metadata and access rules to every chunk, and build a sync that keeps the index current. Write a test set of real questions before you index anything, so each step can be measured.",
+  "sections": [
+    {
+      "heading": "Start with the questions, not the documents",
+      "text": "The most common mistake is to point an indexer at a shared drive and hope. Microsoft's architecture guidance for RAG starts somewhere else: define the business use case first, because that decides which questions the system must answer and which documents can answer them.\n\nSo the first deliverable is a list of real questions, each with the passage that answers it and the correct answer. Pull them from help-desk tickets, FAQs and the people who answer these questions today, and have a subject expert check them. That list becomes your test set for everything that follows.",
+      "bullets": [
+        "Use real questions where you can. Generated questions are a fair supplement, but an expert should review them.",
+        "Include questions your documents cannot answer. The right behaviour there is for the system to say it does not know.",
+        "Review the set from time to time so it still matches the source documents."
+      ]
+    },
+    {
+      "heading": "Audit the documents you plan to use",
+      "text": "Before any parsing, look at what you actually have. A short audit saves weeks of tuning later. Microsoft's guidance suggests keeping at least two sample documents for each format and variation, so every kind of content is tested.",
+      "bullets": [
+        "Formats: PDFs, Word files, slides, HTML pages, scans, audio or video. Each may need its own parser.",
+        "Noise: headers, footers, tables of contents, disclaimers and watermarks. Decide case by case what to strip, because some of it carries useful context.",
+        "Tables, charts and images: decide whether the numbers in them matter. If they do, plain text extraction will not be enough.",
+        "Duplicates and old versions: three copies of a policy, two of them outdated, produce confident wrong answers. Pick one source of truth per topic.",
+        "Security: note which sources need authentication and which users may see which content."
+      ]
+    },
+    {
+      "heading": "Parse and split by structure",
+      "text": "Chunking is how a document is cut into passages for search. Cutting every few hundred words is simple, but it splits tables and separates a rule from its heading. For well-formatted documents, split along headings and sections. Loosely structured content such as emails and meeting notes usually needs splitting by meaning instead.\n\nKeep tables intact, and carry the document title and section heading into each chunk so a passage still makes sense on its own. Then run your test questions and check whether the right passage comes back. There is no universally correct chunk size. The right one is whichever scores best on your own questions.",
+      "bullets": []
+    },
+    {
+      "heading": "Attach metadata and permissions to every chunk",
+      "text": "Each chunk should carry where it came from: source, author, date, version, document type and access level. Capture this at ingestion, because it is hard to add once the index is built, and settle the fields before indexing to avoid re-indexing later.\n\nAccess control needs the most care. If different users may see different content, the permission has to travel with the chunk and be applied as a filter before search runs, so restricted text is never retrieved for the wrong person. A prompt that asks the model to keep something confidential is not a control. Personal data that the use case does not need should be masked before it reaches the index or a log.",
+      "bullets": []
+    },
+    {
+      "heading": "Keep the index current",
+      "text": "Company knowledge changes, and an index that is right on launch day drifts quickly. Plan the sync as part of the build, not as a later phase.",
+      "bullets": [
+        "Sync incrementally: detect new and changed documents, re-chunk and re-embed only those, and remove what was deleted at the source.",
+        "Monitor freshness and alert when the pipeline falls behind.",
+        "Name an owner for each source, so someone is responsible when a document is wrong."
+      ]
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "A few shortcuts look efficient and cost more later.",
+      "bullets": [
+        "Indexing everything. More documents means more near-duplicates and more wrong passages. Start with the sources that answer your test questions and add from there.",
+        "Choosing a vector database before the audit. The store matters far less than what goes into it.",
+        "Tuning chunk sizes without a test set. Without scores you are comparing impressions.",
+        "Building a full data platform first. Many RAG systems start from a small, clean set of sources and grow."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do we need a data warehouse before building a RAG system?",
+      "answer": "Not necessarily. A RAG system over documents can start from a small, clean set of sources. A warehouse becomes useful when answers also depend on structured data such as orders, accounts or usage."
+    },
+    {
+      "question": "What chunk size should we use?",
+      "answer": "There is no single correct size. Split by document structure first, then compare options against your own test questions and keep the one that retrieves the right passage most often."
+    },
+    {
+      "question": "How do we stop the system showing restricted documents?",
+      "answer": "Store the access level with every chunk and filter on it before the search runs, using the identity of the person asking. Do not rely on instructions in the prompt."
+    }
+  ],
+  "related": [
+    "data-engineering",
+    "ai-agents",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "Microsoft Learn: RAG preparation phase (Azure Architecture Center)",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-preparation-phase"
+    },
+    {
+      "title": "Unstructured: RAG Pipeline Best Practices for Enterprise Systems",
+      "url": "https://unstructured.io/insights/rag-pipeline-best-practices-enterprise"
+    },
+    {
+      "title": "TechTarget: How to prepare data for your RAG pipeline",
+      "url": "https://www.techtarget.com/searchenterpriseai/tip/How-to-prepare-data-for-your-RAG-pipeline"
+    }
+  ]
+}
