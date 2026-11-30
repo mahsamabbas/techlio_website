@@ -1,0 +1,98 @@
+{
+  "slug": "self-hosted-n8n-or-n8n-cloud-which-to-choose",
+  "title": "Self-hosted n8n or n8n Cloud: which to choose",
+  "metaTitle": "Self-Hosted n8n vs n8n Cloud: Which to Choose",
+  "description": "How to choose between n8n Cloud and self-hosted n8n: what each costs, what the free Community edition leaves out, and who should run their own instance.",
+  "category": "Comparison",
+  "date": "2026-11-30",
+  "updated": "2026-11-30",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Choose n8n Cloud if nobody on your team will look after a server. It is fully managed, and n8n's own documentation points teams without technical expertise to it. Self-host when data must stay in your own environment, when you need full control of the deployment, or when your execution volume makes the cloud plans poor value. Self-hosting removes the subscription, not the cost: someone still has to patch, back up and monitor it.",
+  "sections": [
+    {
+      "heading": "What actually differs",
+      "text": "It is the same product either way. On n8n Cloud, n8n runs the servers, applies upgrades and keeps the service up. Self-hosted means you deploy n8n on your own infrastructure and look after it yourself.\n\nn8n's documentation is direct about the trade-off. Self-hosting needs technical expertise for installation and configuration, and maintenance is your responsibility. Both options are described as suitable for production use, so this is a decision about who does the operating, not about which version is more serious.",
+      "bullets": []
+    },
+    {
+      "heading": "What n8n Cloud costs and where its limits are",
+      "text": "Cloud pricing is based on monthly workflow executions. An execution is one run of a whole workflow, however many steps it has, which makes long workflows cheaper than on tools that charge per step. Every plan includes unlimited users and workflows.\n\nWhen we checked n8n's pricing page on 30 November 2026, it listed the following with annual billing. Prices and limits change, so check the vendor's current pricing page before you decide.",
+      "bullets": [
+        "Starter: 20 euros a month for 2,500 executions, with 5 concurrent executions and a 5-minute maximum run time per execution.",
+        "Pro: 50 euros a month for 10,000 executions, with a 40-minute maximum run time.",
+        "Execution logs are kept for up to 7 days on Starter and up to 30 days on Pro.",
+        "Data on hosted plans is stored in the EU, on servers in Frankfurt, Germany."
+      ]
+    },
+    {
+      "heading": "What self-hosting really costs",
+      "text": "The self-hosted Community edition is free and, in n8n's words, includes almost the complete feature set. For one owner building workflows it is enough. For a team it has gaps.\n\nThe features in the list below sit in the paid self-hosted Business and Enterprise plans. The pricing page listed Business at 667 euros a month with annual billing, including 40,000 executions, and at the time of writing that plan was offered for self-hosted use only.\n\nThen there is the cost that never appears on a price list: a server and database, backups that have been tested, upgrades, security patches, monitoring, and a person who is responsible when a workflow stops overnight.",
+      "bullets": [
+        "No sharing of workflows or credentials. Only the instance owner and the creator can access them.",
+        "No single sign-on (SAML, OIDC or LDAP).",
+        "No separate environments and no Git version control.",
+        "No external secrets store and no log streaming."
+      ]
+    },
+    {
+      "heading": "When Cloud is the right choice",
+      "text": "",
+      "bullets": [
+        "No one on the team is comfortable running servers, or wants to be.",
+        "Your volume fits inside a Starter or Pro allowance with room to spare.",
+        "Your workflows finish within the plan's run-time limit.",
+        "EU data storage with n8n as the host meets your privacy and contract obligations."
+      ]
+    },
+    {
+      "heading": "When self-hosting is the right choice",
+      "text": "",
+      "bullets": [
+        "Customer, patient or financial data has to stay inside your own cloud account or network.",
+        "Workflows need to reach internal systems that are not exposed to the internet.",
+        "Execution volume is high enough that a server costs less than the plan you would need.",
+        "You have long-running jobs that exceed the cloud run-time limits.",
+        "An engineer or a partner will own upgrades, backups and monitoring."
+      ]
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "Do not self-host only to avoid the subscription. A small business that puts n8n on a low-cost server, with no backups and nobody watching it, has swapped a modest monthly fee for a risk it will only discover on the day something breaks. If automation matters to the business and no one technical will own the instance, use Cloud or pay someone to manage a self-hosted setup.\n\nWe would also not treat either option as the answer to a compliance question. Check where the data goes, including any AI model the workflow calls, before choosing where n8n itself runs.\n\nWhichever you pick, keep the account, the server and the credentials in your company's name, not your builder's.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is self-hosted n8n free?",
+      "answer": "The Community edition has no licence fee and includes most features. You still pay for the server and for the time to maintain it, and team features such as single sign-on, environments and workflow sharing need a paid plan."
+    },
+    {
+      "question": "Where does n8n Cloud store data?",
+      "answer": "According to n8n's pricing page, data on hosted plans is stored in the EU, on servers in Frankfurt, Germany. With self-hosting, the data sits wherever you run n8n."
+    },
+    {
+      "question": "Can we start on Cloud and move to self-hosted later?",
+      "answer": "Yes. Workflows can be exported from one instance and imported into another, and credentials are set up again on the new one. Plan a short period of testing before switching over."
+    }
+  ],
+  "related": [
+    "n8n-ai-automation",
+    "ai-workflow-automation",
+    "cloud-devops"
+  ],
+  "sources": [
+    {
+      "title": "n8n: Plans and Pricing",
+      "url": "https://n8n.io/pricing/"
+    },
+    {
+      "title": "n8n Docs: Choose how to use n8n",
+      "url": "https://docs.n8n.io/get-started/choose-how-to-use-n8n"
+    },
+    {
+      "title": "n8n Docs: Compare editions (Community edition features)",
+      "url": "https://docs.n8n.io/deploy/host-n8n/community-edition-features/"
+    }
+  ]
+}
