@@ -19,6 +19,18 @@ https://techlio.netlify.app/*  https://techlio.co/:splat  301!
 /terms-of-use/                  /terms/                    301
 /career/                        /careers/                  301
 
+# Old industry pages (reported by Search Console on 1 Dec 2026) -> the closest new industry page
+/healthcare/                    /industries/biotech-healthtech/     301
+/wellness-coaching/             /industries/biotech-healthtech/     301
+/fintech/                       /industries/insurtech-fintech/      301
+/media-entertainment/           /industries/media-broadcast/        301
+/software-it/                   /industries/saas-communications/    301
+/saas-it-service-providers/     /industries/saas-communications/    301
+/e-commerce/                    /industries/                        301
+/retail-consumer-goods/         /industries/                        301
+/agriculture-tech/              /industries/                        301
+/food-beverage/                 /industries/                        301
+
 # Technology pages that were renamed
 /technologies/python/            /technologies/python-fastapi/        301
 /technologies/react/             /technologies/react-nextjs/          301
