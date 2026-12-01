@@ -1,0 +1,102 @@
+{
+  "slug": "how-to-automate-order-intake-with-n8n-and-ai",
+  "title": "How to automate order intake with n8n and AI",
+  "metaTitle": "How to Automate Order Intake with n8n and AI",
+  "description": "How an order that arrives by email, WhatsApp or a form becomes a clean record without retyping: the steps in n8n, where AI helps, what to check before anything is saved, and who should build it.",
+  "category": "Guide",
+  "date": "2026-12-01",
+  "updated": "2026-12-01",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Order intake is a good first automation because the work is repetitive and the result is easy to check. In n8n the flow has five parts: capture the message, have an AI step pull out the order fields, check those fields against your products and customers, send anything uncertain to a person, then write the order and confirm it. The AI step is the small part. Most of the work, and most of the value, is in the checks around it.",
+  "sections": [
+    {
+      "heading": "What order intake means here",
+      "text": "An order arrives as free text: an email, a WhatsApp message, a voice note, a PDF purchase order, a web form with a notes box. Someone reads it, works out what the customer wants, and types it into the order sheet, the shop system or the ERP. Then they reply to confirm.\n\nThat retyping is the part to automate. The aim is not to remove people from orders. It is to have the order already filled in when a person looks at it, and to let the plain ones go straight through.",
+      "bullets": []
+    },
+    {
+      "heading": "The five parts of the workflow",
+      "text": "Almost every order intake workflow we build in n8n has the same shape.",
+      "bullets": [
+        "Capture. A trigger starts the workflow when a message arrives: an email trigger, a webhook from your form or shop, or the WhatsApp Business trigger. Attachments are read with a file extraction step, and voice notes are transcribed first.",
+        "Extract. An AI step reads the text and returns named fields: customer, items, quantities, delivery or pickup date, address, notes. n8n's Information Extractor node does this against a schema you define, so the output is the same set of fields every time.",
+        "Check. Ordinary n8n steps, with no AI involved, compare the fields with what you already know. Does the product exist? Is the quantity a sensible number? Is the date in the future? Is this a known customer?",
+        "Review. If anything fails a check, or a required field is missing, the order goes to a person with the original message beside the extracted fields. n8n can send a message to Slack, email or Telegram and wait for an approve or reject before it continues.",
+        "Write and confirm. The approved order is written to the sheet, shop system or ERP, and the customer gets a confirmation that repeats what was understood."
+      ]
+    },
+    {
+      "heading": "Where AI helps and where it should not decide",
+      "text": "AI is good at reading. It copes with spelling mistakes, mixed languages, orders spread across three messages, and a customer who writes \"same as last week but double the rolls\".\n\nIt should not be the step that decides prices, stock or credit. Those come from your systems. Let the AI turn the message into fields, then let fixed rules look up the price and check the stock. If the model is unsure which product a customer meant, the right result is a question to a person, not a guess.",
+      "bullets": []
+    },
+    {
+      "heading": "The checks that matter more than the prompt",
+      "text": "When an intake workflow goes wrong, it is rarely because the model misread a sentence. It is usually one of these.",
+      "bullets": [
+        "Duplicates. The same email is processed twice, or a customer sends the order by email and by WhatsApp. Give every order a key, such as message ID or customer plus date plus items, and check it before writing.",
+        "Silent failures. A step times out and the order is simply lost. Set an error workflow in n8n so every failed run alerts someone and the original message is kept.",
+        "Product matching. \"The blue one\" has to become a product code. Match against your real product list and send close calls to review.",
+        "Changes and cancellations. A reply that says \"make it 20 instead\" is an edit to an existing order, not a new one. Decide how these are handled before launch.",
+        "No record. Keep the original message, the extracted fields and who approved it. When a customer disputes an order, you need all three."
+      ]
+    },
+    {
+      "heading": "What we learned building AI order intake for 9,000+ stations",
+      "text": "Since 2019 we have worked on vCreative, the workflow platform radio and TV stations use between selling an ad and getting it on air. Sales and production staff used to type long production orders by hand. We built an AI intake workspace into the product: staff type or dictate the order, and the form is filled in for them to check.\n\nThat intake is built into vCreative's own software, not in n8n, but three lessons carry over to any tool. First, people accepted it because the AI fills a form they already know and they stay in charge of submitting it. Second, voice mattered more than we expected; many orders start as someone talking. Third, safeguards around what goes into and comes out of the model had to be there from the first version, not added later.",
+      "bullets": []
+    },
+    {
+      "heading": "Who can build this",
+      "text": "A capable n8n freelancer can build the capture and extract steps in a few days, and for a low-volume order sheet that may be enough.\n\nBring in a team when orders carry money or stock, when the workflow writes into an ERP or shop system, or when nobody in the business wants to be the one who watches it. Whoever builds it, ask to see how a failed step, a duplicate and a changed order are handled, and make sure the workflow runs in an n8n account you own.",
+      "bullets": []
+    },
+    {
+      "heading": "A sensible first version",
+      "text": "Start with one channel and review every order. For the first few weeks the workflow fills in the order and a person approves each one. Count how often they change something and what they change.\n\nWhen a type of order goes through unchanged almost every time, let that type skip review. Add the second channel after the first is steady. This is slower than switching everything on at once, and it is how you find out what your customers really send before it reaches your order book.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can n8n read orders from PDF purchase orders and photos?",
+      "answer": "Yes. Text PDFs are read with a file extraction step. Scans and photos need an OCR step or a model that accepts images. Test with your customers' real documents, because layout varies a lot between senders."
+    },
+    {
+      "question": "How accurate is AI at reading orders?",
+      "answer": "It depends on your messages and your product list, so measure it on your own orders instead of trusting a general figure. Run a few weeks of real past orders through the workflow and compare the result with what your team entered."
+    },
+    {
+      "question": "Does every order need a person to approve it?",
+      "answer": "At the start, yes. Later, only the ones that fail a check, are unusually large, or come from a new customer. The rules for what skips review should be written down and agreed by whoever owns the orders."
+    },
+    {
+      "question": "Can it write orders into our ERP or shop system?",
+      "answer": "If the system has an API or accepts imports, usually yes. n8n has ready-made connections for many tools and a general HTTP step for the rest. Older systems with no API need a different approach and should be looked at before a quote is given."
+    }
+  ],
+  "related": [
+    "n8n-ai-automation",
+    "ai-workflow-automation",
+    "ai-agents"
+  ],
+  "sources": [
+    {
+      "title": "n8n Docs: Information Extractor node",
+      "url": "https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.information-extractor"
+    },
+    {
+      "title": "n8n Docs: Error handling",
+      "url": "https://docs.n8n.io/flow-logic/error-handling/"
+    },
+    {
+      "title": "n8n Docs: Slack approvals (send and wait for response)",
+      "url": "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.slack/approvals"
+    },
+    {
+      "title": "Techlio case study: vCreative",
+      "url": "https://techlio.co/case-studies/vcreative/"
+    }
+  ]
+}

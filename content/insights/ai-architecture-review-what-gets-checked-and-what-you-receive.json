@@ -1,0 +1,93 @@
+{
+  "slug": "ai-architecture-review-what-gets-checked-and-what-you-receive",
+  "title": "AI architecture review: what gets checked and what you receive",
+  "metaTitle": "AI Architecture Review: What Gets Checked, What You Get",
+  "description": "What an AI architecture review covers for a RAG system, agent or LLM feature, the seven areas a reviewer should check, what the written output should contain, and when to ask for one.",
+  "category": "Explainer",
+  "date": "2026-12-01",
+  "updated": "2026-12-01",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "An AI architecture review is a short, independent look at how an AI feature is built or planned: the data it uses, the model calls, how quality is measured, security, cost and operations. You should finish with a written list of findings ranked by risk, a recommendation to proceed, change or stop, and an estimate of the work to fix what matters. It is worth doing before a large build, when a pilot has stalled, or before an enterprise customer or investor asks hard questions.",
+  "sections": [
+    {
+      "heading": "What an AI architecture review is",
+      "text": "It is a review by engineers who did not build the system. They read the code and the design, talk to the people who run it, and test it against real cases. The subject can be a system that already exists, such as a RAG assistant, an agent or an LLM feature inside a product, or a design that has not been built yet.\n\nIt is not a tool that uses AI to review your software architecture. Searches for this phrase return a lot of that. This article is about having people review the architecture of an AI system.",
+      "bullets": []
+    },
+    {
+      "heading": "When it is worth having one",
+      "text": "A review earns its cost at a decision point.",
+      "bullets": [
+        "Before you fund a build that will take months, to check the design and the estimate.",
+        "When a pilot works in a demo and keeps failing with real users or real data.",
+        "When the monthly model bill is growing faster than usage.",
+        "Before a security questionnaire, due diligence or an enterprise sale where the AI feature will be examined.",
+        "When the engineers who built the system have left and nobody is sure how it behaves."
+      ]
+    },
+    {
+      "heading": "The seven areas a reviewer should check",
+      "text": "The details change with the system, but a review that skips any of these is incomplete.",
+      "bullets": [
+        "Problem fit. Is an LLM the right tool for each step, or would a rule, a search or a smaller model do the job more cheaply and predictably?",
+        "Data and retrieval. Where the data comes from, how it is split and indexed, how fresh it is, and whether one customer's data can ever appear in another customer's answer.",
+        "Model use and orchestration. Which models are called and why, how prompts are versioned, what tools an agent can use, and what happens on a timeout or a refusal.",
+        "Evaluation. Whether there is a test set built from real cases, what the scores are, and whether it runs before every release. If quality is judged by trying a few questions by hand, that is the first finding.",
+        "Security and privacy. Prompt injection through documents and user input, what an agent is permitted to do, how personal data is handled, and what is logged.",
+        "Cost and latency. Cost per request and per customer, where the tokens go, what could be cached or routed to a cheaper model, and how response time holds up under load.",
+        "Operations. Monitoring, alerts, how a bad release is rolled back, who is on call, and how hard it would be to change model provider."
+      ]
+    },
+    {
+      "heading": "What you should receive",
+      "text": "Ask to see the format before you agree to the work. A review that ends in a slide deck of general advice is not worth paying for.",
+      "bullets": [
+        "A findings list, ranked by risk, with the evidence for each one: the file, the failing case or the number.",
+        "An architecture diagram of the system as it is, and one as it should be if changes are recommended.",
+        "A plain recommendation: proceed, change course or stop.",
+        "A fix plan with effort estimates and the assumptions behind them.",
+        "The test cases and scripts the reviewers used, so your team can run them again.",
+        "A walkthrough with your engineers, recorded, where they can challenge the findings."
+      ]
+    },
+    {
+      "heading": "What a review needs from you",
+      "text": "Read access to the code and the infrastructure, a sample of real inputs and outputs, and time with the people who know the workflow and the system. A decision-maker should be available at the end, because the point of the review is a decision.\n\nIf the system handles personal or regulated data, agree before the start what the reviewers may see and how it will be handled.",
+      "bullets": []
+    },
+    {
+      "heading": "How to choose a reviewer",
+      "text": "Pick people who have taken AI systems to production, not only assessed them. Ask for an example of a finding from a past review and what was done about it.\n\nBe aware of the incentive. A firm that reviews your system and also sells the rebuild has a reason to find that a rebuild is needed. That applies to us too. The protection is in the output: findings with evidence you can check, and a fix plan written so that your own team or any other firm can carry it out.",
+      "bullets": []
+    },
+    {
+      "heading": "A review or a sprint?",
+      "text": "If the system exists, a review tells you what is wrong with it and what it would take to fix. If nothing is built yet and the question is whether the idea works on your data, a design review can only go so far, and building the riskiest part is the faster way to learn.\n\nThat second case is what our 14-day AI and Architecture Sprint is for: a working prototype on your data, an architecture decision record, an eval baseline and a build estimate. For an existing system, we do the review as part of our AI strategy and readiness work, and for a stalled pilot it is the first step of a rescue.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How long does an AI architecture review take?",
+      "answer": "It depends on the size of the system and how quickly access is arranged. A single feature with one data source is a short piece of work. A platform with several agents and data pipelines takes longer. Ask for a fixed scope and end date before starting."
+    },
+    {
+      "question": "Is it the same as a security audit or penetration test?",
+      "answer": "No. A review covers security alongside quality, cost and operations, and will flag risks such as prompt injection and over-broad agent permissions. It does not replace a formal penetration test or a compliance audit where your customers or regulators require one."
+    },
+    {
+      "question": "Can a system be reviewed before it is built?",
+      "answer": "Yes. A design review checks the proposed architecture, the data plan and the estimate. It cannot tell you how well the system will perform on your data. Only a prototype with an eval set can do that."
+    },
+    {
+      "question": "Will the reviewers need our production data?",
+      "answer": "They need realistic inputs and outputs. That can often be a sample with personal details removed. What matters is that the cases are real, including the awkward ones."
+    }
+  ],
+  "related": [
+    "ai-architecture-sprint",
+    "ai-consulting",
+    "ai-pilot-rescue"
+  ]
+}
