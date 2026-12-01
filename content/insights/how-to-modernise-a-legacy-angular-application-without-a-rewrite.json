@@ -1,0 +1,86 @@
+{
+  "slug": "how-to-modernise-a-legacy-angular-application-without-a-rewrite",
+  "title": "How to modernise a legacy Angular application without a rewrite",
+  "metaTitle": "Modernise a Legacy Angular App Without a Rewrite",
+  "description": "A staged way to bring an old Angular or AngularJS application up to a supported version: one major version at a time for Angular, module by module for AngularJS, with releases continuing throughout.",
+  "category": "Guide",
+  "date": "2026-12-01",
+  "updated": "2026-12-01",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "First work out which problem you have. An application on Angular 2 or later can be upgraded in place, one major version at a time, with regression tests after each step. An application on AngularJS (Angular 1) is a different framework and has to be replaced module by module while the old code keeps running. In both cases you keep shipping features, and a full rewrite is the last option, not the first.",
+  "sections": [
+    {
+      "heading": "Two different problems share the name Angular",
+      "text": "AngularJS, also called Angular 1, and modern Angular are separate frameworks. There is no upgrade command that turns one into the other. An AngularJS application has to be migrated: screens and services are rebuilt in modern Angular while the rest of the application carries on.\n\nAn application already on Angular 2 or later needs upgrading, which is mostly mechanical work plus testing. Settle which job you have before anyone estimates anything.",
+      "bullets": []
+    },
+    {
+      "heading": "Why staying on an old version costs more each year",
+      "text": "Angular's release policy sets the pace. The official releases page says each major version is typically supported for 24 months: 12 months of active support, then 12 months of long-term support that covers only critical fixes and security patches. At the time of writing that page lists v22 as the active version and v21 in long-term support, and states that versions 2 to 19 are no longer supported.\n\nThe same page says that from v22 Angular ships one major release every 12 months. Before that it was one every six months. An unsupported version receives no security patches from the Angular team. Each Angular version also supports specific ranges of Node.js and TypeScript, so an old front end holds back the build tooling around it.",
+      "bullets": []
+    },
+    {
+      "heading": "Upgrading Angular 2 or later: one major version at a time",
+      "text": "Angular's guidance is explicit: to cross several major versions, perform each update one major version at a time.",
+      "bullets": [
+        "Put tests in place first. End-to-end tests over the screens that earn the money matter most. Without them every step is a guess.",
+        "Use the official Update Guide on angular.dev. You choose the version you are on and the version you want, and it lists the steps for that jump.",
+        "Upgrade one major version, fix what breaks, run the regression suite and release to production. Then start the next one. Do not stack several versions on a long-lived branch.",
+        "Upgrade the component library in step. Libraries such as PrimeNG or Angular Material have their own version requirements, and they are often where the visible breakage comes from."
+      ]
+    },
+    {
+      "heading": "Migrating from AngularJS: module by module",
+      "text": "For AngularJS the practical route is to run old and new side by side and move one area at a time. Angular's ngUpgrade library lets AngularJS and Angular code run in the same application, and the official Update Guide still has an option for teams that use it. The other route is to split by URL: a routing layer sends some routes to the old application and others to a new Angular application, so each route can be moved, and moved back, independently.\n\nWe prefer the route split where the application divides cleanly by screen, because the new code carries no AngularJS inside it. The hybrid approach suits applications where old and new components must share one page. Either way, keep the back end API stable while the front end moves.",
+      "bullets": []
+    },
+    {
+      "heading": "What this looks like on real platforms",
+      "text": "Two of our long-running engagements cover both cases. On DP360 CRM, a CRM used by 2,000+ dealerships, most modules were rebuilt from Angular 1 to Angular 17 while keeping backward compatibility and data integrity. On vCreative, the workflow platform behind 9,000+ radio and TV stations, an older Angular and PrimeNG version was brought up to Angular 19 with full regression testing across the Workflow Builder and order screens.\n\nAn upgrade is never finished. The framework keeps moving, so upgrading has to become a routine item on the roadmap, not a project you run once.",
+      "bullets": []
+    },
+    {
+      "heading": "When a rewrite is the right call, and what we would not recommend",
+      "text": "A rewrite can be justified when the product itself is changing so much that little of the old behaviour is worth keeping. It is rarely justified by the age of the framework alone.",
+      "bullets": [
+        "We would not recommend a feature freeze while the upgrade happens. The upgrade branch drifts further from production every week.",
+        "We would not recommend skipping major versions by hand to save time. The supported path is one version at a time.",
+        "We would not recommend upgrading without regression tests, or combining the upgrade with a redesign. When something breaks you need to know which change caused it."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can we jump straight from an old Angular version to the latest?",
+      "answer": "Not in one step. Angular's own guidance is to update one major version at a time, so a jump across several versions is a series of small upgrades."
+    },
+    {
+      "question": "Is AngularJS still supported?",
+      "answer": "Not by the Angular team. AngularJS has reached the end of its support life, and modern Angular is a separate framework, so the way forward is a staged migration."
+    },
+    {
+      "question": "How long does an Angular upgrade take?",
+      "answer": "It depends on how many versions behind the application is, how many screens it has, how much test coverage exists and which component library it uses. Be wary of any estimate given before someone has read the code."
+    }
+  ],
+  "related": [
+    "legacy-modernization",
+    "product-development",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "Angular: Versioning and releases",
+      "url": "https://angular.dev/reference/releases"
+    },
+    {
+      "title": "Angular: Version compatibility",
+      "url": "https://angular.dev/reference/versions"
+    },
+    {
+      "title": "Angular: Update Guide",
+      "url": "https://angular.dev/update-guide"
+    }
+  ]
+}
