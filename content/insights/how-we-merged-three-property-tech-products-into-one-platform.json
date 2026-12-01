@@ -1,0 +1,85 @@
+{
+  "slug": "how-we-merged-three-property-tech-products-into-one-platform",
+  "title": "How we merged three property-tech products into one platform with zero downtime",
+  "metaTitle": "Merging Three Proptech Products Into One Platform",
+  "description": "The OneQuext story: how Quext, Homebase and GeoKey became one smart community platform with a single staff login and a single resident app, and what a consolidation like this needs.",
+  "category": "Case story",
+  "date": "2026-12-01",
+  "updated": "2026-12-01",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "OneQuext is one platform where there used to be three: Quext, Homebase and GeoKey. Techlio engineered the consolidated platform, which now manages access control, smart devices, video intercom, managed Wi-Fi and automated leasing behind a single staff login and a single resident app. The three legacy products were unified with a zero-downtime migration.",
+  "sections": [
+    {
+      "heading": "The starting point: three products, three of everything",
+      "text": "OneQuext serves multifamily residential properties. Before the consolidation, access control, smart home devices and internet ran as separate platforms. That shaped daily work for everyone who touched them.",
+      "bullets": [
+        "Property managers juggled multiple logins, vendors and support channels.",
+        "Residents needed separate apps or credentials for door access, thermostats, packages and internet.",
+        "Leasing approvals, self-guided tours and visitor access were handled by hand, with no AI-assisted fraud detection.",
+        "Properties had no central view of HVAC usage, lighting, leaks or access events."
+      ]
+    },
+    {
+      "heading": "What was built",
+      "text": "The work had four parts, and each one answers one of the problems above.",
+      "bullets": [
+        "Unified platform architecture. Quext, Homebase and GeoKey were consolidated into one platform with a single staff login and a single resident app.",
+        "Mobile-first access control. Mobile keys, Apple and Google Wallet tap-to-unlock, video intercom and camera integration across community entry points.",
+        "A smart device hub. Hubless thermostat control, Z-Wave lighting and leak detection with real-time alerts, all managed centrally.",
+        "AI-powered automated leasing. A leasing module with AI fraud detection, fast approvals, self-guided touring and visitor management."
+      ]
+    },
+    {
+      "heading": "The architecture underneath",
+      "text": "The unified platform is React front ends and Node.js services on AWS, with PostgreSQL as the system of record. The device hub speaks Z-Wave to the hardware inside each unit.\n\nData has its own path. Python data services use Apache Airflow and dbt to move operational data into Snowflake for analytics. Hugging Face models and vector search on Pinecone and Qdrant support the platform's AI features.\n\nThe team: two full-stack developers, one IoT engineer, one UI/UX designer and one QA engineer. The engagement has run for 14 months and is ongoing.",
+      "bullets": []
+    },
+    {
+      "heading": "Why zero downtime was the requirement",
+      "text": "These products sit between residents and their own front doors. An access control platform cannot go offline for a migration weekend, and neither can thermostats or leak alerts. So the three legacy products were unified with a zero-downtime migration: properties kept operating while the platform underneath them changed.\n\nWe will not publish the cutover details of a client's platform here. In general terms, on any consolidation like this we would not recommend a single big switch-over. Our usual practice is to move one capability at a time, run the new path alongside the old one before switching, and keep the ability to route back if something goes wrong. The right plan depends on the systems involved, which is why we start with an architecture review before committing to a migration plan.",
+      "bullets": []
+    },
+    {
+      "heading": "Results",
+      "text": "These are the figures recorded in the OneQuext case study on this site.",
+      "bullets": [
+        "87% resident app adoption across deployed properties.",
+        "163+ staff hours saved per property per year through automation.",
+        "30% energy savings through smart thermostat control.",
+        "Three legacy products unified into one platform with zero-downtime migration."
+      ]
+    },
+    {
+      "heading": "What we would take to another consolidation",
+      "text": "A few points from this kind of project apply well beyond property technology.",
+      "bullets": [
+        "Start from the people, not the codebases. The clearest definition of done here was one staff login and one resident app. That is a goal everyone can check.",
+        "Pick one system of record early. Merged products usually arrive with overlapping data, and the platform needs one place that is right.",
+        "Give analytics and AI their own data path. Moving operational data into a warehouse keeps reporting and models from competing with the live platform.",
+        "Do not treat hardware as an afterthought. When software controls locks and thermostats, an IoT engineer and a QA engineer belong on the team from the start.",
+        "Do not merge everything at once. A product that earns revenue should keep running while it is absorbed."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Which products were merged into OneQuext?",
+      "answer": "Quext, Homebase and GeoKey. Together they covered access control, smart home devices and internet, and they now run as one platform with a single staff login and a single resident app."
+    },
+    {
+      "question": "Can existing products be merged without taking them offline?",
+      "answer": "Yes. On OneQuext three existing products were consolidated into one platform with zero downtime. The approach depends on the systems involved, so we start with an architecture review before committing to a migration plan."
+    },
+    {
+      "question": "Does Techlio build or install the hardware?",
+      "answer": "No. We build the software side: the platform, the mobile apps and the integrations that talk to access control, smart devices and video intercom. We do not manufacture or install hardware."
+    }
+  ],
+  "related": [
+    "product-development",
+    "legacy-modernization",
+    "ai-workflow-automation"
+  ],
+  "sources": []
+}
