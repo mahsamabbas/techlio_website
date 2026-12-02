@@ -1,0 +1,93 @@
+{
+  "slug": "how-to-protect-an-ai-agent-from-prompt-injection",
+  "title": "How to protect an AI agent from prompt injection",
+  "metaTitle": "How to Protect an AI Agent From Prompt Injection",
+  "description": "Prompt injection cannot be fully prevented, so the defence is to limit what a tricked agent can do. A practical guide to the controls that matter, drawing on NCSC and OWASP guidance.",
+  "category": "Guide",
+  "date": "2026-12-02",
+  "updated": "2026-12-02",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "You cannot fully prevent prompt injection, because a language model has no built-in boundary between instructions and the content it reads. What you can do is limit the damage: give the agent the fewest permissions it needs, enforce rules in ordinary code outside the model, require human approval for risky actions, and log and test continuously. Input filters help, but they are one layer and not the defence.",
+  "sections": [
+    {
+      "heading": "What prompt injection is",
+      "text": "Prompt injection is when text that reaches a model changes its behaviour in a way the developer did not intend. OWASP lists it first in its Top 10 for LLM applications and separates two forms.\n\nDirect injection comes from the person typing: a user writes a prompt that pushes the model off its task. Indirect injection is the harder one. The model reads a web page, document, email or tool result that carries hidden instructions, and the user never sees them. The UK's National Cyber Security Centre (NCSC) gives the example of a candidate hiding text in a CV that tells an AI recruiting tool to approve it.",
+      "bullets": []
+    },
+    {
+      "heading": "Why it cannot be patched like SQL injection",
+      "text": "SQL injection has a complete fix. Parameterised queries mean the database never treats user input as a command. In a December 2025 blog post, the NCSC argued that this comparison is dangerous, because a language model has no such separation. Everything in its context is text to continue.\n\nThe NCSC's conclusion is that prompt injection may never be fully mitigated, and that security teams should treat it as a residual risk that no product or appliance removes. OWASP's 2026 entry says the same in plainer terms: \"no reliable prevention mechanism exists today.\" Its 2025 entry adds that RAG and fine-tuning do not fully solve the problem either.\n\nSo the useful question is not how to stop every injection. It is what the agent can do once someone succeeds.",
+      "bullets": []
+    },
+    {
+      "heading": "Design for a tricked agent",
+      "text": "The NCSC puts the worst case simply: the impact is roughly what would happen if you gave the attacker direct access to the agent's tools. Design from that assumption.",
+      "bullets": [
+        "Least privilege per task. An agent that summarises inbound email does not need permission to send email or change records.",
+        "Drop privileges with the content. The NCSC cites a rule of thumb: when a model processes content from an outside party, its privileges should fall to that party's level.",
+        "Keep credentials and state-changing actions in application code. The model proposes an action, and deterministic code checks it against policy before anything runs.",
+        "Human approval for actions that are privileged, irreversible or visible outside the company. Show the reviewer the exact action.",
+        "Watch the combination. OWASP describes a \"Rule of Two\": an agent that has untrusted input, sensitive data and the ability to change state or communicate externally, all at once, needs per-action approval or an explicit risk decision."
+      ]
+    },
+    {
+      "heading": "Make attacks harder, and know their limits",
+      "text": "None of these controls is enough alone, and OWASP says so directly.",
+      "bullets": [
+        "Mark external content as data, separate from instructions, with a label for where it came from.",
+        "Require a strict output format and validate it in code, not with a second model.",
+        "Filter every input type, including text extracted from images and files, and strip invisible Unicode characters.",
+        "Treat writes to agent memory as privileged, since a stored instruction keeps working in later sessions.",
+        "Pin and verify MCP servers and third-party tool packages, and review their tool descriptions."
+      ]
+    },
+    {
+      "heading": "Monitor and test",
+      "text": "The NCSC recommends logging enough to spot an attack, which can mean full model inputs and outputs, tool use and API calls. It also suggests investigating failed tool or API calls, because they can be the early stage of an attack.\n\nOWASP recommends testing against adaptive attackers who know your defences, not only a fixed list of known attacks. In our own assessments we run adversarial tests against a system's inputs, documents and tools, then add screening, permission limits and human approval where the tests show gaps.",
+      "bullets": []
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "Four approaches look like protection and are not.",
+      "bullets": [
+        "A filter product as the only control. The NCSC advises caution with products that claim to stop prompt injection. We use guardrail tools such as NeMo Guardrails, but as one layer alongside permission limits, approval and monitoring.",
+        "Block-lists of phrases such as \"ignore previous instructions\". Attackers can rephrase without limit.",
+        "A stronger system prompt as the fix. OWASP rates it a partial control.",
+        "Using an LLM agent where no residual risk is acceptable. The NCSC says such a system may not be a good use case for LLMs, and we agree."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can prompt injection be completely prevented?",
+      "answer": "No. Both the NCSC and OWASP say there is no complete fix today. The realistic goal is to reduce how often it works and to limit what an attacker gains when it does."
+    },
+    {
+      "question": "Is a guardrail or AI firewall product enough?",
+      "answer": "No. Screening tools catch some attacks and are worth having, but they can be bypassed. They need to sit alongside least-privilege permissions, checks in code, human approval for risky actions and logging."
+    },
+    {
+      "question": "Is a chatbot with no tools at risk?",
+      "answer": "Less so. A model that can only produce text can still be pushed off-topic or made to reveal what is in its context, but the serious risk starts when it can read private data or take actions."
+    }
+  ],
+  "related": [
+    "cybersecurity",
+    "ai-agents"
+  ],
+  "sources": [
+    {
+      "title": "NCSC: Prompt injection is not SQL injection (it may be worse)",
+      "url": "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection"
+    },
+    {
+      "title": "OWASP Gen AI Security Project: LLM01:2026 Prompt Injection",
+      "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/"
+    },
+    {
+      "title": "OWASP Gen AI Security Project: LLM01:2025 Prompt Injection",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    }
+  ]
+}
