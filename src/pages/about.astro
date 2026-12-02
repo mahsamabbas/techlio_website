@@ -11,7 +11,7 @@ const clients = cases;
 const marquee = [...clients, ...clients];
 ---
 
-<Base title="About Techlio" description={p.metaDescription}>
+<Base title={`About Techlio: AI Engineering Firm${site.founded ? `, Founded ${site.founded}` : ""}`} description={p.metaDescription}>
   <section class="page-hero">
     <div class="wrap">
       <span class="eyebrow">About</span>

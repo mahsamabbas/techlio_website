@@ -62,6 +62,10 @@ export const serviceSchema = (e) => ({
   provider: { '@id': `${site.url}/#organization` },
   areaServed: ['US', 'GB', 'Europe'],
 });
+/** The founder as a schema.org Person, shared by the company record and article bylines so they point to one identity. */
+export const founderPerson = site.founder
+  ? { '@type': 'Person', '@id': `${site.url}/about/#founder`, name: site.founder, jobTitle: 'Founder', url: abs('/about/'), worksFor: { '@id': `${site.url}/#organization` } }
+  : null;
 export const articleSchema = (a) => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -71,7 +75,9 @@ export const articleSchema = (a) => ({
   dateModified: a.updated || a.date,
   author: /techlio/i.test(a.author)
     ? { '@type': 'Organization', name: a.author, url: site.url }
-    : { '@type': 'Person', name: a.author, ...(a.authorRole ? { jobTitle: a.authorRole } : {}), worksFor: { '@id': `${site.url}/#organization` } },
+    : founderPerson && a.author === site.founder
+      ? founderPerson
+      : { '@type': 'Person', name: a.author, ...(a.authorRole ? { jobTitle: a.authorRole } : {}), worksFor: { '@id': `${site.url}/#organization` } },
   publisher: { '@id': `${site.url}/#organization` },
   mainEntityOfPage: abs(`/insights/${a.slug}/`),
 });
@@ -79,8 +85,11 @@ export const longDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en
 export const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
   name: site.name,
+  alternateName: [site.url.replace('https://', '')],
   url: site.url,
+  inLanguage: 'en',
   publisher: { '@id': `${site.url}/#organization` },
 };
 

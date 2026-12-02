@@ -22,4 +22,6 @@ User-agent: CCBot
 Allow: /
 Disallow: /admin/
 
+# Readable content map with a Markdown copy of every page: https://techlio.co/sitemap.md
+# Short guide for AI assistants: https://techlio.co/llms.txt
 Sitemap: https://techlio.co/sitemap-index.xml

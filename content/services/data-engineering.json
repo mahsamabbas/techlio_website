@@ -5,7 +5,7 @@
   "title": "Data Engineering & AI Data Pipelines",
   "short": "Data engineering and pipelines",
   "metaTitle": "Data Engineering and AI Data Pipeline Services",
-  "description": "Techlio builds automated ETL/ELT pipelines, cloud data warehouses and vector-ready retrieval stores that keep AI agents, RAG systems and dashboards supplied with clean, governed data.",
+  "description": "Techlio builds automated ETL/ELT pipelines, cloud data warehouses and vector-ready retrieval stores that supply AI agents, RAG systems and dashboards.",
   "h1": "Data engineering and AI data pipelines *built for production.*",
   "intro": "Most AI pilots stall because company data is scattered across CRMs, ERPs, PDFs and legacy databases. Techlio builds automated ETL/ELT pipelines, cloud data warehouses and vector-ready retrieval stores, tested, monitored and owned by senior engineers.",
   "answer": "Data engineering is the work of collecting, cleaning and organising company data so that AI systems, reports and applications can rely on it. Techlio builds the pipelines, warehouses and retrieval stores behind AI agents, RAG and analytics, with quality checks and access rules at every step, so the answers your AI gives are based on current, permitted data.",
