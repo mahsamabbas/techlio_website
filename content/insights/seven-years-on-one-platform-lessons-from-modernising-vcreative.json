@@ -1,0 +1,81 @@
+{
+  "slug": "seven-years-on-one-platform-lessons-from-modernising-vcreative",
+  "title": "Seven years on one platform: lessons from modernising vCreative",
+  "metaTitle": "Seven Years Modernising vCreative: What We Learned",
+  "description": "What seven years as the embedded engineering team on vCreative's broadcast workflow platform taught us about upgrading a front end, adding TV workflows and shipping AI features on software that stays in use.",
+  "category": "Case story",
+  "date": "2026-12-02",
+  "updated": "2026-12-02",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Since 2019 Techlio has worked as an embedded engineering team on vCreative, the workflow platform behind 9,000+ radio and TV stations. In that time the front end was modernised to Angular 19 and PrimeNG, a TV production module was built, and AI order intake and script generation went into the order forms. The main lesson is that a platform people use every day is improved in place, with testing and access controls treated as part of the product.",
+  "sections": [
+    {
+      "heading": "What vCreative is, and where we fit",
+      "text": "vCreative runs everything between selling an ad and getting it on air, for groups such as Cumulus, Cox Media Group, Saga Communications and Hubbard Radio. The case study on this site records 9,000+ stations on the platform, 3M+ workflows managed and 300K+ hours saved per year across vCreative.\n\nOur part is the core web platform. The team is one technical lead, three full-stack developers and one QA engineer, and the engagement has run for more than seven years and is ongoing.",
+      "bullets": []
+    },
+    {
+      "heading": "Four problems the platform had to solve",
+      "text": "Over seven years the work has followed the product's own pressures. Four of them are recorded in the case study.",
+      "bullets": [
+        "An aging front-end stack. An older Angular and PrimeNG version made features slower to ship and releases harder to test across hundreds of screens.",
+        "Expansion from radio to TV. TV production needs spot lists, jobs, files, out cues and automated delivery to air, which the radio-first product did not fully support.",
+        "Manual order intake and scripts. Sales and production staff typed long production orders and scripts by hand, every day, across thousands of stations.",
+        "Enterprise security and control. Multi-market station groups needed role-based access, MFA and reliable notifications for large distributed teams."
+      ]
+    },
+    {
+      "heading": "What was built",
+      "text": "Each piece of work answers one of those problems.",
+      "bullets": [
+        "Angular 19 and PrimeNG upgrade. The platform was modernised with full regression testing across the Workflow Builder and the order screens.",
+        "A TV production module. A new TV interface with spot lists, jobs, files and out cues, a script editor and automated delivery from studio to air.",
+        "AI order intake and scripts. An AI intake workspace with typed prompts and voice-to-text, plus AI-generated scripts inside order forms.",
+        "Security and workflow controls. Role-based access and navigation, MFA safeguards, managerial notifications and mobile-friendly order submission."
+      ]
+    },
+    {
+      "heading": "The architecture underneath",
+      "text": "The front end runs on Angular 19 with PrimeNG, over NestJS services with TypeORM, and AWS Lambda for event-driven work.\n\nPython services built with Django, PyTorch and Hugging Face libraries handle data analytics and the AI features, with BigQuery for analytics storage. NeMo Guardrails and Presidio sit around the AI inputs and outputs as safeguards.\n\nThe AI and analytics work sits in its own Python services, alongside the workflow application. We prefer that arrangement in general, because each side can then change on its own schedule.",
+      "bullets": []
+    },
+    {
+      "heading": "Lessons we would take to any long-lived platform",
+      "text": "These are our general conclusions from this kind of work. They are not a record of specific events on the vCreative project.",
+      "bullets": [
+        "Upgrade the framework before it becomes the bottleneck. An old front-end version slows every feature and every release. That cost is easy to miss because it is spread across all the work.",
+        "Budget for regression testing as part of the upgrade. With hundreds of screens, the testing is most of the job. A QA engineer on a five-person team is not a luxury.",
+        "Put AI where people already work. Script generation and voice-to-text intake live inside the order forms, not in a separate tool that staff have to remember to open.",
+        "Put safeguards around AI from the start. Guardrails on inputs and outputs, and redaction of personal data, are far easier to build in than to add after a security review asks for them.",
+        "Treat access control as a feature. Role-based access, MFA and notifications are what let a large station group adopt a platform across many markets.",
+        "Do not reach for a rewrite first. We would not recommend replacing a platform that thousands of stations depend on when it can be modernised in place."
+      ]
+    },
+    {
+      "heading": "When an embedded team makes sense",
+      "text": "A fixed-scope project suits a problem with a clear edge. A platform like this one has no such edge: the product keeps moving, and the upgrade, the TV module and the AI features each depended on knowing the screens and workflows that came before.\n\nAn embedded team suits a product company that has a roadmap and needs engineers who stay long enough to carry that knowledge. It is a poor fit if you need one defined deliverable and nothing after it. In that case a scoped project is the honest recommendation.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How long has Techlio worked with vCreative?",
+      "answer": "Since 2019, as an embedded engineering team on the core web platform. The engagement is ongoing."
+    },
+    {
+      "question": "What AI features were added to the platform?",
+      "answer": "An AI intake workspace with typed prompts and voice-to-text, and AI-generated scripts inside order forms. NeMo Guardrails and Presidio act as safeguards around AI inputs and outputs."
+    },
+    {
+      "question": "Was the platform rewritten from scratch?",
+      "answer": "No. The existing platform was modernised to Angular 19 and PrimeNG, with full regression testing across the Workflow Builder and order screens."
+    }
+  ],
+  "related": [
+    "legacy-modernization",
+    "product-development",
+    "ai-agents"
+  ],
+  "sources": []
+}
