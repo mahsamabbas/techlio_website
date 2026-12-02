@@ -1,0 +1,109 @@
+{
+  "slug": "mcp-server-development",
+  "title": "MCP Server Development",
+  "short": "MCP server development",
+  "metaTitle": "MCP Server Development Services",
+  "order": 12,
+  "stage": "Build",
+  "specialist": true,
+  "parent": "ai-agents",
+  "description": "Techlio designs and builds custom MCP servers that let AI assistants use your product or internal systems, with per-user permissions, validation and audit logs.",
+  "h1": "Let AI assistants use your product, *on your terms.*",
+  "intro": "Your customers and your own teams increasingly work from an AI assistant. An MCP server is how that assistant reaches your product or internal systems. We design the tools it exposes, tie every call to the signed-in user's permissions, and test it against the requests people really make.",
+  "answer": "An MCP server exposes a product's or a company's actions and data to AI assistants through the Model Context Protocol, an open standard. Techlio designs and builds custom MCP servers, both for SaaS companies whose customers want to use the product from their own assistant and for teams that want an assistant to read from or act on internal systems. Every server ships with authentication, per-user permission checks, input validation and logging on every call.",
+  "diagram": "",
+  "caption": "",
+  "techsTitle": "The stack *we work in*",
+  "techs": [
+    "mcp",
+    "claude",
+    "openai",
+    "nodejs-typescript",
+    "python-fastapi"
+  ],
+  "painsTitle": "When an MCP server *makes sense*",
+  "pains": [
+    "Customers ask to use your product from their AI assistant, or already paste data between the two.",
+    "The work in your product is repeatable and multi-step, such as creating records, pulling reports or setting up campaigns.",
+    "You want an assistant to read from or act on internal systems without giving it free rein.",
+    "You would otherwise build a separate integration for each AI client."
+  ],
+  "offerTitle": "How an MCP server gets built",
+  "offerIntro": "Four stages, in order. If your API or permission model is not ready, we say so at stage one.",
+  "offerings": [
+    {
+      "title": "Check readiness and choose the tools",
+      "text": "We review your API and permission model, then pick a small set of tools designed around what users want done, not around your database tables."
+    },
+    {
+      "title": "Design authorization and safety",
+      "text": "Sign-in through your existing identity provider, scopes that match your roles, input validation on every tool, and confirmation for destructive or billable actions."
+    },
+    {
+      "title": "Build and test with real requests",
+      "text": "Tools are written with typed inputs and clear descriptions, with results sized for a model. An eval set of real user requests measures whether AI clients pick the right tool."
+    },
+    {
+      "title": "Launch and run",
+      "text": "Rate limits and an audit log per user and per tool, with versioning and monitoring as for any public API."
+    }
+  ],
+  "examplesTitle": "",
+  "examples": [],
+  "cases": [
+    "convert"
+  ],
+  "whyTitle": "Why these servers are *safe to switch on*",
+  "why": [
+    {
+      "title": "Every call runs as the user",
+      "text": "The model can only do what the signed-in person may do in your product. Permissions are checked on each call, not assumed."
+    },
+    {
+      "title": "Designed for a model, not a developer",
+      "text": "Fewer, larger tools with precise descriptions. A model handles ten well-described tasks better than two hundred endpoints."
+    },
+    {
+      "title": "Honest about when to wait",
+      "text": "If the business logic has no clean service layer yet, we recommend fixing that first. An MCP server is not a shortcut around a missing API."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is an MCP server?",
+      "answer": "A service that publishes a list of tools, each with a name, a description and a typed input, through the Model Context Protocol. An AI client reads the list, picks the tool that fits the user's request, calls it and uses the result."
+    },
+    {
+      "question": "Is MCP only for Claude?",
+      "answer": "No. It is an open standard supported by a growing number of AI clients and developer tools. One server covers all the clients that support it."
+    },
+    {
+      "question": "How is it different from our existing API?",
+      "answer": "An API is written for developers who read documentation and write code. An MCP server is written for a model that reads tool descriptions at run time. It sits beside your API, not in place of it."
+    },
+    {
+      "question": "Is it safe to connect AI to our systems?",
+      "answer": "It can be, when every tool is permissioned, inputs are validated, high-impact actions need approval and all calls are logged."
+    },
+    {
+      "question": "Do we need a public API first?",
+      "answer": "You need a public API, or at least clean internal services, with a working permission model. If that is missing we will tell you, and the time is better spent there first."
+    },
+    {
+      "question": "Have you built one in production?",
+      "answer": "Yes. For Convert, an A/B testing and experimentation platform, Techlio built a remote MCP server that lets teams automate the experimentation cycle, from hypothesis to analysis, with AI assistants."
+    }
+  ],
+  "card": {
+    "lead": "Let AI assistants use your product, on your terms.",
+    "text": "Custom MCP servers with per-user permissions, validated inputs and an audit log on every call.",
+    "tags": [
+      "MCP",
+      "AI integrations",
+      "Per-user permissions",
+      "Audit logs"
+    ]
+  },
+  "closeTitle": "Thinking about an MCP server?",
+  "closeText": "Tell us what your users would ask an assistant to do in your product. We will tell you whether you are ready and what a first version would expose."
+}

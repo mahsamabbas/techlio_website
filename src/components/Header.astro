@@ -1,5 +1,5 @@
 ---
-import { site, services, offers, nav, cta } from '../lib/content.js';
+import { site, mainServices as services, specialistServices, offers, nav, cta } from '../lib/content.js';
 
 const path = Astro.url.pathname;
 const current = (href) => (path === href ? 'page' : undefined);
@@ -19,6 +19,8 @@ const current = (href) => (path === href ? 'page' : undefined);
           <div class="nav-panel">
             <p class="nav-panel-h">Services</p>
             {services.map((s) => <a href={`/${s.slug}/`} aria-current={current(`/${s.slug}/`)}>{s.title}</a>)}
+            {specialistServices.length > 0 && <p class="nav-panel-h">Specialist services</p>}
+            {specialistServices.map((s) => <a href={`/${s.slug}/`} aria-current={current(`/${s.slug}/`)}>{s.title}</a>)}
             <p class="nav-panel-h">Fixed-scope offers</p>
             {offers.map((o) => <a href={`/${o.slug}/`} aria-current={current(`/${o.slug}/`)}>{o.title}</a>)}
           </div>

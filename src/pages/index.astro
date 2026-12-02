@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import StatsBand from '../components/StatsBand.astro';
 import BookingForm from '../components/BookingForm.astro';
 import Proof from '../components/Proof.astro';
-import { site, pages, services, offers, cases, cta, websiteSchema, pickCases, fmt } from '../lib/content.js';
+import { site, pages, mainServices as services, specialistServices, offers, cases, cta, websiteSchema, pickCases, fmt } from '../lib/content.js';
 
 const home = pages.home;
 const pad = (n) => String(n).padStart(2, '0');
@@ -66,6 +66,9 @@ const host = (url) => (url ? new URL(url).hostname : '');
         </ul>
       </li>
     </ol>
+    {specialistServices.length > 0 && (
+      <p class="svc-also">Also: {specialistServices.map((x, i) => <>{i > 0 && ', '}<a href={`/${x.slug}/`}>{x.short}</a></>)}</p>
+    )}
   </Section>
 
   <StatsBand />

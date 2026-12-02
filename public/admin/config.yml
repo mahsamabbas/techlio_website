@@ -323,6 +323,8 @@ collections:
       - { label: "Order", name: order, widget: number, value_type: int }
       - { label: "Stage", name: stage, widget: select, options: ["Plan", "Build", "Secure", "Run"], hint: "Where this service sits in the plan, build, secure, run lifecycle" }
       - { label: "Short name", name: short, widget: string, hint: "Used in the footer and links" }
+      - { label: "Specialist page", name: specialist, widget: boolean, default: false, required: false, hint: "On: listed under Specialist services and linked from its main service, not shown as a card on the home page" }
+      - { label: "Main service it belongs to", name: parent, widget: string, required: false, hint: "Page address of the main service, for example ai-agents. Only for specialist pages." }
       - { label: "Browser title", name: metaTitle, widget: string, required: false, hint: "Shown in search results and the browser tab" }
       - { label: "Search description", name: description, widget: text }
       - { label: "Page heading", name: h1, widget: string }

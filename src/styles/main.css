@@ -964,3 +964,8 @@ html.dialog-open { overflow: hidden; }
 @media print { .chat { display: none; } }
 
 /* Looping decorative animations start once the page has loaded (the "fx" class is set by site.js) and stop while the tab is hidden. */
+
+/* Line of links to specialist service pages, under the services grid and under a service's summary */
+.svc-also { margin-top: 1.25rem; color: var(--muted); font-size: 0.95rem; }
+.svc-also a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.svc-also a:hover { color: var(--ink, inherit); }

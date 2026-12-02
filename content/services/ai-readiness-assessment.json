@@ -1,0 +1,112 @@
+{
+  "slug": "ai-readiness-assessment",
+  "title": "AI Readiness Assessment",
+  "short": "AI readiness assessment",
+  "metaTitle": "AI Readiness Assessment Services",
+  "order": 10,
+  "stage": "Plan",
+  "specialist": true,
+  "parent": "ai-consulting",
+  "description": "A free first AI readiness assessment from Techlio's senior engineers: where your data, systems and workflows stand, and whether a build is worth funding.",
+  "h1": "Find out where you stand, *before you fund a build.*",
+  "intro": "AI projects often fail for reasons that were visible on day one: the data was not there, the systems could not be reached, or nobody owned the result. A readiness assessment gives you an engineer's read on those before money is committed.",
+  "answer": "An AI readiness assessment is a review of your stack, workflows and goals that tells you where you stand and whether an AI build is worth funding now. Techlio offers the first assessment free: thirty minutes with a senior engineer, a look at your systems and data, and a straight answer on where AI will and will not pay off. If a deeper engagement makes sense, it adds a ranked list of use cases, a target architecture and a build estimate.",
+  "diagram": "roadmap",
+  "caption": "Evidence from a stack review and workflow interviews becomes a list of use cases, scored for value and feasibility, then sorted into build now or not yet.",
+  "examplesTitle": "What the assessment *looks at*",
+  "examples": [
+    {
+      "title": "Data",
+      "text": "Whether the information an AI system would need exists, where it lives, how clean it is and who may use it."
+    },
+    {
+      "title": "Systems",
+      "text": "The stack an AI feature would have to connect to, and how hard those systems are to reach."
+    },
+    {
+      "title": "Workflows",
+      "text": "Which tasks are frequent and repeatable enough to be worth automating, from the people who run them."
+    },
+    {
+      "title": "Ownership and risk",
+      "text": "Who would own the result, what a wrong answer would cost, and what needs approval by a person."
+    }
+  ],
+  "offerTitle": "How it runs",
+  "offerIntro": "The first two steps are the free assessment. The last two are the paid advisory engagement, usually two to four weeks, if you want to go further.",
+  "offerings": [
+    {
+      "title": "Scoping call",
+      "text": "Thirty minutes with a senior engineer on your goals, the workflows you have in mind and the systems involved."
+    },
+    {
+      "title": "First read",
+      "text": "A straight answer on where you stand, where AI will and will not pay off, and whether a deeper engagement is worth it."
+    },
+    {
+      "title": "Opportunity ranking",
+      "text": "Every candidate use case written up the same way and scored on value, feasibility and risk, with the assumptions stated."
+    },
+    {
+      "title": "Architecture and estimate",
+      "text": "A design for the top-ranked item and a phased plan with a price range, written so your own team could build from it without us."
+    }
+  ],
+  "cases": [
+    "ordaos",
+    "spinlab-ai"
+  ],
+  "whyTitle": "Why ask *engineers*",
+  "why": [
+    {
+      "title": "From people who build",
+      "text": "The people assessing you are the ones who would build it, so the answer comes with the technical detail and trade-offs needed to act on it."
+    },
+    {
+      "title": "Comfortable saying not yet",
+      "text": "If an idea is not ready, we say so and list what would make it ready. A parked idea costs less than a failed build."
+    },
+    {
+      "title": "Yours to keep",
+      "text": "You own whatever we write. Build with us, build in-house or take it to another vendor."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is an AI readiness assessment?",
+      "answer": "A review of your data, systems, workflows and goals that tells you whether you are in a position to build an AI system that works in production, and what would need to change first if not."
+    },
+    {
+      "question": "Is it really free?",
+      "answer": "The first assessment is: a call with a senior engineer, a look at your stack and goals, and a straight answer. The deeper advisory engagement that follows, if you want it, is paid."
+    },
+    {
+      "question": "What do we receive from the full engagement?",
+      "answer": "A written assessment of your data and systems, a ranked list of AI opportunities with expected effort and value, a target architecture, and a build estimate."
+    },
+    {
+      "question": "Do we have to build with Techlio afterwards?",
+      "answer": "No. The output is written so your own engineers or another vendor can build from it."
+    },
+    {
+      "question": "What do you need from us?",
+      "answer": "Access to the people who run the workflows, a view of the systems and data involved, and a named decision-maker. We keep the time asked of your team small."
+    },
+    {
+      "question": "We are not sure we are ready for AI. Is this still useful?",
+      "answer": "Yes. Finding out that a use case is not worth building, or that the data needs work first, saves the cost of a failed pilot."
+    }
+  ],
+  "card": {
+    "lead": "Know where you stand before you fund a build.",
+    "text": "A free first read on your data, systems and workflows from a senior engineer.",
+    "tags": [
+      "AI readiness",
+      "Data review",
+      "Use-case ranking",
+      "Free first review"
+    ]
+  },
+  "closeTitle": "Start with a free AI readiness assessment",
+  "closeText": "Thirty minutes with a senior engineer, a look at your stack and goals, and a straight answer on where AI will and will not pay off."
+}

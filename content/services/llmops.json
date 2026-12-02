@@ -1,0 +1,111 @@
+{
+  "slug": "llmops",
+  "title": "LLMOps & Managed AI Operations",
+  "short": "LLMOps",
+  "metaTitle": "LLMOps Services: Managed AI Operations",
+  "order": 13,
+  "stage": "Run",
+  "specialist": true,
+  "parent": "cloud-devops",
+  "description": "Techlio runs AI features in production: answer quality, cost and latency monitoring, tested prompt and model changes, rollbacks and a monthly review.",
+  "h1": "Your AI feature is live. *Now keep it right.*",
+  "intro": "After launch, AI systems drift: models change, costs creep and quality slips without anyone noticing. We put measurement and a release gate around your AI features, then run them for you, with quality, cost and reliability reported every month.",
+  "answer": "LLMOps is the set of practices for running language-model features in production: tracking answer quality, cost and response time, testing prompt and model changes before release, and rolling back when quality drops. Techlio provides LLMOps as a managed service. We sample and score production answers against your eval set, track token and compute cost per feature, test model upgrades before they are switched on, and report on all of it monthly.",
+  "diagram": "release",
+  "caption": "A change passes automated tests, the eval suite and senior review, then staging and a canary, before full production rollout and monitoring.",
+  "techsTitle": "The stack *we work in*",
+  "techs": [
+    "aws",
+    "claude",
+    "openai",
+    "langchain",
+    "ai-guardrails",
+    "python-fastapi"
+  ],
+  "painsTitle": "Signs you need *LLMOps*",
+  "pains": [
+    "A prompt or model change went out and nobody can say whether answers got better or worse.",
+    "The model bill is growing and you cannot tell which feature is driving it.",
+    "A provider is retiring a model version and the upgrade has not been tested.",
+    "Customers report wrong answers before your own team sees them."
+  ],
+  "offerTitle": "How we take over operations",
+  "offerIntro": "Four stages, in order. You can stop after any of them and keep what was built.",
+  "offerings": [
+    {
+      "title": "Review and baseline",
+      "text": "We review the architecture, release process and monitoring, build or adopt an eval set from your real cases, and record current quality, cost and latency for each AI feature."
+    },
+    {
+      "title": "Put a gate on every change",
+      "text": "Prompt, retrieval and model changes run through the same pipeline as code: automated tests, the eval suite, senior review, staging and a canary, with rollback ready."
+    },
+    {
+      "title": "Monitor production",
+      "text": "Production answers are sampled and scored against the eval set. Token and compute costs are tracked per feature, with alerts on spend, drift and failed answers."
+    },
+    {
+      "title": "Operate and improve",
+      "text": "Dashboards, alerts and runbooks for the team on call, model upgrades tested before they are switched on, and a monthly review of quality, cost and reliability with concrete actions."
+    }
+  ],
+  "examplesTitle": "",
+  "examples": [],
+  "cases": [
+    "ordaos",
+    "vcreative"
+  ],
+  "whyTitle": "What changes *once it is in place*",
+  "why": [
+    {
+      "title": "Quality is watched, not assumed",
+      "text": "Drift, cost spikes and failed answers are caught by monitoring and evals instead of by your customers."
+    },
+    {
+      "title": "Model upgrades stop being a gamble",
+      "text": "A new model version is scored on your own cases before it is switched on, so a change never reaches users without being checked."
+    },
+    {
+      "title": "Cost you can explain",
+      "text": "Model and cloud spend is tagged by service and feature and reviewed on a schedule, so the bill has no surprises."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is LLMOps?",
+      "answer": "The practices for running language-model features in production: tracking answer quality, cost and response time, testing prompt and model changes before release, and rolling back when quality drops."
+    },
+    {
+      "question": "Can you take over a system another team built?",
+      "answer": "Yes. We start with a review of the architecture, release process and monitoring, fix the highest risks first, then move to regular operations."
+    },
+    {
+      "question": "How do you control AI running costs?",
+      "answer": "By measuring cost per request, caching and routing simpler tasks to smaller models where quality allows, and setting alerts on spend."
+    },
+    {
+      "question": "We do not have an eval set. Can you still help?",
+      "answer": "Yes. Building one from your real cases is the first step, because every later decision about prompts, models and cost is measured against it."
+    },
+    {
+      "question": "Which clouds do you work with?",
+      "answer": "Mostly AWS, with experience across the major providers. We work in your accounts so you keep ownership and access."
+    },
+    {
+      "question": "Is this ongoing support?",
+      "answer": "Yes. Managed operations run under a support agreement with agreed response times."
+    }
+  ],
+  "card": {
+    "lead": "Keep a live AI feature accurate, fast and affordable.",
+    "text": "Quality, cost and latency monitoring, tested model upgrades and a monthly review, run for you.",
+    "tags": [
+      "LLMOps",
+      "Evals",
+      "Cost control",
+      "Model upgrades"
+    ]
+  },
+  "closeTitle": "Have an AI feature in production?",
+  "closeText": "Tell us what is live and how it is monitored today. We will tell you where the biggest operational risk is and what we would put in place first."
+}

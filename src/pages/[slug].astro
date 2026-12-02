@@ -7,7 +7,7 @@ import Steps from '../components/Steps.astro';
 import Blocks from '../components/Blocks.astro';
 import CaseCards from '../components/CaseCards.astro';
 import Closing from '../components/Closing.astro';
-import { services, offers, technologies, serviceSchema, faqSchema, breadcrumbSchema } from '../lib/content.js';
+import { services, offers, technologies, specialistServices, serviceSchema, faqSchema, breadcrumbSchema } from '../lib/content.js';
 
 export function getStaticPaths() {
   return [
@@ -18,9 +18,12 @@ export function getStaticPaths() {
 
 const { kind, entry: e } = Astro.props;
 const has = (list) => Array.isArray(list) && list.length > 0;
+// A specialist page links up to its main service; a main service links down to its specialist pages.
+const parent = e.parent ? services.find((s) => s.slug === e.parent) : null;
+const children = kind === 'service' ? specialistServices.filter((s) => s.parent === e.slug) : [];
 const schema = [
   serviceSchema(e),
-  breadcrumbSchema([{ name: 'Home', path: '/' }, { name: e.title, path: `/${e.slug}/` }]),
+  breadcrumbSchema([{ name: 'Home', path: '/' }, ...(e.parent && services.find((s) => s.slug === e.parent) ? [{ name: services.find((s) => s.slug === e.parent).title, path: `/${e.parent}/` }] : []), { name: e.title, path: `/${e.slug}/` }]),
   ...faqSchema(e.faqs),
 ];
 ---
@@ -39,7 +42,11 @@ const schema = [
         />
         {e.answer && (
           <section class="answer-band">
-            <div class="wrap"><div class="article-answer"><strong>In short</strong><p>{e.answer}</p></div></div>
+            <div class="wrap">
+              <div class="article-answer"><strong>In short</strong><p>{e.answer}</p></div>
+              {parent && <p class="svc-also">Part of <a href={`/${parent.slug}/`}>{parent.title}</a></p>}
+              {has(children) && <p class="svc-also">In more detail: {children.map((x, i) => <>{i > 0 && ', '}<a href={`/${x.slug}/`}>{x.title}</a></>)}</p>}
+            </div>
           </section>
         )}
         {has(e.pains) && (

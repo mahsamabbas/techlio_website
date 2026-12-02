@@ -29,6 +29,7 @@
     "ordaos"
   ],
   "services": [
+    "rag-development",
     "ai-agents",
     "ai-consulting"
   ],

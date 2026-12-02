@@ -1,0 +1,105 @@
+{
+  "slug": "rag-development",
+  "title": "RAG Development",
+  "short": "RAG development",
+  "metaTitle": "RAG Development Services",
+  "order": 11,
+  "stage": "Build",
+  "specialist": true,
+  "parent": "ai-agents",
+  "description": "Techlio builds retrieval-augmented generation (RAG) systems that answer from your own documents, with citations, access checks, evals and audit trails.",
+  "h1": "Answers from your own documents, *with the source attached.*",
+  "intro": "A RAG system is only as good as what it retrieves. We start with your real questions and your real documents, fix retrieval before touching prompts, and ship answers that cite where they came from and respect who is allowed to see what.",
+  "answer": "Retrieval-augmented generation (RAG) is a way of making an AI model answer from your own documents and data instead of from memory: the system finds the relevant passages first, then writes an answer that cites them. Techlio builds RAG systems for companies that need those answers to hold up in production, with document preparation, permission-aware retrieval, an evaluation set built from real questions, and a trace behind every answer.",
+  "diagram": "knowledge",
+  "caption": "A question passes an access check, searches company sources, is composed and cited, then checked for grounding before it is delivered or handed off.",
+  "techsTitle": "The retrieval stack *we work in*",
+  "techs": [
+    "postgresql-pgvector",
+    "vector-databases",
+    "langchain",
+    "claude",
+    "openai",
+    "postgresql-rls",
+    "ai-guardrails",
+    "python-fastapi"
+  ],
+  "offerTitle": "How a RAG system gets built",
+  "offerIntro": "Four stages, in order. The test questions from stage one are what every later change is scored against.",
+  "offerings": [
+    {
+      "title": "Collect questions and audit the documents",
+      "text": "We gather real questions with known good answers as the first eval set, then inventory the sources: who owns them, who may read them, and which are current."
+    },
+    {
+      "title": "Prepare and index the content",
+      "text": "Documents are cleaned, split into passages and tagged with metadata such as source, date and access level, then indexed in pgvector or a dedicated vector database, with a refresh path so the index stays current."
+    },
+    {
+      "title": "Build retrieval and cited answers",
+      "text": "Retrieval is tuned first, combining semantic and keyword search where it helps. The model then writes answers that cite their sources, and each answer is checked against the retrieved passages before it is shown."
+    },
+    {
+      "title": "Evaluate and launch with guardrails",
+      "text": "Retrieval quality and answer grounding are scored separately on the eval set. Rollout starts with a small group, low-confidence answers go to a person, and a trace is stored for every answer."
+    }
+  ],
+  "examplesTitle": "",
+  "examples": [],
+  "cases": [
+    "ordaos"
+  ],
+  "whyTitle": "Why these systems hold up *in daily use*",
+  "why": [
+    {
+      "title": "Cited, or handed off",
+      "text": "Answers point back to the passages they came from. When the evidence is thin, the question goes to a person instead of being guessed."
+    },
+    {
+      "title": "Permissions travel with the document",
+      "text": "Access rules are applied at retrieval, so the system can only draw on what the person asking is allowed to see."
+    },
+    {
+      "title": "Scored on your own questions",
+      "text": "Every change to chunking, retrieval, prompt or model is measured on your eval set before release. A regression fails the build."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is RAG?",
+      "answer": "Retrieval-augmented generation. Before the model answers, the system searches your documents and data for the relevant passages and gives them to the model, which writes an answer based on them and cites the sources."
+    },
+    {
+      "question": "Should we use RAG or fine-tune a model?",
+      "answer": "Use RAG when the AI must answer from your own documents and data, especially when that information changes or access to it is restricted. Fine-tuning suits a consistent style, format or narrow task that prompting cannot achieve. For company knowledge, RAG is almost always the starting point."
+    },
+    {
+      "question": "Which vector database do you use?",
+      "answer": "It depends on the workload. PostgreSQL with pgvector keeps application data and retrieval in one place, so permissions, backups and queries work the same way for both. We design on dedicated vector databases such as Qdrant or Pinecone when volume, latency or filtering needs go beyond that."
+    },
+    {
+      "question": "How do you stop it giving wrong answers?",
+      "answer": "We build an evaluation set from your real questions and score every change against it. In production, answers are checked against the retrieved sources, and low-confidence cases go to a person."
+    },
+    {
+      "question": "Can it respect who is allowed to see which documents?",
+      "answer": "Yes. Access level is stored with each passage and checked at retrieval, using the same rules a staff member would have."
+    },
+    {
+      "question": "Have you built this in production?",
+      "answer": "Yes. For Ordaōs, a protein design biotech, Techlio built a retrieval system over research and program documents that answers in plain language with citations. 250,000 documents are searchable through it."
+    }
+  ],
+  "card": {
+    "lead": "Answers from your documents, with the source attached.",
+    "text": "Document preparation, permission-aware retrieval, cited answers and an eval set built from your own questions.",
+    "tags": [
+      "RAG",
+      "Vector search",
+      "Citations",
+      "Evals"
+    ]
+  },
+  "closeTitle": "What should your team be able to ask?",
+  "closeText": "Bring a sample of the questions and the documents behind them. We will show you what a grounded, cited answer system for them would involve."
+}

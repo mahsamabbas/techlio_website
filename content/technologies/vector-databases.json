@@ -29,6 +29,7 @@
   ],
   "cases": [],
   "services": [
+    "rag-development",
     "data-engineering",
     "ai-agents",
     "cloud-devops"

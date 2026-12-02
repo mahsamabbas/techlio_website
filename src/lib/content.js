@@ -14,6 +14,9 @@ const list = (mods) =>
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
 export const services = list(import.meta.glob('../../content/services/*.json', { eager: true }));
+/** Main services appear in the home page grid; specialist pages (RAG, MCP, LLMOps, readiness) each belong to one main service. */
+export const mainServices = services.filter((s) => !s.specialist);
+export const specialistServices = services.filter((s) => s.specialist);
 export const offers = list(import.meta.glob('../../content/offers/*.json', { eager: true }));
 export const cases = list(import.meta.glob('../../content/case-studies/*.json', { eager: true }));
 export const technologies = list(import.meta.glob('../../content/technologies/*.json', { eager: true }));

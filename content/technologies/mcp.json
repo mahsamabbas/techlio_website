@@ -4,7 +4,7 @@
   "name": "Model Context Protocol (MCP)",
   "short": "MCP",
   "category": "AI & Agents",
-  "metaTitle": "MCP Server Development Services",
+  "metaTitle": "Model Context Protocol (MCP): What Techlio Builds With It",
   "description": "Techlio architects and builds custom MCP servers that connect LLMs securely to your internal databases, SaaS APIs, CRMs, and proprietary workflows.",
   "h1": "MCP servers that connect AI *to your own systems.*",
   "answer": "The Model Context Protocol is an open standard that lets AI models use external tools and data through a common interface. Techlio builds custom MCP servers that expose your databases, APIs and workflows to assistants such as Claude in a controlled way, with authentication, permission checks and logging on every call.",
@@ -31,6 +31,7 @@
     "convert"
   ],
   "services": [
+    "mcp-server-development",
     "ai-agents",
     "product-development"
   ],
