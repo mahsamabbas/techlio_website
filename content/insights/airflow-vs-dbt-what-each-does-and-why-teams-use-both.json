@@ -1,0 +1,84 @@
+{
+  "slug": "airflow-vs-dbt-what-each-does-and-why-teams-use-both",
+  "title": "Airflow vs dbt: what each one does and why most data teams use both",
+  "metaTitle": "Airflow vs dbt: What Each Does and Why Teams Use Both",
+  "description": "Airflow orchestrates whole data pipelines; dbt transforms data inside the warehouse with tested SQL. Where each fits, how they work together, and when you need only one.",
+  "category": "Comparison",
+  "date": "2026-12-03",
+  "updated": "2026-12-03",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Airflow and dbt do different jobs. Airflow is an orchestrator: it schedules and monitors every step of a pipeline, in any system. dbt is a transformation tool: it turns raw tables in your warehouse into clean, tested models using SQL. Most data teams run both, with Airflow deciding when things happen and dbt defining what the data should look like.",
+  "sections": [
+    {
+      "heading": "What each tool is",
+      "text": "The comparison is confusing because both tools draw a dependency graph and both run things in order. They sit at different levels.",
+      "bullets": [
+        "Airflow: its documentation describes it as an open-source platform for developing, scheduling and monitoring batch-oriented workflows. Workflows are written in Python, and operators connect it to almost any system: APIs, databases, file stores, machine learning jobs.",
+        "dbt: its documentation describes a tool that transforms raw warehouse data into trusted data products. You write SQL select statements, and dbt works out the build order, creates the tables and views, runs data quality tests and generates documentation.",
+        "The difference in one line: Airflow does not know what is inside your tables, and dbt does not know about anything outside your warehouse."
+      ]
+    },
+    {
+      "heading": "What Airflow does that dbt does not",
+      "text": "A real pipeline has steps that are not SQL. Pulling data from a CRM API, waiting for a file to arrive, loading it into the warehouse, refreshing a search index for a RAG system, retraining a model, sending an alert when something fails. Airflow coordinates all of that. Its documentation highlights scheduling, backfilling historical data after a logic change, rerunning part of a pipeline after an error, and a web interface for logs and retries.\n\nThe same documentation is direct about the limits. Airflow is built for finite batch workflows and is not a streaming tool, and it expects workflows to be defined in code. If your team would rather click than write Python, the docs say plainly that it is probably not the right fit.",
+      "bullets": []
+    },
+    {
+      "heading": "What dbt does that Airflow does not",
+      "text": "dbt handles the part of the pipeline where business logic lives: what counts as an active customer, how revenue is calculated, which duplicate record wins. Each definition is a version-controlled SQL model with tests, so a metric has one agreed meaning and a change goes through review like any other code. dbt's documentation says it works alongside your ingestion and visualisation tools. It does not extract data from source systems or load it into the warehouse, so something else has to do that first.\n\nTwo points on the current product. The docs now present a Rust-based generation of dbt as the default install, with the original Python-based generation still maintained, so check which one a guide or a supplier is talking about. And scheduling is listed as a feature of the hosted dbt platform. The open-source command line runs when something tells it to run.",
+      "bullets": []
+    },
+    {
+      "heading": "How they work together",
+      "text": "The common pattern is simple: Airflow runs the ingestion jobs, then triggers dbt to build and test the models, then runs whatever depends on clean data.",
+      "bullets": [
+        "The basic way is one Airflow task that runs the dbt command. Astronomer's guide notes the drawback: a failure is all or nothing, so the whole project runs again, and you see little of what happened inside.",
+        "The more robust way is a package such as Cosmos, which reads the dbt project and turns each model into its own Airflow task. You get per-model retries, alerts and run history, and tests run straight after the model they check.",
+        "Either way, keep business logic in dbt and keep Airflow thin. Transformations written as SQL strings inside Airflow tasks are hard to test and hard to find later."
+      ]
+    },
+    {
+      "heading": "When you need only one, or neither",
+      "text": "We would not recommend installing both on day one of a small project. If all your data already lands in a warehouse through a managed ingestion tool and you only need reliable daily transformations, dbt with a simple scheduler is enough. If your pipelines are mostly API calls, file handling and model jobs with little SQL modelling, Airflow alone may do.\n\nAnd if what you have is a handful of nightly scripts feeding one dashboard, neither tool is urgent. Airflow in particular is a system someone has to run and upgrade. Add it when failures, dependencies between jobs or the number of pipelines have become a real cost. For AI projects the same rule applies: an agent or a RAG system needs current, tested data, and the simplest pipeline that delivers that is the right one. Our Apache Airflow and dbt technology page and our data engineering service describe how we build these pipelines.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is dbt a replacement for Airflow?",
+      "answer": "No. dbt transforms data that is already in the warehouse. Airflow schedules and monitors whole workflows, including steps that have nothing to do with SQL. They overlap only in that both order tasks by dependency."
+    },
+    {
+      "question": "Can Airflow run dbt?",
+      "answer": "Yes. You can call the dbt command from an Airflow task, or use a package such as Cosmos to turn each dbt model into its own Airflow task with separate retries and logs."
+    },
+    {
+      "question": "Which should a small team start with?",
+      "answer": "Usually dbt, if your data is already in a warehouse, because unclear and untested transformations are the more common problem. Add an orchestrator when you have several pipelines with dependencies between them."
+    }
+  ],
+  "related": [
+    "data-engineering",
+    "cloud-devops",
+    "ai-workflow-automation"
+  ],
+  "sources": [
+    {
+      "title": "Apache Airflow documentation: What is Airflow?",
+      "url": "https://airflow.apache.org/docs/stable/"
+    },
+    {
+      "title": "dbt documentation: What is dbt?",
+      "url": "https://docs.getdbt.com/docs/introduction"
+    },
+    {
+      "title": "dbt documentation: About the dbt Fusion engine",
+      "url": "https://docs.getdbt.com/docs/fusion/about-fusion.md"
+    },
+    {
+      "title": "Astronomer: Orchestrate dbt Core projects with Airflow and Cosmos",
+      "url": "https://www.astronomer.io/docs/learn/airflow-dbt.md"
+    }
+  ]
+}
