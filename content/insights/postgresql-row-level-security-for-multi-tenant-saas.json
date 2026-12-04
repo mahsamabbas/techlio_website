@@ -1,0 +1,93 @@
+{
+  "slug": "postgresql-row-level-security-for-multi-tenant-saas",
+  "title": "PostgreSQL row-level security for multi-tenant SaaS: how it works and where it goes wrong",
+  "metaTitle": "PostgreSQL RLS for Multi-Tenant SaaS: How It Works",
+  "description": "How PostgreSQL row-level security isolates tenants in a shared database, the usual tenant_id policy pattern, and the ways it fails: bypassing roles, pooled connections, views and untested policies.",
+  "category": "Guide",
+  "date": "2026-12-04",
+  "updated": "2026-12-04",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Row-level security (RLS) makes PostgreSQL itself filter every query, so a tenant can only read and change its own rows even when application code forgets a WHERE clause. It works well for multi-tenant SaaS when the application connects as a role that cannot bypass the policies and sets the tenant for each transaction. It goes wrong mostly through bypass: owner or superuser connections, views, tenant settings that survive on pooled connections, and policies nobody tests.",
+  "sections": [
+    {
+      "heading": "How row-level security works",
+      "text": "You switch it on per table with ALTER TABLE ... ENABLE ROW LEVEL SECURITY, then create policies. A policy is a Boolean expression that PostgreSQL evaluates for each row, ahead of the conditions in the user's own query. Once row security is enabled, a table with no policy falls back to default-deny: no rows can be seen or modified. The default fails closed, which filters written in application code do not.",
+      "bullets": [
+        "USING decides which existing rows a query can see or target. Rows that fail are filtered out silently.",
+        "WITH CHECK validates the new contents of a row on insert or update. A row that fails raises an error. If you leave WITH CHECK out, the USING expression is applied to both.",
+        "A policy can cover all commands or only SELECT, INSERT, UPDATE or DELETE, and can be limited to named roles. With no role given it applies to everyone.",
+        "Permissive policies, the default, are combined with OR. Restrictive policies are combined with AND. A row is accessible only if at least one permissive policy passes and every restrictive policy passes."
+      ]
+    },
+    {
+      "heading": "The usual multi-tenant pattern",
+      "text": "Every tenant-owned table carries a tenant_id column, and the policy compares that column with a value the application sets for the current request. PostgreSQL accepts a setting for any two-part parameter name, so teams commonly use a custom setting such as app.tenant_id and read it inside the policy with current_setting. The application sets it with set_config at the start of each transaction, with the is_local flag set to true so the value lasts for that transaction only.\n\nA sound design is to write the tenant rule as a restrictive policy alongside a permissive one that grants access. Restrictive policies are combined with AND, so a permissive policy added later for a new feature cannot widen access across tenants.",
+      "bullets": []
+    },
+    {
+      "heading": "Where it goes wrong",
+      "text": "Most failures are ways of not applying the policy at all, and the documentation describes each of them.",
+      "bullets": [
+        "The application connects as the table owner or a superuser. Superusers and roles with BYPASSRLS always skip row security, and table owners skip it unless the table is set to FORCE ROW LEVEL SECURITY. If the app uses the same role that runs migrations, the policies exist and do nothing.",
+        "The tenant is set for the session, not the transaction. A value set with is_local false lasts for the rest of the session, so on a pooled connection the next request can inherit the previous tenant.",
+        "A view sits in front of the table. Policies on the underlying tables are evaluated with the view owner's rights unless the view is created with the security_invoker option.",
+        "Constraints reveal that data exists. Unique, primary key and foreign key checks bypass row security, so a duplicate-key error can tell one tenant that a value exists for another. Include tenant_id in unique constraints or use surrogate keys.",
+        "The policy reads other tables. Sub-selects inside a policy can create race conditions that leak rows. Keep the tenant policy a plain column comparison.",
+        "Silent filtering hides bugs. An UPDATE that matches no visible rows changes nothing and reports no error."
+      ]
+    },
+    {
+      "heading": "Backups, admin jobs and performance",
+      "text": "Jobs that must see every tenant, such as reporting or support tooling, need a separate role with BYPASSRLS. Keep that list short.\n\nFor backups, the risk is rows being left out without anyone noticing. Setting row_security to off does not bypass policies. It makes PostgreSQL throw an error if a query's results would be filtered, which is what you want from a backup job.\n\nOn performance, treat the policy as an extra condition on every query. Index tenant_id and measure on your own workload.",
+      "bullets": []
+    },
+    {
+      "heading": "How to test it, and when we would not rely on it",
+      "text": "A policy that is not tested is an assumption. Tests must connect as the application role, not the owner, or they prove nothing.",
+      "bullets": [
+        "For each tenant-owned table, set tenant A and try to read, update, delete and insert tenant B's rows. Run this in CI.",
+        "Add a schema check that fails the build when a table with a tenant_id column does not have row security enabled and forced.",
+        "We would not use RLS as the only layer. Keep authorisation in the application as well, and use RLS as the backstop for tenant isolation.",
+        "We would not use it where a contract requires a separate database per customer or per-customer restore. RLS isolates rows, not storage."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does row-level security slow PostgreSQL down?",
+      "answer": "It behaves like an extra filter on every query. With an index on the tenant column the cost is usually small, but measure it on your own workload."
+    },
+    {
+      "question": "Can RLS be added to an existing SaaS product?",
+      "answer": "Yes, table by table. Create and test the policies first, because a table with row security enabled and no policy denies everything. Then enable it, and move the application to a role that does not own the tables."
+    },
+    {
+      "question": "Does RLS replace permission checks in the application?",
+      "answer": "No. It is a database-level guarantee that one tenant cannot reach another tenant's rows. Roles and permissions inside a tenant still belong in the application."
+    }
+  ],
+  "related": [
+    "cybersecurity",
+    "product-development",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "PostgreSQL documentation: Row Security Policies",
+      "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+    },
+    {
+      "title": "PostgreSQL documentation: CREATE POLICY",
+      "url": "https://www.postgresql.org/docs/current/sql-createpolicy.html"
+    },
+    {
+      "title": "PostgreSQL documentation: System Administration Functions (current_setting and set_config)",
+      "url": "https://www.postgresql.org/docs/current/functions-admin.html"
+    },
+    {
+      "title": "PostgreSQL documentation: Customized Options",
+      "url": "https://www.postgresql.org/docs/current/runtime-config-custom.html"
+    }
+  ]
+}
