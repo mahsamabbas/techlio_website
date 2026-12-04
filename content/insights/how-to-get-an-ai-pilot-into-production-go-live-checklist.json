@@ -1,0 +1,87 @@
+{
+  "slug": "how-to-get-an-ai-pilot-into-production-go-live-checklist",
+  "title": "How to get an AI pilot into production: what has to be true before go-live",
+  "metaTitle": "How to Get an AI Pilot into Production: Go-Live Checklist",
+  "description": "A go-live checklist for AI pilots: measured quality with an agreed pass mark, real data and permissions, working integration, limits on risky actions, known running cost, monitoring and a named owner.",
+  "category": "Guide",
+  "date": "2026-12-04",
+  "updated": "2026-12-04",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "An AI pilot is ready for production when seven things are true: quality is measured against an eval set with an agreed pass mark, it runs on real data with real permissions, its output lands in the systems people work in, risky actions are limited and reviewed, the running cost at real volume is known, the system is monitored, and a named owner is responsible for it. If one is missing, close that gap before launch instead of launching and hoping.",
+  "sections": [
+    {
+      "heading": "Quality: a number and a pass mark agreed in advance",
+      "text": "The first question at any go-live review is how good the system is. If the answer is an opinion, the pilot is not ready.",
+      "bullets": [
+        "There is an eval set built from real cases, including the awkward ones, with known good answers.",
+        "The pass mark was agreed with the person who owns the business process, not set by engineering alone, and it is compared with how the current manual process performs.",
+        "Every change to a prompt, model or retrieval step is scored against the eval set before release.",
+        "The known failure cases are written down, along with what the system does when it is unsure."
+      ]
+    },
+    {
+      "heading": "Data and integration: real systems, real permissions",
+      "text": "A pilot that has only seen a clean export has not been tested. Before go-live it has to run against the systems it will live in.",
+      "bullets": [
+        "It reads live data, with the duplicates, gaps and odd formats that brings.",
+        "It has the same access rules a human user in that role would have, enforced by the system and not by the prompt.",
+        "Its output is written back to the system of record, such as the CRM, ticket or order, and is not left in a chat window.",
+        "It copes when a downstream system is slow or down: timeouts, retries and no duplicate writes.",
+        "You know what data is sent to the model provider and under what terms, and legal has seen it."
+      ]
+    },
+    {
+      "heading": "Safety: limits on what it can do",
+      "text": "This is where security and legal reviewers often stop a launch, so bring evidence and not assurances.",
+      "bullets": [
+        "Each tool the agent can call is typed, permissioned and limited to what the task needs.",
+        "Actions that are hard to reverse, or that involve money, personal data or messages to customers, wait for a person to approve them.",
+        "The system has been tested against prompt injection, with content from documents, emails and web pages treated as data and not as instructions.",
+        "Every action is logged with its input and outcome, so an incident can be reconstructed.",
+        "There is an off switch, and the manual process still works when it is used."
+      ]
+    },
+    {
+      "heading": "Cost and operations: known figures and an owner",
+      "text": "Running an AI feature is an ongoing job. These points decide whether it is still working six months after launch.",
+      "bullets": [
+        "Cost per task has been estimated at real volume, with a spending limit and an alert before it is reached.",
+        "Response time is acceptable inside the real workflow, not only in a demo.",
+        "Dashboards show quality, cost, latency and errors, and someone looks at them.",
+        "There is a plan for the day the provider changes or retires a model: rerun the eval set before switching.",
+        "A named team owns the system, with a runbook and a route for users to report bad answers."
+      ]
+    },
+    {
+      "heading": "The launch: small, reversible and watched",
+      "text": "Even when every point above is true, we would not release to everyone at once. Start with a small group or a small share of traffic, compare live results with the eval baseline, and widen in steps. Keep the old process available until the numbers hold.\n\nDuring this period, sample live outputs for human review. Each failure a reviewer finds becomes a new eval case, which is how the eval set stays representative of real use.",
+      "bullets": []
+    },
+    {
+      "heading": "What we would not do",
+      "text": "We would not launch with known gaps in order to learn in production when the system can act on money, personal data or customer communication. The cost of an early incident is usually the project's credibility.\n\nWe would not wait for perfection either. The pass mark should reflect what the current human process achieves and what an error costs, and a system that matches it with people handling the exceptions is ready.\n\nSometimes the right answer is to stop. If the eval set shows the pilot cannot reach the pass mark with the data available, ending it is cheaper than hardening it. That is why our pilot rescue work starts with a diagnostic that ends in a written go, fix or stop verdict.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do we know an AI pilot is good enough to launch?",
+      "answer": "Agree a pass mark before you look at the results, based on how the current process performs and what a mistake costs. Then score the pilot against an eval set of real cases. If it meets the mark and exceptions go to a person, it is good enough."
+    },
+    {
+      "question": "Who should own an AI system after go-live?",
+      "answer": "The team that owns the business process it serves, with engineering support for monitoring and changes. An innovation team that built the pilot is rarely set up to run it day to day."
+    },
+    {
+      "question": "Does an internal tool need the full checklist?",
+      "answer": "Scale it to the risk. A drafting aid whose output a person always reads needs lighter controls than an agent that updates records. An eval set, cost visibility and a named owner apply in every case."
+    }
+  ],
+  "related": [
+    "ai-pilot-rescue",
+    "llmops",
+    "ai-agents"
+  ],
+  "sources": []
+}
