@@ -1,0 +1,97 @@
+{
+  "slug": "what-a-rag-development-project-involves-stages-team-and-timeline",
+  "title": "What a RAG development project involves: stages, team and timeline",
+  "metaTitle": "RAG Development Project: Stages, Team and Timeline",
+  "description": "What happens in a RAG development project, in order: the four stages, who is needed on both sides, what decides how long it takes, and what you should hold at the end.",
+  "category": "Guide",
+  "date": "2026-12-05",
+  "updated": "2026-12-05",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "A RAG development project runs in a set order: agree the questions and audit the documents, prepare and index the content, build retrieval and cited answers, then evaluate and launch with guardrails. It needs a small engineering team plus people on your side who know the subject and own the documents. How long it takes depends less on the model than on the state of the documents, the access rules, and how quickly your experts can confirm what a correct answer looks like.",
+  "sections": [
+    {
+      "heading": "The stages, in order",
+      "text": "Retrieval-augmented generation (RAG) makes a model answer from your documents instead of from memory. Microsoft's architecture guidance splits the development work into six phases: preparation, chunking, chunk enrichment, embedding, information retrieval and end-to-end evaluation. It advises evaluating each step on its own, so you know which one is letting the answers down.\n\nWe group the same work into four stages. The test questions from the first stage are what every later change is scored against.",
+      "bullets": [
+        "Collect questions and audit the documents. Real questions with known good answers become the test set. Sources are listed with their owners and readers.",
+        "Prepare and index the content. Documents are cleaned, split into passages, tagged with source, date and access level, and indexed with a refresh path.",
+        "Build retrieval and cited answers. Retrieval is tuned before prompts, and answers cite the passages they came from.",
+        "Evaluate and launch with guardrails. Retrieval and answer quality are scored separately, rollout starts small, and unclear cases go to a person."
+      ]
+    },
+    {
+      "heading": "What you will be asked for at the start",
+      "text": "The first request is for questions, not data access. Microsoft's guidance describes each test record as three parts: the question, the passage that answers it, and a valid answer. It also recommends including questions the documents cannot answer, so you can see whether the system admits it does not know.\n\nHelp desk logs, FAQs and ticketing systems are good sources of real questions. A subject expert then acts as the quality gate, confirming the questions and answers are representative and correct.",
+      "bullets": []
+    },
+    {
+      "heading": "Who needs to be on the team",
+      "text": "A RAG build is a small team, not a large one, but it needs people from both sides.",
+      "bullets": [
+        "AI engineer: retrieval, prompts, the test set and the scoring.",
+        "Backend or data engineer: ingestion, parsing, the index, sync jobs and the API.",
+        "QA: runs the test set on every change and tests access rules with real user roles.",
+        "Your subject expert: writes and checks questions and answers, and reviews early output.",
+        "Your document owners and IT contact: say which version is current, who may read it, and grant access.",
+        "A named owner on your side, who decides what good enough means and runs the system after launch."
+      ]
+    },
+    {
+      "heading": "What decides the timeline",
+      "text": "We do not publish a standard duration, because the same system can be quick over one clean knowledge base and slow over ten years of scanned contracts. These things move the date.",
+      "bullets": [
+        "Document condition. Clean, structured text is fast. Scans, tables, slides and duplicated versions add parsing and clean-up work.",
+        "Number of sources. Each system the content lives in needs its own connector and sync.",
+        "Permissions. If different people may see different documents, access rules must be carried into the index and tested.",
+        "Expert availability. Waiting for someone to confirm correct answers is a common cause of delay.",
+        "The accuracy bar and the destination. An internal search page can launch earlier than answers that reach customers inside a product."
+      ]
+    },
+    {
+      "heading": "What you should have at the end",
+      "text": "A working chat window is not the deliverable. Ask for the parts that keep the system correct after the build team has left.",
+      "bullets": [
+        "The test set, with scores for retrieval and for answer grounding, and a way to rerun it.",
+        "An ingestion pipeline that picks up new, changed and deleted documents.",
+        "Answers that cite their sources, with a stored trace for each.",
+        "A record of the settings tried and how each one scored.",
+        "A handover: who owns each source, who reviews low-confidence answers, and what happens when the model provider changes a model."
+      ]
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "Do not accept a fixed timeline from anyone who has not looked at a sample of your documents and questions. Do not start by choosing a vector database or a framework; that matters far less than what goes into the index. And do not launch to everyone at once.\n\nFor a sense of scale, the retrieval system we built for Ordaōs, a protein design biotech, makes 250,000 research and program documents searchable with cited answers. The team across that engagement was two AI/ML engineers, a Python developer and a QA engineer.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can our in-house team build a RAG system?",
+      "answer": "Yes, if you have engineers who can own ingestion, retrieval and the test set, and keep owning them after launch. Outside help is most useful for the first build and for setting up evaluation."
+    },
+    {
+      "question": "Do we need a dedicated vector database?",
+      "answer": "Not always. PostgreSQL with pgvector keeps application data and retrieval in one place. A dedicated vector database makes sense when volume, latency or filtering needs go beyond that."
+    },
+    {
+      "question": "How do we know the system is ready to launch?",
+      "answer": "When it meets a bar agreed at the start: scores on your own test set for retrieval and for answer grounding, correct behaviour on questions the documents cannot answer, and access rules tested with real user roles."
+    }
+  ],
+  "related": [
+    "rag-development",
+    "ai-agents",
+    "data-engineering"
+  ],
+  "sources": [
+    {
+      "title": "Microsoft Azure Architecture Center: Design and develop a RAG solution",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center: RAG preparation phase",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-preparation-phase"
+    }
+  ]
+}
