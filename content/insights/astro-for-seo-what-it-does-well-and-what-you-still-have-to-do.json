@@ -1,0 +1,96 @@
+{
+  "slug": "astro-for-seo-what-it-does-well-and-what-you-still-have-to-do",
+  "title": "Astro for SEO: what it does well and what you still have to do yourself",
+  "metaTitle": "Astro for SEO: What It Does Well and What It Doesn't",
+  "description": "Astro gives a content site fast, crawlable HTML by default. It does not write your titles, structured data, redirects or content. Here is where the framework stops and the SEO work starts.",
+  "category": "Guide",
+  "date": "2026-12-05",
+  "updated": "2026-12-05",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Astro helps SEO mainly by shipping pages as HTML with little or no JavaScript, so crawlers can read the content without running scripts and pages tend to load quickly. It does not write your titles, structured data, redirects or content, and it will not make a thin page rank. Treat it as a strong technical base that still needs deliberate SEO work on top.",
+  "sections": [
+    {
+      "heading": "What Astro does for you",
+      "text": "By default Astro renders components to static HTML and CSS and strips out client-side JavaScript. Where a page needs something interactive, such as a menu or a carousel, you mark that component with a client directive and Astro ships the JavaScript for that component only. Astro calls these islands. A directive can also delay loading, for example until the component scrolls into view.\n\nThis matters because of how search engines handle JavaScript. Google processes JavaScript pages in three phases: crawling, rendering and indexing. Pages wait in a queue to be rendered, and Google's documentation says that wait may be a few seconds but can take longer. The same documentation still recommends server-side rendering or pre-rendering, because it is faster for users and crawlers and because not all bots can run JavaScript. That last point is worth remembering as more visitors arrive through AI assistants. An Astro page has its content in the HTML from the start.",
+      "bullets": []
+    },
+    {
+      "heading": "Speed: a head start, not a guarantee",
+      "text": "Google's Core Web Vitals measure loading, responsiveness and visual stability. The targets are a Largest Contentful Paint within 2.5 seconds, an Interaction to Next Paint under 200 milliseconds and a Cumulative Layout Shift below 0.1. Google says good scores align with what its core ranking systems seek to reward.\n\nLess JavaScript makes those targets easier to hit, but Astro cannot protect a page from what you add to it.",
+      "bullets": [
+        "Images. An oversized hero image will miss the loading target on any framework. Size and compress images, and set their dimensions so the layout does not jump.",
+        "Third-party scripts. Analytics, tag managers, chat widgets and embedded video bring their own JavaScript. Load them late or on first interaction.",
+        "Fonts. Web fonts can delay text and shift the layout. Astro 6, released in March 2026, added a Fonts API that self-hosts font files, generates fallbacks and adds preload hints.",
+        "Interactive islands. Each one adds JavaScript back."
+      ]
+    },
+    {
+      "heading": "What you still have to do yourself",
+      "text": "Astro gives you layouts to put SEO elements in. It does not decide what goes in them.",
+      "bullets": [
+        "Titles and descriptions. Google's guidance asks for unique, descriptive titles and meta descriptions on each page. Someone has to write them.",
+        "Canonical URLs. Set them in the HTML of every page, which is the method Google prefers.",
+        "Structured data. Schema markup for the organisation, articles, FAQs and breadcrumbs is yours to add and keep valid.",
+        "Sitemap. The official sitemap integration builds one when the site is built, once you set the site URL. It does not create robots.txt or add the sitemap link to the page head, and it cannot list dynamic routes that are rendered on the server.",
+        "Redirects. When you move from an old site, every old address needs a redirect to its new page. This is set up at the host, and missing it is the usual way a migration loses traffic.",
+        "Status codes. A missing page should return a real 404, not a normal page that says not found.",
+        "Content. Pages that answer the searcher's question, internal links between them, and a reason for other sites to link to you."
+      ]
+    },
+    {
+      "heading": "When Astro is the wrong choice",
+      "text": "We would not recommend Astro for everything.",
+      "bullets": [
+        "Application-style products. A dashboard behind a login gains nothing from static HTML. We use React and Next.js for those.",
+        "Teams that depend on a visual page builder and a large plugin library. Astro needs a content panel set up for editors, and it will feel different.",
+        "A site that is already fast and already serves its content as HTML. Rebuilding it on Astro for SEO alone is unlikely to pay back. Spend the budget on content and internal links first."
+      ]
+    },
+    {
+      "heading": "How we use it",
+      "text": "This website is built on Astro. We also work with Triplenerdscore as an ongoing engineering partner on Astro websites, building and redesigning sites from supplied designs. The technical SEO on those sites is the list above: fast pages, clean URLs, sitemaps, redirects and structured data on every page, plus answer-first content sections, FAQ markup and crawler rules so AI assistants can read and quote the site.\n\nThe framework supplies fast HTML. Everything else is planned work that someone has to do and maintain.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is Astro better than Next.js for SEO?",
+      "answer": "Both can serve HTML that crawlers read without running JavaScript. Astro ships less JavaScript by default, which suits content-led sites. Next.js suits application-style products. The framework matters less than whether the content is in the HTML and the pages are fast."
+    },
+    {
+      "question": "Will moving to Astro improve our rankings?",
+      "answer": "Not by itself. Faster pages and readable HTML remove obstacles, but rankings still depend on content that answers the search. A migration without complete redirects can lose traffic you already have."
+    },
+    {
+      "question": "Can a marketing team edit an Astro site without a developer?",
+      "answer": "Yes, if a content panel is added. Pages, case studies and articles are then edited in forms and published without touching code."
+    }
+  ],
+  "related": [
+    "product-development",
+    "cloud-devops"
+  ],
+  "sources": [
+    {
+      "title": "Astro Docs: Islands architecture",
+      "url": "https://docs.astro.build/en/core-concepts/component-hydration/"
+    },
+    {
+      "title": "Astro Docs: @astrojs/sitemap",
+      "url": "https://docs.astro.build/en/guides/integrations-guide/sitemap/"
+    },
+    {
+      "title": "Astro blog: Astro 6.0",
+      "url": "https://astro.build/blog/astro-6/"
+    },
+    {
+      "title": "Google Search Central: Understand the JavaScript SEO basics",
+      "url": "https://developers.google.com/webmasters/ajax-crawling"
+    },
+    {
+      "title": "Google Search Central: Understanding Core Web Vitals and Google search results",
+      "url": "https://developers.google.com/search/docs/appearance/core-web-vitals"
+    }
+  ]
+}
