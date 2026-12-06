@@ -1,0 +1,89 @@
+{
+  "slug": "dealership-crm-software-build-buy-or-modernise",
+  "title": "Dealership CRM software: build, buy or modernise what you have",
+  "metaTitle": "Dealership CRM Software: Build, Buy or Modernise?",
+  "description": "How a dealership, dealer group or CRM vendor should choose between buying a dealership CRM, building one, or modernising the system already in use.",
+  "category": "Guide",
+  "date": "2026-12-06",
+  "updated": "2026-12-06",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Most dealerships should buy an established dealership CRM. Building one only makes sense for a software vendor, or a large group whose sales process no product supports. If you already own a CRM that works but runs on an old stack, modernise it in stages instead of rewriting it. In every case the hard parts are integrations, messaging and data security, not the screens.",
+  "sections": [
+    {
+      "heading": "Buy: the right answer for most dealerships",
+      "text": "A dealership sells vehicles, not software. An established CRM already connects to the lead sources and dealer management systems you use, and its vendor carries the cost of keeping those connections alive. Compare products on what is expensive to change later.",
+      "bullets": [
+        "Integrations with your DMS, your manufacturers' lead programmes, your website vendor and the lead portals you pay for.",
+        "Texting and calls recorded on the customer record, not on a salesperson's own phone.",
+        "Lead routing rules you can change yourself.",
+        "A contract that lets you export your customer data in a usable format if you leave."
+      ]
+    },
+    {
+      "heading": "Build: rarely, and only with open eyes",
+      "text": "A lead list and a pipeline screen are quick to build. The rest is not. DP360 CRM, where we have been a core engineering team since 2019, supports 300+ OEM, DMS, portal and website integrations. A new CRM starts with none, and each one has to be built, tested and kept working.\n\nMessaging is the second cost. In the US, business texting from local numbers goes through A2P 10DLC registration with the carriers. Twilio, for example, has blocked messages from unregistered numbers since 1 September 2023. Registration, opt-out handling and call routing all become your responsibility.\n\nBuilding is reasonable if you are a software company entering this market, or a group large enough to fund a product team for years. We would not recommend it to a single rooftop.",
+      "bullets": []
+    },
+    {
+      "heading": "Modernise: when you own a CRM that works",
+      "text": "Vendors and groups with an in-house CRM often face a different problem. The product works and customers depend on it, but the front end is on a framework that is hard to hire for and slow to change. A full rewrite risks every integration at once.\n\nA staged upgrade is usually safer. On DP360, performance bottlenecks were profiled and most modules rebuilt from Angular 1 to Angular 17 while 2,000+ dealerships kept using the product.",
+      "bullets": [
+        "Inventory every integration and cover it with automated tests before touching the code.",
+        "Move one module at a time and keep the old path until the new one is proven.",
+        "Put releases through CI/CD so a broken integration is caught before it ships."
+      ]
+    },
+    {
+      "heading": "Security rules apply whichever route you take",
+      "text": "In the US, the FTC treats a dealer that finances, arranges financing or leases vehicles for more than 90 days as a financial institution under the Safeguards Rule. FTC staff guidance for dealers describes a written information security program that includes encryption of customer information at rest and in transit, multi-factor authentication and an incident response plan. A breach of unencrypted information on 500 or more consumers must be reported to the FTC within 30 days of discovery.\n\nThe guidance also covers service providers that hold customer information for you. You are expected to choose capable ones, require safeguards by contract and assess them periodically. So buying a CRM does not hand the duty to the vendor, and building one puts all of it on you. UK and EU dealers face data protection law on the same records. This is a summary, not legal advice.",
+      "bullets": []
+    },
+    {
+      "heading": "How to decide",
+      "text": "Three questions settle most cases.",
+      "bullets": [
+        "Is software your product? If not, buy.",
+        "Do you already own a CRM with paying users? Modernise it in stages before considering a rebuild.",
+        "Is the gap one feature or one integration? Ask whether it can be added around your current CRM through its API or an automation tool before replacing anything."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How long does it take to build a dealership CRM?",
+      "answer": "The core screens are the short part. Integrations with DMS providers, manufacturers and lead portals, plus compliant texting and calling, take most of the effort and never fully finish. Ask for an estimate based on your own integration list."
+    },
+    {
+      "question": "Can a legacy dealership CRM be upgraded without a rewrite?",
+      "answer": "Usually. A staged upgrade moves one module at a time while users stay on the system. Review the codebase first, because sometimes a rebuild of one part is cheaper."
+    },
+    {
+      "question": "Does the FTC Safeguards Rule apply to my CRM vendor?",
+      "answer": "It applies to you as the dealer if you finance or lease. You are expected to oversee service providers that hold your customer information, including by contract. Confirm the details with your own counsel."
+    }
+  ],
+  "related": [
+    "legacy-modernization",
+    "product-development",
+    "ai-workflow-automation"
+  ],
+  "sources": [
+    {
+      "title": "FTC: Automobile Dealers and the FTC's Safeguards Rule, Frequently Asked Questions (2025)",
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/2025-GLB-Safeguards-FAQs-for-Auto-dealers.pdf"
+    },
+    {
+      "title": "FTC: Gramm-Leach-Bliley Act business guidance",
+      "url": "https://www.ftc.gov/business-guidance/privacy-security/gramm-leach-bliley-act"
+    },
+    {
+      "title": "Twilio changelog: full blocking of traffic sent from unregistered 10DLC numbers",
+      "url": "https://www.twilio.com/en-us/changelog/-u-s--a2p-10dlc--full-blocking-of-traffic-sent-from-unregistered"
+    },
+    {
+      "title": "Telnyx: What is 10DLC",
+      "url": "https://telnyx.com/resources/what-is-10dlc"
+    }
+  ]
+}
