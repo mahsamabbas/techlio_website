@@ -1,0 +1,89 @@
+{
+  "slug": "broadcast-workflow-software-what-radio-and-tv-stations-automate-first",
+  "title": "Broadcast workflow software: what radio and TV stations automate first",
+  "metaTitle": "Broadcast Workflow Software: What Stations Automate First",
+  "description": "What broadcast workflow software covers between selling a spot and airing it, which steps radio and TV stations should automate first, and where AI helps.",
+  "category": "Guide",
+  "date": "2026-12-06",
+  "updated": "2026-12-06",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Broadcast workflow software runs the work between selling a spot and putting it on air: production orders, scripts, approvals and the handoff to traffic. Automate order intake first, because every later step depends on a complete order. Then automate routing and approvals, then delivery to air. Add AI last, for drafting and data entry, with a person still approving what airs.",
+  "sections": [
+    {
+      "heading": "What broadcast workflow software covers",
+      "text": "A station already has a traffic system and an automation system. Traffic builds the log and handles billing. Automation plays the audio or video out. Workflow software sits upstream of both. It is where a sold spot becomes a production order, a script, a finished file and an approval.\n\nWithout it, that work lives in email, shared drives and phone calls. The spot still airs, but nobody can see where an order is, and the same details get typed several times.",
+      "bullets": []
+    },
+    {
+      "heading": "Automate order intake first",
+      "text": "Most problems downstream start with an incomplete order: a missing end date, the wrong spot length, no copy points. Fixing intake fixes them at the source.",
+      "bullets": [
+        "One structured order form per type of work, with required fields, so an order cannot be submitted half empty.",
+        "Client and campaign details filled from existing records, not typed again.",
+        "Submission from a phone, because account executives are often out with clients.",
+        "A single record that production, the client contact and traffic all read, with no copies in inboxes."
+      ]
+    },
+    {
+      "heading": "Then routing, approvals and delivery",
+      "text": "Once orders arrive complete, the next gain is moving them without anyone chasing.",
+      "bullets": [
+        "Routing rules that send each order to the right production team or market.",
+        "A visible status for every order, with due dates tied to the air date.",
+        "Script and spot approval recorded on the order, with reminders to the approver and a notice to a manager when something is late.",
+        "A clean handoff to traffic once the spot is approved.",
+        "For TV, structured spot lists, jobs, files and out cues, and automated delivery from studio to air."
+      ]
+    },
+    {
+      "heading": "Where AI fits, and where it does not",
+      "text": "AI is useful where staff re-type or start from a blank page. Two uses hold up in daily work: turning typed or spoken notes into a filled order, and drafting a script that a writer edits and approves. Both are in production on vCreative, the workflow platform behind 9,000+ radio and TV stations, where we have worked as an embedded engineering team since 2019. The AI features there sit inside the order forms, with safeguards around inputs and outputs.\n\nWe would not let AI approve a spot or decide what goes to air. Approval is a human job, and the software should record who gave it. We also would not add AI to a process that is still run by email. Structure the order first, or the AI has nothing reliable to fill.",
+      "bullets": []
+    },
+    {
+      "heading": "Buy, extend or build",
+      "text": "For a single station or a small group, buy an established workflow product. The problem is well understood and a product will cost less than custom software. Custom engineering makes sense in narrower cases.",
+      "bullets": [
+        "You are a software vendor, or a large group with its own platform, and the product needs modernising while stations keep using it.",
+        "You need an integration or a module your vendor does not offer, such as a link to an in-house system.",
+        "You want AI features built around your own order data and approval rules."
+      ]
+    },
+    {
+      "heading": "What to check before you choose",
+      "text": "Whichever route you take, ask the same questions.",
+      "bullets": [
+        "Does it connect to your traffic and automation systems, or will staff re-key between them?",
+        "Does it support role-based access and multi-factor authentication for teams spread across markets?",
+        "Can you see every order's status and approval history in one place?",
+        "Can you export your data if you change vendor?"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is broadcast workflow software the same as a traffic system?",
+      "answer": "No. A traffic system builds the log and handles billing. Workflow software manages the production work before that point: orders, scripts, files and approvals."
+    },
+    {
+      "question": "What should a station automate first?",
+      "answer": "Order intake. A structured, complete order removes most of the re-typing and chasing that slows production later."
+    },
+    {
+      "question": "Can AI write radio and TV ad scripts?",
+      "answer": "It can produce a usable first draft from the order details. A person should still edit and approve the script before it is produced and aired."
+    }
+  ],
+  "related": [
+    "legacy-modernization",
+    "product-development",
+    "ai-agents"
+  ],
+  "sources": [
+    {
+      "title": "vCreative: What is broadcast workflow software",
+      "url": "https://vcreativeinc.com/insights/what-is-broadcast-workflow-software"
+    }
+  ]
+}
