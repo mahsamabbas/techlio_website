@@ -1,0 +1,86 @@
+{
+  "slug": "ai-readiness-assessment-what-it-covers-and-what-you-get",
+  "title": "AI readiness assessment: what it covers and what you should get at the end",
+  "metaTitle": "AI Readiness Assessment: What It Covers and Delivers",
+  "description": "What an AI readiness assessment looks at, the written outputs a buyer should expect at the end, and how to tell a useful assessment from a scored questionnaire.",
+  "category": "Explainer",
+  "date": "2026-12-07",
+  "updated": "2026-12-07",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "An AI readiness assessment reviews your data, systems, workflows and ownership to tell you whether an AI build is worth funding now. At the end you should hold a written verdict for each candidate use case: build now, fix something first, or do not build. If it goes further than a first read, expect a ranked list of use cases, a target architecture and an estimate with its assumptions stated.",
+  "sections": [
+    {
+      "heading": "What the assessment is for",
+      "text": "An assessment exists to support one decision: should you spend money on this build, and if so, on which use case first. Everything in it should serve that decision.\n\nThe reasons AI projects fail are usually visible before any code is written. RAND interviewed 65 experienced data scientists and engineers about failed AI projects. The causes they reported were mostly not about models: the problem was misunderstood or badly communicated, the organisation lacked suitable data, the team chased technology instead of a user problem, the infrastructure to manage data and deploy models was missing, or the problem was too hard for current AI. A good assessment checks for each of these while it is still cheap to change course.",
+      "bullets": []
+    },
+    {
+      "heading": "The four areas it should look at",
+      "text": "Titles vary between providers, but a useful assessment covers these four areas, with evidence from your real systems and not only from interviews.",
+      "bullets": [
+        "Data. Whether the information an AI system would need exists, where it lives, how clean it is and who is allowed to use it.",
+        "Systems. The stack an AI feature would have to connect to, and how hard those systems are to reach: APIs, exports, permissions, vendors who control access.",
+        "Workflows. Which tasks are frequent and repeatable enough to be worth automating, described by the people who do them, not only by their managers.",
+        "Ownership and risk. Who would own the result, what a wrong answer would cost, and which decisions need approval by a person."
+      ]
+    },
+    {
+      "heading": "What you should get at the end",
+      "text": "Ask for the list of deliverables before the work starts. A first read can be a conversation and a short written answer. A full assessment should leave you with documents you can act on without the firm that wrote them.\n\nThe go or no-go verdict matters most. The NIST AI Risk Management Framework, which is voluntary, places an initial go or no-go decision in its Map function, where the intended use, the people affected and the limits of the system are set out. An assessment that cannot say \"not yet\" to any idea has not done that job.",
+      "bullets": [
+        "A written assessment of your data and systems, with the specific gaps named.",
+        "Every candidate use case written up the same way and scored on value, feasibility and risk, with the assumptions stated.",
+        "A verdict for each one: build now, not yet, or no. For each \"not yet\", what would have to change.",
+        "A target architecture for the top-ranked use case: data flow, model choices, guardrails and how it fits the systems you already run.",
+        "A phased plan and an estimate as a range, with the assumptions behind it."
+      ]
+    },
+    {
+      "heading": "How Techlio's assessment runs",
+      "text": "Our first assessment is free: thirty minutes with a senior engineer, a look at your stack and goals, and a straight answer on where AI will and will not pay off.\n\nIf a deeper engagement makes sense, it is paid advisory work that usually takes two to four weeks. It adds the opportunity ranking, a target architecture for the top-ranked item, and a phased plan with a price range. You own what we write. It is meant to be detailed enough for your own engineers or another vendor to build from.\n\nFrom you, we need access to the people who run the workflows, a view of the systems and data involved, and a named decision-maker.",
+      "bullets": []
+    },
+    {
+      "heading": "Signs of a weak assessment",
+      "text": "Some assessments are sales material with a score attached. These are the patterns we would treat as warnings, and the things we would not recommend paying for.",
+      "bullets": [
+        "A maturity score from a questionnaire, with no one looking at your actual data or systems.",
+        "Tools or models recommended before the problem and the workflow are written down.",
+        "No use case ranked below \"proceed\". Every organisation has ideas that are not ready.",
+        "An estimate given as one number with no assumptions.",
+        "Output that only makes sense if the same firm does the build.",
+        "Assessors who will not be anywhere near the engineering work, so the design has not been tested against how these systems behave in production."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How long does an AI readiness assessment take?",
+      "answer": "It depends on depth. Techlio's free first assessment is a thirty-minute call with a senior engineer and a look at your stack and goals. The paid advisory engagement that can follow usually takes two to four weeks."
+    },
+    {
+      "question": "Do we need clean data before asking for an assessment?",
+      "answer": "No. Finding out what state the data is in is part of the assessment. Learning that the data needs work first costs far less than discovering it halfway through a build."
+    },
+    {
+      "question": "Is an assessment the same as a proof of concept?",
+      "answer": "No. An assessment decides what is worth building and designs it on paper. A proof of concept or prototype tests one chosen use case with working software on your data. The assessment should come first, so the prototype tests the right thing."
+    }
+  ],
+  "related": [
+    "ai-consulting",
+    "ai-readiness-assessment",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "RAND: The Root Causes of Failure for Artificial Intelligence Projects and How They Can Succeed",
+      "url": "https://www.rand.org/pubs/research_reports/RRA2680-1.html"
+    },
+    {
+      "title": "NIST AI Risk Management Framework: AI RMF Core",
+      "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
+    }
+  ]
+}
