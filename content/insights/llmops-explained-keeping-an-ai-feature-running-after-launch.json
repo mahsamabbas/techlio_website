@@ -1,0 +1,88 @@
+{
+  "slug": "llmops-explained-keeping-an-ai-feature-running-after-launch",
+  "title": "LLMOps explained: what it takes to keep an AI feature running after launch",
+  "metaTitle": "LLMOps Explained: Running an AI Feature After Launch",
+  "description": "What LLMOps covers once an AI feature is live: monitoring quality, cost and latency, gating every change, handling model retirements, and giving the feature an owner.",
+  "category": "Explainer",
+  "date": "2026-12-07",
+  "updated": "2026-12-07",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "LLMOps is the work of keeping a language-model feature correct, affordable and available after launch. It comes down to four things: measuring answer quality, cost and response time in production, testing every prompt, retrieval and model change before release, planning for the day your model provider retires the model you depend on, and naming a person who owns the result. A feature without these still runs, but nobody can say whether it is still right.",
+  "sections": [
+    {
+      "heading": "Why a live AI feature needs operating",
+      "text": "Ordinary software does the same thing tomorrow that it did today unless someone changes it. An AI feature does not have that property. The model behind it is run by a provider who updates and retires versions. The questions users ask shift. The documents it retrieves from are edited. Token spend grows with usage and with every extra instruction added to a prompt.\n\nNone of this raises an error. The feature keeps answering, and the answers get slowly worse or more expensive. LLMOps is the set of practices that makes that visible and gives you a controlled way to respond.",
+      "bullets": []
+    },
+    {
+      "heading": "Monitoring: quality, cost and latency",
+      "text": "Uptime monitoring tells you the feature responded. It does not tell you the response was right. Production monitoring for an AI feature needs three measures, each tracked per feature and not as one total.",
+      "bullets": [
+        "Quality. Sample real production answers and score them against the same eval set and rules used before launch. Track the score over time and alert when it drops.",
+        "Cost. Record tokens and compute per request and tag them by feature, so a growing bill can be traced to the feature and the change that caused it.",
+        "Latency. Track response time at the slow end, not only the average, because slow requests are the ones users notice."
+      ]
+    },
+    {
+      "heading": "A release gate on every change",
+      "text": "A prompt edit is a production change. So is a new chunking rule, a different embedding model or a change to a tool description. Each can alter answers across the whole feature, and each should go through the same pipeline as code.\n\nIn practice that means the change runs against automated tests and the eval suite, gets a review, goes to staging, then to a small share of real traffic, with a rollback ready. Prompts and retrieval settings should live in version control so you can say exactly what was running on a given day.",
+      "bullets": []
+    },
+    {
+      "heading": "Model upgrades and retirements",
+      "text": "This is the part teams most often leave unplanned. Hosted models have a published lifecycle, and at the end of it requests fail.\n\nAnthropic's documentation says it gives at least 60 days' notice before retiring a publicly released model, and that requests to a retired model fail. Amazon Bedrock moves models into a Legacy state with an end-of-life date. Its documentation describes two Legacy periods, six months and 45 days, with most models getting six months, and states that migration does not happen automatically. Check each provider's current lifecycle page, because policies change.\n\nWhat makes this manageable:",
+      "bullets": [
+        "Keep an inventory of which feature calls which model version, and pin versions explicitly.",
+        "Subscribe to the provider's deprecation notices and give someone the job of reading them.",
+        "When a replacement is named, run it against your eval set before switching anything.",
+        "Expect to adjust prompts. A newer model is not guaranteed to score higher on your cases with the old prompt.",
+        "Switch through the release gate, on a small share of traffic first."
+      ]
+    },
+    {
+      "heading": "Ownership: who gets the alert",
+      "text": "Dashboards do nothing unless a person is responsible for acting on them. A live AI feature needs a named owner, alerts that reach someone on call, a runbook for the common failures, and a regular review of quality, cost and reliability that ends with decisions.\n\nA small team can do this in-house if it has an eval set and the time to keep it current. Techlio also provides it as a managed service under a support agreement, working in your cloud accounts so you keep ownership and access.",
+      "bullets": []
+    },
+    {
+      "heading": "What we would not do",
+      "text": "These are common shortcuts we would advise against.",
+      "bullets": [
+        "Buy an observability platform before you have an eval set. The tool shows traces. It cannot tell you what a correct answer is.",
+        "Point production at a \"latest\" model alias. The model can then change without passing your release gate.",
+        "Store full prompts and answers containing personal data without redaction and a retention limit.",
+        "Rely only on a model grading another model. Keep a person reviewing a sample, and feed their corrections back into the eval set."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How is LLMOps different from MLOps?",
+      "answer": "MLOps grew up around models a company trains itself: data pipelines, training runs and model deployment. With LLMOps the model is usually hosted by a provider, so the work shifts to prompts, retrieval, evals, token cost and handling model versions you do not control."
+    },
+    {
+      "question": "Does a small product team need LLMOps?",
+      "answer": "Yes, at a small scale. The minimum is an eval set, version-controlled prompts, cost and quality tracked per feature, and one named owner. That can be light, but skipping it means customers find the problems first."
+    },
+    {
+      "question": "What happens if we ignore a model retirement notice?",
+      "answer": "After the retirement or end-of-life date, requests to that model fail and the feature stops working. Providers do not migrate you automatically, so the replacement has to be tested and switched on your side before the date."
+    }
+  ],
+  "related": [
+    "llmops",
+    "cloud-devops",
+    "ai-pilot-rescue"
+  ],
+  "sources": [
+    {
+      "title": "Claude Platform Docs: Model deprecations",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "title": "Amazon Bedrock User Guide: Model lifecycle",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html"
+    }
+  ]
+}
