@@ -1,0 +1,92 @@
+{
+  "slug": "source-code-and-ip-ownership-in-an-ai-agent-project",
+  "title": "Source code and IP ownership in an AI agent project: what to put in the contract",
+  "metaTitle": "AI Agent Contracts: Source Code and IP Ownership",
+  "description": "Who owns the code, prompts, eval sets and data when an agency builds your AI agent, and the contract clauses that make sure it is you.",
+  "category": "Guide",
+  "date": "2026-12-08",
+  "updated": "2026-12-08",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Paying for an AI agent does not by itself make you its owner. In both the US and the UK, a contractor normally keeps the copyright in what they write unless a written agreement says otherwise. The contract should assign every deliverable to you, including prompts and eval sets, license you the agency's pre-existing tools, and have the work done in repositories and cloud accounts that you control.",
+  "sections": [
+    {
+      "heading": "Why the default is not what buyers assume",
+      "text": "In the US, the Copyright Office's circular on works made for hire explains that a commissioned work only counts as made for hire when it falls into one of nine listed categories and there is a signed written agreement saying so. Software is not named in that list. In the UK, the Intellectual Property Office's guidance says the creator of a commissioned work is the first owner unless the parties agree otherwise in writing, and that a contractor usually keeps copyright in what they produce.\n\nEither way, ownership needs a written assignment clause. This article is general guidance from an engineering firm, not legal advice. Have a lawyer in your jurisdiction review the actual wording.",
+      "bullets": []
+    },
+    {
+      "heading": "List what an AI agent project produces",
+      "text": "A contract that says \"source code\" and nothing else misses half of what makes an agent work. Define deliverables so that all of the following are covered.",
+      "bullets": [
+        "Application code, infrastructure-as-code and deployment configuration.",
+        "System prompts, prompt templates and tool descriptions.",
+        "The eval set and scoring scripts. Without them you cannot safely change a prompt or a model later.",
+        "Tool and MCP server definitions, and workflow files such as n8n exports.",
+        "Data pipelines, chunking and embedding scripts, and the vector index they produce.",
+        "Any fine-tuned model weights or adapters, and the training data prepared for them.",
+        "Documentation, runbooks, logs and traces from testing and production."
+      ]
+    },
+    {
+      "heading": "The clauses to ask for",
+      "text": "None of these terms is unusual, and an agency that resists them is telling you something.",
+      "bullets": [
+        "Assignment: all rights in the deliverables transfer to you, with a clear trigger such as payment of each invoice.",
+        "Background IP: the agency keeps its pre-existing libraries and templates but gives you a perpetual, royalty-free licence to use and modify whatever is embedded in your system.",
+        "Open source and third parties: a list of every open-source package, paid API and model provider the agent depends on, with licences that allow your commercial use.",
+        "Your data: the agency may use your data only to deliver the project, may not train its own models or serve other clients with it, and returns or deletes it at the end.",
+        "Handover: a documented transfer of repositories, credentials and runbooks, and a period of support for your team's questions.",
+        "No runtime dependency on the agency: the agent must not rely on the agency's private packages, hosted services or licence keys in order to keep running."
+      ]
+    },
+    {
+      "heading": "AI-written code and model output",
+      "text": "Much of the code in a modern project is drafted with AI coding tools, and copyright in machine output is less settled than in human work. In its January 2025 report on copyrightability, the US Copyright Office concluded that AI output is protected only where a human has determined sufficient expressive elements, that prompting alone does not qualify, and that using AI as an aid does not remove protection from the human-authored parts of a work.\n\nHave the assignment cover every deliverable whatever tool produced it, rely on confidentiality as well as copyright for prompts and generated material, and read the model provider's commercial terms on who holds rights in outputs and whether your inputs are used for training. Check the provider's current page, because those terms change.",
+      "bullets": []
+    },
+    {
+      "heading": "Control matters as much as ownership",
+      "text": "A signed assignment is of little use on the day a relationship ends if the code sits in the agency's repository and the agent runs in the agency's cloud account. Ask for the work to happen in your own source control organisation, your own cloud account and your own model provider account from the first week, with the agency's engineers added as users you can remove. Model usage should be billed to you directly.\n\nThis is how we work at Techlio. Work happens in the client's accounts and repositories where possible, code lives in the client's repositories, and intellectual property transfers to the client, with ownership passing on payment.",
+      "bullets": []
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "We would not sign an arrangement where you receive only a licence to use the agent while the agency keeps the prompts, eval set or orchestration code as its own product,unless you are knowingly buying a product. We would also not demand ownership of an agency's general-purpose internal libraries. A perpetual licence gives you what you need. And do not leave ownership to be settled after the build.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "If we paid for the AI agent, do we not own it automatically?",
+      "answer": "Not necessarily. US and UK guidance both say a contractor generally keeps copyright in commissioned work unless a written agreement transfers it. Make sure the contract contains an explicit assignment of all deliverables."
+    },
+    {
+      "question": "Should prompts and eval sets be named in the contract?",
+      "answer": "Yes. They hold much of the agent's behaviour and the means to test it. Name them as deliverables so nobody can treat them as the agency's working materials."
+    },
+    {
+      "question": "Can the agency reuse what it built for us with other clients?",
+      "answer": "Its general know-how and pre-existing tools, usually yes, and that is reasonable. Your data, your prompts, your eval cases and code written specifically for you should not be reused without your written consent."
+    }
+  ],
+  "related": [
+    "ai-agents",
+    "product-development",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "U.S. Copyright Office, Circular 30: Works Made for Hire",
+      "url": "https://www.copyright.gov/circs/circ30.pdf"
+    },
+    {
+      "title": "UK Intellectual Property Office: Ownership of copyright works",
+      "url": "https://www.gov.uk/ownership-of-copyright-works"
+    },
+    {
+      "title": "U.S. Copyright Office: Copyright Office Releases Part 2 of Artificial Intelligence Report",
+      "url": "https://www.copyright.gov/newsnet/2025/1060.html"
+    }
+  ]
+}
