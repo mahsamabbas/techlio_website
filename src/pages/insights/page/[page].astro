@@ -1,0 +1,12 @@
+---
+// Older pages of the Insights list: /insights/page/2/, /insights/page/3/ ...
+import InsightsPage from '../../../components/InsightsPage.astro';
+import { insightPages } from '../../../lib/content.js';
+
+export function getStaticPaths() {
+  return Array.from({ length: Math.max(insightPages - 1, 0) }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+const page = Number(Astro.params.page);
+---
+
+<InsightsPage page={page} />

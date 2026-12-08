@@ -25,6 +25,10 @@ export const insights = Object.values(import.meta.glob('../../content/insights/*
   .map((m) => m.default)
   .sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.title.localeCompare(b.title));
 
+/** Insights list: how many articles one page shows, and how many pages that makes. */
+export const INSIGHTS_PER_PAGE = 12;
+export const insightPages = Math.max(1, Math.ceil(insights.length / INSIGHTS_PER_PAGE));
+
 export const pages = { home, process: processPage, about, contact, privacy, terms, careers };
 export { site };
 

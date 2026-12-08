@@ -1,0 +1,57 @@
+---
+// One page of the Insights list. Page 1 is /insights/, later pages are /insights/page/2/ and so on.
+import Base from '../layouts/Base.astro';
+import Closing from './Closing.astro';
+import { insights, insightPages, INSIGHTS_PER_PAGE, breadcrumbSchema, longDate } from '../lib/content.js';
+
+const { page = 1 } = Astro.props;
+const total = insightPages;
+const items = insights.slice((page - 1) * INSIGHTS_PER_PAGE, page * INSIGHTS_PER_PAGE);
+const href = (n) => (n === 1 ? '/insights/' : `/insights/page/${n}/`);
+// Show the first, last and the pages around the current one; gaps become an ellipsis.
+const shown = Array.from({ length: total }, (_, i) => i + 1).filter((n) => n === 1 || n === total || Math.abs(n - page) <= 1);
+const title = page === 1 ? 'AI Engineering Insights: Guides and Comparisons' : `AI Engineering Insights: Page ${page} of ${total}`;
+---
+
+<Base
+  title={title}
+  description="Practical guides and comparisons on AI agents, n8n and workflow automation, RAG, AI security and running AI in production, written by Techlio's engineers."
+  schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights/' }, ...(page > 1 ? [{ name: `Page ${page}`, path: href(page) }] : [])])]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Insights</span>
+      <h1>What we have learned <span class="accent">shipping AI.</span></h1>
+      <p class="lede">Guides and comparisons from our engineers on agents, automation and running AI in production. Each one opens with the short answer.</p>
+      <div class="insight-list" id="articles">
+        {
+          items.map((a) => (
+            <article class="insight-card">
+              <p class="case-tag">{a.category} <span>{longDate(a.date)}</span></p>
+              <h2><a href={`/insights/${a.slug}/`}>{a.title}</a></h2>
+              <p>{a.description}</p>
+              <span class="more">Read the article</span>
+            </article>
+          ))
+        }
+      </div>
+      {
+        total > 1 && (
+          <nav class="pager" aria-label="Insights pages">
+            {page > 1 ? <a class="pager-step" href={href(page - 1)} rel="prev">Newer</a> : <span class="pager-step" aria-disabled="true">Newer</span>}
+            <ol>
+              {shown.map((n, i) => (
+                <>
+                  {i > 0 && n - shown[i - 1] > 1 && <li class="pager-gap" aria-hidden="true">…</li>}
+                  <li>{n === page ? <span aria-current="page">{n}</span> : <a href={href(n)} aria-label={`Page ${n}`}>{n}</a>}</li>
+                </>
+              ))}
+            </ol>
+            {page < total ? <a class="pager-step" href={href(page + 1)} rel="next">Older</a> : <span class="pager-step" aria-disabled="true">Older</span>}
+          </nav>
+        )
+      }
+    </div>
+  </section>
+  <Closing title="Have a question we have not answered?" text="Bring it to a scoping call. A senior engineer will answer it for your situation." />
+</Base>
