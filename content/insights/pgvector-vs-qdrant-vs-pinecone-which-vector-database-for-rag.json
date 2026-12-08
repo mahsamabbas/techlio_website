@@ -1,0 +1,91 @@
+{
+  "slug": "pgvector-vs-qdrant-vs-pinecone-which-vector-database-for-rag",
+  "title": "pgvector vs Qdrant vs Pinecone: which vector database should a RAG system use?",
+  "metaTitle": "pgvector vs Qdrant vs Pinecone for RAG: How to Choose",
+  "description": "How pgvector, Qdrant and Pinecone differ for retrieval-augmented generation, and the signs that tell you when PostgreSQL is enough and when a dedicated vector database is worth it.",
+  "category": "Comparison",
+  "date": "2026-12-08",
+  "updated": "2026-12-08",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "If your application already runs on PostgreSQL, start with pgvector: your embeddings sit beside the data and permissions you already have, and there is one less system to operate. Move to a dedicated vector database when collection size, latency targets or filtering needs outgrow a single Postgres instance. Choose Qdrant if you want the option to self-host, and Pinecone if you want a fully managed service and no infrastructure to run.",
+  "sections": [
+    {
+      "heading": "What each one is",
+      "text": "All three store embeddings and return the nearest matches to a query. They differ in who runs them.",
+      "bullets": [
+        "pgvector is an extension for PostgreSQL. Vectors become a column type in tables you already have, queried with SQL.",
+        "Qdrant is a dedicated vector search engine. Its documentation lists four ways to run it: open source and self-managed, managed cloud, hybrid cloud and private cloud.",
+        "Pinecone is a managed service that runs on AWS, GCP and Azure. Its serverless architecture keeps data in object storage and you do not manage nodes."
+      ]
+    },
+    {
+      "heading": "pgvector: the right default for most first builds",
+      "text": "Retrieval in a business system is almost never a pure similarity search. It is \"the closest passages that this user is allowed to see, for this customer, from documents that are still current\". In Postgres those conditions are ordinary joins and WHERE clauses.\n\nAccording to the pgvector documentation, exact search is the default and approximate indexes are opt-in. HNSW gives a better speed and recall trade-off than IVFFlat but builds more slowly and uses more memory. An indexed vector column can have up to 2,000 dimensions, or 4,000 with the half-precision type. Filters are applied after the approximate index scan, so a selective filter can return fewer rows than you asked for. Iterative index scans, added in version 0.8.0, address this by continuing to scan until enough rows are found. Hybrid search is done by combining vector results with Postgres full-text search. Scaling is the same as scaling Postgres: a bigger instance, read replicas, or sharding with a tool such as Citus.\n\nIn our work for Ordaōs, pgvector stores document embeddings in PostgreSQL beside the relational data.",
+      "bullets": []
+    },
+    {
+      "heading": "Qdrant: dedicated search you can host yourself",
+      "text": "Qdrant's documentation describes payload indexes that extend the HNSW graph so that filtering and similarity are evaluated in a single traversal. It supports BM25 full-text search and sparse vectors for hybrid retrieval, and it splits collections into shards across nodes, with a recommended replication factor of at least two for production.\n\nFor buyers with data residency requirements, the deciding feature is deployment choice: you can run it inside your own network. The cost is operational. The documentation notes that the managed cloud handles replication and shard rebalancing for you, while a self-hosted cluster leaves that to your team.",
+      "bullets": []
+    },
+    {
+      "heading": "Pinecone: no infrastructure to run",
+      "text": "Pinecone suits a team that does not want to operate retrieval infrastructure. Its documentation describes metadata filtering that excludes non-matching records before the best matches are found, hybrid search that combines a keyword or sparse signal with a dense one at query time, and namespaces that partition an index, so each customer of a multi-tenant product can have its own.\n\nThe trade-offs: your embeddings live in a vendor's cloud, which needs to pass your data residency and security review, your application now keeps two data stores in sync, and cost follows usage. Check the vendor's current pricing page and model it against your real query and storage volumes before committing.",
+      "bullets": []
+    },
+    {
+      "heading": "How to choose",
+      "text": "Work through the questions in this order.",
+      "bullets": [
+        "Is your data already in PostgreSQL and the collection modest? Use pgvector and spend the saved effort on chunking and evals.",
+        "Do retrieval results depend on per-user or per-tenant permissions held in your database? That favours pgvector, or means careful metadata design in a dedicated store.",
+        "Must the data stay in your own infrastructure? pgvector or self-hosted Qdrant.",
+        "Is vector search the dominant workload, with tight latency targets on a very large collection? A dedicated store, Qdrant or Pinecone.",
+        "Do you have nobody to operate another database? Pinecone or a managed Qdrant plan."
+      ]
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "We would not add a dedicated vector database to a first RAG build just because a tutorial used one. Poor answers in a new RAG system more often trace back to document preparation, chunking and missing evals than to the vector store. We would also not choose on published benchmarks alone. Build an eval set from real questions, load a representative slice of your own documents, and measure recall and latency with your own filters. Keep retrieval code behind a small interface so that a later move is a contained change.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do we need a vector database at all for RAG?",
+      "answer": "You need somewhere to store and search embeddings, but it does not have to be a separate product. For smaller collections pgvector inside PostgreSQL is simpler, and a dedicated store is worth adding only when scale, latency or filtering needs call for it."
+    },
+    {
+      "question": "When should we move from pgvector to a dedicated vector database?",
+      "answer": "When measurements say so: query latency misses its target at your real volume, or index builds and memory strain the database that also serves your application. Decide from your own load tests."
+    },
+    {
+      "question": "Is Qdrant or Pinecone better?",
+      "answer": "Neither in general. Qdrant can be self-hosted and gives more control over where data lives. Pinecone is fully managed and asks less of your team. Choose on data control, operating capacity and budget."
+    }
+  ],
+  "related": [
+    "rag-development",
+    "data-engineering",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "pgvector 0.8.3 documentation (Crunchy Data copy)",
+      "url": "https://access.crunchydata.com/documentation/pgvector/0.8.3/pdf/pgvector.pdf"
+    },
+    {
+      "title": "Qdrant documentation: Overview",
+      "url": "https://qdrant.tech/documentation/overview.md"
+    },
+    {
+      "title": "Pinecone documentation: Architecture",
+      "url": "https://docs.pinecone.io/guides/core-concepts/architecture.md"
+    },
+    {
+      "title": "Pinecone documentation: Indexing overview",
+      "url": "https://docs.pinecone.io/guides/index-data/indexing-overview.md"
+    }
+  ]
+}
