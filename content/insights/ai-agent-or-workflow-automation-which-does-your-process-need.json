@@ -1,0 +1,80 @@
+{
+  "slug": "ai-agent-or-workflow-automation-which-does-your-process-need",
+  "title": "AI agent or workflow automation: which does your process need?",
+  "metaTitle": "AI Agent vs Workflow Automation: Which Do You Need?",
+  "description": "How to tell whether a business process needs an AI agent or a fixed workflow with AI steps, and why the simpler option is usually the right first build.",
+  "category": "Comparison",
+  "date": "2026-12-09",
+  "updated": "2026-12-09",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "If you can draw the process as a flowchart before you build it, you need a workflow: fixed steps in code, with a model doing the reading, classifying or drafting inside some of them. You need an agent only when the steps cannot be known in advance and the system has to decide what to do next from what it finds. Most back-office processes are the first kind, and a workflow is cheaper, faster and easier to test.",
+  "sections": [
+    {
+      "heading": "The difference in one paragraph",
+      "text": "Both use a language model. The difference is who decides the order of the steps. Anthropic's engineering guide on building agents draws the line clearly: in a workflow, models and tools follow paths written in code in advance, and in an agent, the model directs its own process and chooses which tools to use as it goes.\n\nA workflow that reads an invoice, extracts the fields and checks them against a purchase order uses AI, but the path is fixed, so it is not an agent. An agent given the instruction \"find out why this customer's order is late and fix it\" has to choose which systems to look in, in what order, and when it is finished.",
+      "bullets": []
+    },
+    {
+      "heading": "When a workflow is the right build",
+      "text": "A workflow fits when the task is well defined and you care more about the same result every time than about flexibility.",
+      "bullets": [
+        "The inputs arrive in a known form: an email, a PDF, a form, a new CRM record.",
+        "The steps are the same for every case, with a small number of branches you can list.",
+        "There are rules that must always hold, such as totals matching or a required approval.",
+        "You need to explain to an auditor or a customer exactly what happened to a case.",
+        "Volume is high enough that cost and speed per case matter."
+      ]
+    },
+    {
+      "heading": "When an agent earns its cost",
+      "text": "An agent fits open-ended work where you cannot predict the number or order of steps, so a fixed path would either fail or need a branch for every situation.",
+      "bullets": [
+        "Investigations: tracing a problem across several systems where each finding decides the next query.",
+        "Research and analysis over sources that differ from case to case.",
+        "Support requests that range widely and need several tools used in combination.",
+        "Software tasks, where the files to change depend on the code."
+      ]
+    },
+    {
+      "heading": "What the agent costs you",
+      "text": "The same guide is direct about the trade: agentic systems usually give up speed and cost to gain task performance, and its advice is to look for the simplest solution and add complexity only when it demonstrably improves outcomes.\n\nAn agent usually makes more model calls per case than a workflow, so each case costs more and takes longer. A wrong decision early in a run carries into every later step. Testing is harder, because two runs on the same input can take different routes. And an agent with tools needs tighter permissions, approval points and logging, because it chooses its own actions. The extra capability has to be worth that for the task.",
+      "bullets": []
+    },
+    {
+      "heading": "The middle ground most projects land on",
+      "text": "The choice is rarely all or nothing. The patterns between a single prompt and a full agent cover most real needs: a chain of prompts where each step checks the last, a router that classifies a case and sends it down the right fixed path, steps that run in parallel, and a second model call that reviews the first.\n\nA common design is a workflow with one agentic step. The intake, validation and write-back are fixed code. One step in the middle, such as working out what a messy customer request is asking for, is given to a model with a few tools and a limit on how many turns it may take.",
+      "bullets": []
+    },
+    {
+      "heading": "How to decide, and what we would not recommend",
+      "text": "Take twenty real cases and write down the steps a competent person takes for each. If the lists look the same, build a workflow. If they differ in length and order, test whether a router with three or four fixed paths covers them. Only if it does not is an agent the right tool. Keep those cases as the start of an eval set.\n\nWe would not start with an agent because the word is on the roadmap, and we would not give an agent a process that has hard compliance rules and a known path. We also would not force a workflow onto work that is exploratory by nature, because you end up maintaining branches that still miss cases.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is an n8n or Zapier automation with an AI step an agent?",
+      "answer": "Usually not. If the steps run in a fixed order and the model only fills in one of them, it is a workflow with an AI step. For a predictable process that is the better design."
+    },
+    {
+      "question": "Can we start with a workflow and move to an agent later?",
+      "answer": "Yes, and it is the order we would suggest. The integrations, validation rules, logging and eval cases you build for the workflow are all reused. You then replace only the step where fixed logic is not coping."
+    },
+    {
+      "question": "Are agents less reliable than workflows?",
+      "answer": "On a well-defined task, a fixed workflow is more predictable because it has fewer decisions to get wrong. On open-ended tasks an agent can succeed where a fixed path cannot. Match the design to the task and measure it with evals."
+    }
+  ],
+  "related": [
+    "ai-workflow-automation",
+    "ai-agents",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "Anthropic: Building effective agents",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+  ]
+}
