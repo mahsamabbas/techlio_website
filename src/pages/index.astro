@@ -10,7 +10,8 @@ import { site, pages, mainServices as services, specialistServices, offers, case
 
 const home = pages.home;
 const pad = (n) => String(n).padStart(2, '0');
-const clients = cases;
+// Unnamed clients carry an illustration, not a client logo, so they stay out of the "trusted by" strip.
+const clients = cases.filter((c) => !c.anonymous);
 const marquee = [...clients, ...clients];
 const featured = pickCases(home.featuredCases);
 const host = (url) => (url ? new URL(url).hostname : '');

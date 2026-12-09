@@ -100,5 +100,9 @@
   "services": [
     "Business automation"
   ],
-  "architecture": "Meta's webhook calls n8n, which verifies the signature, classifies the message, checks for duplicates, looks up the conversation state and routes to the right sub-workflow. User actions become signed calls to a custom WordPress plugin endpoint, and WordPress events come back as WhatsApp notifications. Nine n8n Data Tables act as the built-in database, and all outbound messages go through one delivery pipeline."
+  "architecture": "Meta's webhook calls n8n, which verifies the signature, classifies the message, checks for duplicates, looks up the conversation state and routes to the right sub-workflow. User actions become signed calls to a custom WordPress plugin endpoint, and WordPress events come back as WhatsApp notifications. Nine n8n Data Tables act as the built-in database, and all outbound messages go through one delivery pipeline.",
+  "logo": "/clients/whatsapp-services-marketplace.svg",
+  "logoWidth": 256,
+  "logoHeight": 256,
+  "anonymous": true
 }

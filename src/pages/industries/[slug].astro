@@ -38,7 +38,7 @@ const schema = [
           {work.map((c) => (
             <article class="industry-case">
               <header>
-                {c.logo ? <span class="tile has-logo"><img src={c.logo} alt={`${c.name} logo`} width={c.logoWidth} height={c.logoHeight} loading="lazy" /></span> : <span class="tile" aria-hidden="true">{c.name}</span>}
+                {c.logo ? <span class="tile has-logo"><img src={c.logo} alt={c.anonymous ? "" : `${c.name} logo`} width={c.logoWidth} height={c.logoHeight} loading="lazy" /></span> : <span class="tile" aria-hidden="true">{c.name}</span>}
                 <div>
                   <p class="tech-badge">{c.name} · {c.industry}</p>
                   <h3>{c.headline}</h3>

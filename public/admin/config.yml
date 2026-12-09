@@ -198,6 +198,7 @@ collections:
     editor: { preview: false }
     fields:
       - { label: "Client or product name", name: name, widget: string }
+      - { label: "Client is not named", name: anonymous, widget: boolean, default: false, required: false, hint: "On: the image is an illustration, and the case study is left out of the client logo strips" }
       - { label: "Page address", name: slug, widget: string, hint: "Lowercase words joined by hyphens. Changing this changes the page URL." }
       - { label: "Order", name: order, widget: number, value_type: int, hint: "Lower numbers appear first" }
       - { label: "Client logo", name: logo, widget: image, required: false, hint: "Transparent PNG or SVG works best" }
