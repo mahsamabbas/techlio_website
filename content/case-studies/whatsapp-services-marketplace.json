@@ -1,0 +1,104 @@
+{
+  "slug": "whatsapp-services-marketplace",
+  "order": 20,
+  "name": "WhatsApp services marketplace",
+  "industry": "Home services marketplace, Europe",
+  "categories": [
+    "n8n automation",
+    "WhatsApp Business API",
+    "WordPress integration"
+  ],
+  "headline": "A home-services marketplace that runs inside WhatsApp, on 19 n8n workflows",
+  "overview": "A European local-services marketplace connects private clients with gardeners, cleaners and handymen entirely inside WhatsApp: registration, quote requests, vendor offers, acceptance, messaging and ratings all happen in conversation. Its WordPress and WooCommerce website stays the source of truth for accounts and business data. Techlio designed and built the middleware that makes the two behave as one product, in self-hosted n8n. The client is not named, at its request.",
+  "stack": [
+    "n8n (self-hosted)",
+    "WhatsApp Business Cloud API",
+    "WhatsApp Flows",
+    "WordPress",
+    "WooCommerce",
+    "JavaScript",
+    "Nominatim (OpenStreetMap)"
+  ],
+  "metrics": [
+    {
+      "value": "19",
+      "label": "n8n workflows in production"
+    },
+    {
+      "value": "38",
+      "label": "action and event types bridged to WordPress"
+    },
+    {
+      "value": "678",
+      "label": "automated regression tests, run before every deployment"
+    }
+  ],
+  "challenges": [
+    {
+      "title": "Two platforms with very different models",
+      "text": "A chat API and a WordPress site had to feel like one product, with every registration, quote, offer and rating kept in step on both sides."
+    },
+    {
+      "title": "WhatsApp's 24-hour rule",
+      "text": "Meta blocks free-form messages 24 hours after a user's last reply, and the failure only becomes visible asynchronously. Messages could be lost without anyone noticing."
+    },
+    {
+      "title": "Parallel uploads losing files",
+      "text": "Photos sent as an album arrive as parallel executions, and files were being lost to lost-update races."
+    },
+    {
+      "title": "Templates that change category without notice",
+      "text": "Meta can reclassify a message template from Utility to Marketing, which costs more and blocks delivery to US numbers."
+    },
+    {
+      "title": "Changing a live low-code system safely",
+      "text": "About 150 custom code modules sit inside the workflows. Without tests, any change to one risked breaking a conversation in production."
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Conversation engine",
+      "text": "A state machine per user, persisted in n8n Data Tables, drives registration, quote creation, offers, messaging and ratings step by step in French, with validation and re-asking on bad input."
+    },
+    {
+      "title": "Native in-app forms",
+      "text": "WhatsApp Flows handle multi-screen service selection and quote creation with content that differs per user, including Meta's encrypted data-exchange protocol implemented in custom code."
+    },
+    {
+      "title": "WordPress bridge",
+      "text": "A custom plugin endpoint receives 24 action types from n8n and pushes 14 event types back. Calls are secured with token and user-agent verification and retried on failure."
+    },
+    {
+      "title": "Location-aware vendor matching",
+      "text": "Location pins and typed addresses are resolved to a structured address through Nominatim, and each request is checked against real-time vendor availability for that area."
+    },
+    {
+      "title": "One delivery pipeline",
+      "text": "Every outbound message passes through a single pipeline that handles WhatsApp's messaging rules, templates, pacing, queuing and failure recovery. Blocked messages are queued per user, at most one paid template invite is sent per closed window, and the queue is replayed in order when the user returns."
+    },
+    {
+      "title": "Race-safe uploads",
+      "text": "Album photos are stored with an insert-first, per-photo record model and a settle pass, a database-style fix built inside n8n Data Tables."
+    },
+    {
+      "title": "Monitoring and alerts",
+      "text": "Webhook signatures are verified on every inbound call. Template lifecycle webhooks raise a critical alert within seconds of a category change. Scheduled sweeps expire stale sessions, purge old data and flush queues, and the administrator gets a daily digest by email."
+    },
+    {
+      "title": "Tested like real software",
+      "text": "Every custom code module is extracted into version-controlled files and covered by an offline regression harness that simulates the n8n runtime."
+    }
+  ],
+  "results": [
+    "19 interconnected n8n workflows in production, 483 nodes in total",
+    "Clients and vendors register, request, quote, accept, message and rate without leaving WhatsApp or visiting the website",
+    "38 distinct actions and events kept in step between WhatsApp and WordPress",
+    "Messages blocked by the 24-hour rule are queued and replayed in order instead of being dropped",
+    "678 automated regression tests pass before every deployment",
+    "9 n8n Data Tables hold session state, queues, dedupe ledgers, caches and the error log"
+  ],
+  "services": [
+    "Business automation"
+  ],
+  "architecture": "Meta's webhook calls n8n, which verifies the signature, classifies the message, checks for duplicates, looks up the conversation state and routes to the right sub-workflow. User actions become signed calls to a custom WordPress plugin endpoint, and WordPress events come back as WhatsApp notifications. Nine n8n Data Tables act as the built-in database, and all outbound messages go through one delivery pipeline."
+}

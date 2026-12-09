@@ -27,7 +27,8 @@
     "Workflows need custom code, branching logic or AI agents"
   ],
   "cases": [
-    "ordaos"
+    "ordaos",
+    "whatsapp-services-marketplace"
   ],
   "services": [
     "n8n-ai-automation",

@@ -12,7 +12,8 @@
     "Bookings, quotes and invoices re-typed between tools"
   ],
   "cases": [
-    "carpet-tech"
+    "carpet-tech",
+    "whatsapp-services-marketplace"
   ],
   "services": [
     "n8n-ai-automation",
