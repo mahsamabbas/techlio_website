@@ -1,0 +1,96 @@
+{
+  "slug": "snowflake-vs-bigquery-which-data-warehouse-to-choose",
+  "title": "Snowflake vs BigQuery: which data warehouse should a mid-size company choose?",
+  "metaTitle": "Snowflake vs BigQuery: Which Data Warehouse to Choose",
+  "description": "A plain comparison of Snowflake and BigQuery for mid-size companies: how each one bills, which cloud it ties you to, what AI features it has, and how to choose.",
+  "category": "Comparison",
+  "date": "2026-12-09",
+  "updated": "2026-12-09",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Choose BigQuery if your company already runs on Google Cloud or wants a warehouse with nothing to size or switch on. Choose Snowflake if your data sits in AWS or Azure, if you work across more than one cloud, or if you want direct control over how much compute each team gets. Both handle mid-size analytics and AI workloads well, so the decision usually comes down to your cloud, your billing preference and the skills you already have.",
+  "sections": [
+    {
+      "heading": "The short version",
+      "text": "Both are managed cloud data warehouses that separate storage from compute and are queried in SQL. At mid-size data volumes either is fast enough. The differences that matter are practical ones.",
+      "bullets": [
+        "Cloud: BigQuery is a Google Cloud service. A Snowflake account can be hosted on AWS, Azure or Google Cloud.",
+        "Compute: BigQuery is serverless by default. In Snowflake you create virtual warehouses and choose their size.",
+        "Billing: BigQuery's default charges for the data each query reads. Snowflake charges for the time a warehouse is running.",
+        "AI: both let you call language models from SQL, with different model catalogues."
+      ]
+    },
+    {
+      "heading": "How each one bills",
+      "text": "BigQuery has two compute models. On-demand pricing bills by the amount of data each query processes, and Google's pricing page says queries that fail or are served from cache are not charged. Capacity pricing bills for slots, its unit of compute, by the hour under one of three editions, with optional one-year or three-year commitments on the higher two. Storage is billed separately.\n\nSnowflake bills compute in credits. A virtual warehouse uses credits only while it is running, billed per second with a 60-second minimum each time it starts, and each step up in warehouse size roughly doubles the credits used per hour. The price of a credit varies by region and cloud platform.\n\nWe are not quoting prices here because both vendors change them and they differ by region. Check each vendor's current pricing page.",
+      "bullets": []
+    },
+    {
+      "heading": "What the billing model does to your team",
+      "text": "The models push cost risk to different places. On BigQuery on-demand, an idle warehouse costs nothing for compute, but one careless query over a large unpartitioned table costs real money. The controls are table design and limits on how much a query may scan.\n\nOn Snowflake, a query's cost is bounded by the warehouse it runs on, but a warehouse left running bills whether or not anyone uses it. The controls are suspending idle warehouses and sizing them correctly.\n\nNeither model is cheaper in general. Light, occasional use tends to suit pay-per-query. Steady, predictable workloads tend to suit reserved capacity or a right-sized warehouse. Estimate with your own queries during a trial.",
+      "bullets": []
+    },
+    {
+      "heading": "Cloud fit and lock-in",
+      "text": "This is often the deciding factor. If your applications, logs and marketing data already live in Google Cloud, BigQuery sits next to them with shared identity and billing.\n\nIf you are on AWS or Azure, Snowflake can run in the same cloud and region as your systems. Its documentation notes that data loaded from another cloud's storage may incur transfer charges, so keep the warehouse where the data is. Snowflake is also the easier choice for a group with subsidiaries on different clouds, because the platform behaves largely the same on each.",
+      "bullets": []
+    },
+    {
+      "heading": "AI features in each",
+      "text": "Both now let analysts run language models from SQL. Snowflake's Cortex AI functions cover completion, classification, extraction, summarising, translation and embeddings, with models from providers including OpenAI, Anthropic, Meta and Mistral AI, and are available only in selected regions. BigQuery's AI functions call Gemini models directly and can reach Anthropic Claude, Mistral AI, Llama and open models through its connection to Google's model platform. It also supports embeddings and vector search. In BigQuery, model usage is charged in addition to query compute. Snowflake documents Cortex costs separately, so check them before a large batch job.\n\nThese features suit batch work such as tagging support tickets already in the warehouse. We would not make them the reason for choosing a warehouse. The model catalogues change often, and a production RAG system or agent usually needs its own retrieval layer and evals.",
+      "bullets": []
+    },
+    {
+      "heading": "How to choose, and what we would not recommend",
+      "text": "Start with where your data is, then your workload pattern, then your team's skills.",
+      "bullets": [
+        "Already on Google Cloud, or a small team with no one to manage compute: BigQuery.",
+        "On AWS or Azure, multi-cloud, or sharing data with partners who use Snowflake: Snowflake.",
+        "A small dataset with simple reporting: consider whether PostgreSQL is enough before buying either.",
+        "We would not run both without a clear reason. Two warehouses means two security models and two bills.",
+        "We would not migrate from one to the other for price alone before measuring your own queries on both."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is BigQuery cheaper than Snowflake?",
+      "answer": "It depends on the workload. Pay-per-query suits light or irregular use, and a running warehouse or reserved capacity suits steady use. Run a week of your real queries on a trial of each and compare the bills."
+    },
+    {
+      "question": "Can Snowflake run on Google Cloud?",
+      "answer": "Yes. Snowflake's documentation lists AWS, Google Cloud and Microsoft Azure as hosting platforms. Each account lives on one platform and region, and credit and storage prices vary between them."
+    },
+    {
+      "question": "Do we need a data warehouse before starting an AI project?",
+      "answer": "Not always. A RAG system over documents does not need one. A warehouse matters when the AI feature depends on clean, joined business data, such as forecasting or analytics questions answered from sales and operations records."
+    }
+  ],
+  "related": [
+    "data-engineering",
+    "cloud-devops",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "Google Cloud: BigQuery pricing",
+      "url": "https://cloud.google.com/bigquery/pricing"
+    },
+    {
+      "title": "Snowflake documentation: Understanding compute cost",
+      "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute"
+    },
+    {
+      "title": "Snowflake documentation: Supported cloud platforms",
+      "url": "https://docs.snowflake.com/en/user-guide/intro-cloud-platforms"
+    },
+    {
+      "title": "Snowflake documentation: Cortex AI Functions",
+      "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql"
+    },
+    {
+      "title": "Google Cloud: BigQuery generative AI overview",
+      "url": "https://docs.cloud.google.com/bigquery/docs/generative-ai-overview"
+    }
+  ]
+}
