@@ -1,0 +1,76 @@
+{
+  "slug": "fixed-price-or-time-and-materials-how-to-contract-an-ai-project",
+  "title": "Fixed price or time and materials: how to contract an AI project",
+  "metaTitle": "Fixed Price vs Time and Materials for an AI Project",
+  "description": "Why a fixed price for a whole AI build is risky for both sides, where fixed price does work, and how to structure a phased contract with caps, eval-based acceptance and clear exit points.",
+  "category": "Guide",
+  "date": "2026-12-10",
+  "updated": "2026-12-10",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Use a fixed price for the parts of an AI project that can be specified in advance: a short prototype or discovery phase, and well-understood integration work. Use time and materials with a cap and milestones for the part nobody can specify yet, which is getting answer quality to the level the business needs. A single fixed price for the whole build, agreed before anyone has tested the idea on your data, is the option we would steer you away from.",
+  "sections": [
+    {
+      "heading": "Why AI work is harder to fix-price than ordinary software",
+      "text": "In ordinary software, a specification can say what the system does. If the invoice screen has to total the line items, it either does or it does not, and a supplier can estimate the work.\n\nAn AI feature has a second unknown: how often the output is right. That depends on your data, on how messy the real inputs are, and on cases nobody thought of. You find out by building an eval set from real cases and measuring. Until that measurement exists, no supplier knows how much work stands between a first version and an acceptable one.\n\nA supplier who fixes the price anyway has two ways to protect themselves: add a large margin for risk, or define done so loosely that a demo passes. Neither helps you.",
+      "bullets": []
+    },
+    {
+      "heading": "Where a fixed price works",
+      "text": "Fixed price is the right model when the scope is narrow, the time is short, and the deliverable is a thing you can inspect instead of a quality level. That describes more of an AI project than people expect.",
+      "bullets": [
+        "A time-boxed prototype or discovery phase with named deliverables: a working prototype on your data, an architecture record, an eval baseline and an estimate for the build. Our own 14-day sprint is fixed scope for this reason.",
+        "Integrations with documented systems, such as connecting to a CRM or a ticketing tool through its API.",
+        "Infrastructure setup: environments, deployment pipeline, logging and monitoring."
+      ]
+    },
+    {
+      "heading": "Where time and materials works, and how to stop it running away",
+      "text": "Time and materials suits the phase where the team improves answer quality against the eval set, handles the exceptions real data throws up, and adjusts scope as you learn what users need. You pay for the work done and can change direction without renegotiating.\n\nThe risk is an open-ended bill. Uncapped time and materials with no milestones is the other option we would not recommend. These controls make it manageable.",
+      "bullets": [
+        "A budget cap per phase. Work stops at the cap unless you approve more in writing.",
+        "Milestones every two to four weeks, each ending in something you can use or test, not a status report.",
+        "Named people and their rates, so you know whether seniors are doing the work.",
+        "A weekly view of hours spent, eval scores and what is left.",
+        "The right to stop at the end of any milestone and keep everything built so far."
+      ]
+    },
+    {
+      "heading": "The structure most buyers should ask for",
+      "text": "Most projects fit a phased contract that mixes the two models. Each phase reduces the uncertainty of the next, so the estimate improves as you go.\n\nPhase one is a fixed-price prototype or discovery. It tells you whether the idea works on your data and produces the eval baseline. Phase two is the production build, run as capped time and materials or as fixed-price milestones now that the baseline makes the scope concrete. Phase three is operation: a retainer or a handover to your team.\n\nIf a supplier insists on a single fixed price for all three before phase one has happened, ask what assumptions the number rests on and what happens when one turns out wrong.",
+      "bullets": []
+    },
+    {
+      "heading": "What to put in the contract whichever model you choose",
+      "text": "The pricing model matters less than a few clauses that decide who carries which risk.",
+      "bullets": [
+        "Acceptance tied to the eval set: the agreed cases, the score that counts as a pass, and who signs off.",
+        "Change control: how a change in scope is priced and approved before work starts on it.",
+        "Who pays for model and cloud usage during the build and after launch.",
+        "Ownership of source code, prompts, eval sets and data, and when it transfers.",
+        "Exit terms: notice period, handover of code and documentation, and access to accounts.",
+        "What happens if the model provider changes or retires a model during the project."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is fixed price always safer for the buyer?",
+      "answer": "No. It moves the estimating risk to the supplier, who prices that risk in or narrows the definition of done. For well-specified work that trade is fair. For work that depends on untested data, you often pay more for less certainty than the number suggests."
+    },
+    {
+      "question": "Can an AI supplier guarantee accuracy in the contract?",
+      "answer": "A supplier can commit to a pass score on an agreed eval set once a baseline exists. Be wary of an accuracy guarantee offered before anyone has measured the system on your real cases. There is nothing behind the number yet."
+    },
+    {
+      "question": "How do we compare a fixed-price quote with a time and materials estimate?",
+      "answer": "Ask both suppliers for the same things: deliverables per phase, assumptions, who does the work, how acceptance is tested, and what happens when an assumption fails. The quote with the clearer assumptions is usually the more reliable one."
+    }
+  ],
+  "related": [
+    "ai-architecture-sprint",
+    "ai-consulting",
+    "ai-agents"
+  ],
+  "sources": []
+}
