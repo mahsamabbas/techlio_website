@@ -1,0 +1,90 @@
+{
+  "slug": "how-to-reduce-llm-api-costs-caching-batching-and-model-routing",
+  "title": "How to reduce LLM API costs: prompt caching, batching and model routing",
+  "metaTitle": "How to Reduce LLM API Costs: Caching, Batching, Routing",
+  "description": "Where the money in an LLM bill goes and the order to cut it in: measure cost per feature, cache repeated prompt prefixes, batch work that can wait, and route simple tasks to smaller models.",
+  "category": "Guide",
+  "date": "2026-12-10",
+  "updated": "2026-12-10",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Most LLM bills come down with four changes, in this order: measure cost per feature, cache the part of the prompt that repeats, move work that does not need an instant answer to a batch endpoint, and send simple tasks to a smaller model. Each one is checked against an eval set, so you know the saving did not cost you answer quality. Switching provider is usually the last thing to try, not the first.",
+  "sections": [
+    {
+      "heading": "Find out where the money goes first",
+      "text": "A model bill is input tokens plus output tokens, multiplied by a price that depends on the model. The invoice gives you the total. It does not tell you which feature or prompt is responsible.\n\nBefore changing anything, log every model call with the feature that made it, the model, input tokens, cached tokens and output tokens. A week of that data usually shows that one or two call types produce most of the spend. Those are the ones worth optimising.",
+      "bullets": [
+        "Long system prompts and tool definitions sent again on every request.",
+        "Retrieval that passes far more context than the answer needs.",
+        "Agent loops that resend the whole conversation on every step.",
+        "A large model doing classification or extraction work a small one could do."
+      ]
+    },
+    {
+      "heading": "Cache the part of the prompt that repeats",
+      "text": "Prompt caching lets the provider reuse its work on the start of a prompt when the next request begins with the same content. It suits assistants with long instructions, agents with many tool definitions, and repeated questions against the same document.\n\nAnthropic's documentation prices a cache read at a tenth of the normal input price or lower, depending on the model. Writing to the cache costs more than normal input: 1.25 times for the default five-minute lifetime and 2 times for the one-hour option. OpenAI's guide says caching is on by default for supported models and that cached input can be discounted by up to 95 percent, depending on the model.\n\nBoth vendors match on the prefix, so prompt layout decides whether you get the discount at all.",
+      "bullets": [
+        "Put stable content first: instructions, tool definitions, reference material. Put the user's question, timestamps and anything per-request at the end.",
+        "Keep the prefix identical between calls. On Claude, a change to a tool definition invalidates the whole cache.",
+        "Check the cached-token counts in the API response. If they are zero, the cache is not being hit."
+      ]
+    },
+    {
+      "heading": "Batch the work that can wait",
+      "text": "Both OpenAI and Anthropic offer a batch interface priced at 50 percent below their standard API. You submit requests in bulk and collect the results later. OpenAI states a target of 24 hours, and Anthropic says batches finish within 24 hours and often much sooner.\n\nThat rules it out for anything a user is waiting on. It fits work that already runs in the background: nightly document classification, enriching records, summarising yesterday's tickets, and eval runs.\n\nAnthropic's documentation says the caching multipliers stack with the batch discount, so a batch job with a shared prefix can use both.",
+      "bullets": []
+    },
+    {
+      "heading": "Route simple tasks to smaller models",
+      "text": "Each provider sells a range of models at very different prices. Many production steps do not need the largest: classifying an email, extracting fields from a form, deciding which tool to call, rewriting a search query.\n\nRouting means choosing the model per task instead of per product. The safe way to do it is with the eval set. Run the cheaper model on the same cases, compare the scores, and move the task only if quality holds. Keep the larger model for the steps where the evals show a real difference, such as multi-step reasoning or drafting text a customer will read.\n\nCheck each vendor's current pricing page before doing the sums, because model line-ups and prices change often.",
+      "bullets": []
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "Some cost-cutting moves look attractive and cause more trouble than they save.",
+      "bullets": [
+        "Cutting context or shortening prompts without an eval run. A cheaper wrong answer is not a saving.",
+        "Self-hosting an open model to avoid API fees before you have steady, high volume. You swap a per-token bill for GPU capacity and engineers to run it.",
+        "Switching provider for a lower list price as the first step. Prompts, tool calls and evals all need retesting, and the changes above usually save more.",
+        "Caching whole answers for questions that depend on the user's permissions or on fresh data."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is prompt caching?",
+      "answer": "A provider feature that reuses the processing of a prompt's opening section when later requests start with the same content. Cached input tokens are billed at a lower rate than normal input. It only works if the stable part of the prompt comes first and stays identical between calls."
+    },
+    {
+      "question": "Will a smaller model make answers worse?",
+      "answer": "On some tasks, yes, and on many it makes no measurable difference. The only reliable way to know is to run both models on your own eval set and compare scores before moving a task across."
+    },
+    {
+      "question": "How much can we expect to save?",
+      "answer": "It depends on how much of your prompt repeats, how much of your work can wait, and how many tasks are simple. We would not quote a figure before seeing a week of per-feature usage data."
+    }
+  ],
+  "related": [
+    "llmops",
+    "cloud-devops",
+    "ai-agents"
+  ],
+  "sources": [
+    {
+      "title": "Prompt caching, Claude API documentation (Anthropic)",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+      "title": "Prompt caching guide, OpenAI API documentation",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    },
+    {
+      "title": "Batch API FAQ, OpenAI Help Center",
+      "url": "https://help.openai.com/en/articles/9197833-batch-api-faq"
+    },
+    {
+      "title": "Introducing the Message Batches API (Anthropic)",
+      "url": "https://claude.com/blog/message-batches-api"
+    }
+  ]
+}
