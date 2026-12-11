@@ -21,16 +21,16 @@ const schema = [
 ];
 ---
 
-<Base title={`${p.title}: product engineering`} description={p.summary} schema={schema}>
+<Base title={`${p.title} case study`} description={p.summary} schema={schema}>
   <section class="page-hero">
     <div class="wrap">
-      <a class="back" href="/case-studies/#products">All case studies and products</a>
+      <a class="back" href="/case-studies/">All case studies</a>
+      <img class="case-logo" src={`/products/${p.slug}.svg`} alt="" width="256" height="256" />
       <span class="eyebrow">{p.category}</span>
       <h1>{p.title}</h1>
       <p class="lede">{p.summary}</p>
       <ul class="chips chips-large case-services"><li>{productAiLabels[p.ai]}</li></ul>
       <dl class="facts">
-        <div><dt>Client</dt><dd>Not named</dd></div>
         <div><dt>Role</dt><dd>{productRole}</dd></div>
         <div><dt>Sector</dt><dd>{p.category}</dd></div>
       </dl>
@@ -69,7 +69,7 @@ const schema = [
             <p class="case-tag">{productAiLabels[x.ai]}</p>
             <h2><a href={`/portfolio/${x.slug}/`}>{x.title}</a></h2>
             <p>{x.summary}</p>
-            <span class="more">See the product</span>
+            <span class="more">Read the case study</span>
           </article>
         ))}
       </div>

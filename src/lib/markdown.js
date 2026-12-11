@@ -136,10 +136,10 @@ const caseDoc = (c) => ({
 
 const productDoc = (p) => ({
   path: `/portfolio/${p.slug}/`, title: p.title, description: p.summary, topic: 'Product portfolio',
-  purpose: `What was built for this ${p.category.toLowerCase()} product and the stack used; the client is not named`,
+  purpose: `What was built for this ${p.category.toLowerCase()} product and the stack used`,
   body() {
     return doc({ ...this, parts: [
-      section('Project facts', [`- Client: not named`, `- Sector: ${p.category}`, `- Role: ${productRole}`, `- AI scope: ${productAiLabels[p.ai]}`, `- Stack: ${p.stack.join(', ')}`].join('\n')),
+      section('Project facts', [`- Sector: ${p.category}`, `- Role: ${productRole}`, `- AI scope: ${productAiLabels[p.ai]}`, `- Stack: ${p.stack.join(', ')}`].join('\n')),
       section('What was built', bullets(p.built)),
       section('How it works', p.flow.map((f, i) => `${i + 1}. ${line(f)}`).join('\n')),
       contactBlock(),
@@ -273,7 +273,7 @@ const company = [home, about, processDoc, contact, careers, legalDoc('privacy', 
 
 const listings = [
   listing('/case-studies/', 'Techlio case studies', 'Client work by Techlio, with the stack and reported results for each project.', 'Case studies', 'List of every client case study',
-    () => [{ title: 'Case studies', entries: caseDocs.map(entry) }, { title: 'Product portfolio (clients not named)', entries: productDocs.map(entry) }]),
+    () => [{ title: 'Case studies', entries: caseDocs.map(entry) }, { title: 'Product case studies', entries: productDocs.map(entry) }]),
   listing('/insights/', 'Techlio insights: guides and comparisons', "Practical guides and comparisons on AI agents, automation, RAG, AI security and running AI in production, written by Techlio's engineers.", 'Insights', 'List of every article',
     () => [{ title: 'Articles, newest first', entries: insightDocs.map((d) => ({ ...entry(d), note: `${d.description} (updated ${d.updated})` })) }]),
   listing('/technologies/', 'Technologies Techlio works with', 'The models, frameworks, databases and platforms Techlio builds with, and what it builds on each.', 'Technologies', 'List of every technology page',

@@ -47,7 +47,7 @@ export function GET() {
     '',
     ...cases.map((c) => `- [${c.name}](${md(`/case-studies/${c.slug}/`)}): ${clean(c.headline)} (${c.industry})`),
     '',
-    '## Product portfolio (clients not named)',
+    '## Product case studies',
     '',
     ...products.map((p) => `- [${clean(p.title)}](${md(`/portfolio/${p.slug}/`)}): ${clean(p.summary)} (${p.category})`),
     '',
