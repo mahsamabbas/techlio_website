@@ -1,0 +1,96 @@
+{
+  "slug": "langchain-vs-langgraph-which-to-build-an-ai-agent-on",
+  "title": "LangChain vs LangGraph: which should you build an AI agent on?",
+  "metaTitle": "LangChain vs LangGraph: Which to Build an AI Agent On",
+  "description": "LangChain and LangGraph are two layers of one stack, not rivals. What each does since the 1.0 releases, and which fits which kind of AI agent.",
+  "category": "Comparison",
+  "date": "2026-12-11",
+  "updated": "2026-12-11",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "They are two layers of one stack, not competitors. LangChain is the higher-level framework for building a standard tool-calling agent quickly, and since version 1.0 its agents run on LangGraph underneath. Use LangChain when the agent fits the usual loop of model, tools and answer. Drop down to LangGraph when you need to control the steps yourself, pause for a person's approval, or run a process that lasts hours or days.",
+  "sections": [
+    {
+      "heading": "What each one is",
+      "text": "Both are open-source libraries from the same company. LangChain 1.0 and LangGraph 1.0 were released together on 22 October 2025, and the project's documentation now describes them as a framework and a runtime.",
+      "bullets": [
+        "LangChain is the framework. It gives you one interface to models and tools from different providers, a ready-made agent loop (create_agent), and middleware: hooks that change what happens at each step. Built-in middleware covers human approval of tool calls, summarising long conversations and redacting personal data before it reaches the model.",
+        "LangGraph is the runtime. You define the state, the steps and the paths between them yourself. In return you get durable execution with checkpoints, persistence, streaming and the ability to pause for a person and resume later.",
+        "LangChain's agent is built on LangGraph. Choosing LangChain means choosing LangGraph with sensible defaults already set."
+      ]
+    },
+    {
+      "heading": "When LangChain is enough",
+      "text": "The documentation positions LangChain for getting an agent working quickly and for applications without complex orchestration. That covers a large share of business agents: a support assistant that looks things up and drafts a reply, or an internal agent that answers questions over company data.",
+      "bullets": [
+        "The work fits the default loop: the model picks a tool, reads the result, and repeats until it can answer.",
+        "You want to compare or switch model providers without rewriting the agent.",
+        "The customisation you need, such as an approval step or redaction, is available as middleware.",
+        "The team is new to agents and benefits from one standard way of doing things."
+      ]
+    },
+    {
+      "heading": "When to drop down to LangGraph",
+      "text": "LangGraph asks for more design work, so it should earn its place. The maintainers point to these cases.",
+      "bullets": [
+        "The process mixes fixed steps with model-driven ones, for example validate, then let the model decide, then always write an audit record.",
+        "The process is long-running and has to survive a restart or a failed step without starting again.",
+        "The workflow is sensitive, and a person must review or edit the state before it continues.",
+        "You need tight control over latency and cost, which means deciding exactly when the model is called."
+      ]
+    },
+    {
+      "heading": "You can combine them",
+      "text": "This is not an either-or decision. An agent built with LangChain's create_agent can run as one step inside a larger LangGraph workflow. A sensible path is to start with LangChain, find the parts where the default loop is not enough, and move only those parts into an explicit graph.\n\nThe documentation also describes a third layer, Deep Agents, which it calls a harness: a more opinionated package with planning, sub-agents and a file system for long, autonomous tasks. Most business processes do not need that much autonomy.",
+      "bullets": []
+    },
+    {
+      "heading": "If you last looked before 1.0",
+      "text": "Much of what is written about these libraries predates October 2025 and shows patterns that have since moved.",
+      "bullets": [
+        "Older LangChain functionality was moved out of the main package into langchain-classic, which is kept for backward compatibility.",
+        "LangGraph's own prebuilt agent, create_react_agent, is deprecated in favour of LangChain's create_agent.",
+        "Both projects committed to no breaking changes until 2.0, which answers the old complaint that the API changed too often.",
+        "Check the date on any tutorial, and check the current documentation for versions, because both libraries keep moving."
+      ]
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "We would not pick a framework before the process is understood. For a single prompt or a simple fixed sequence, direct API calls are easier to maintain, and a workflow tool may fit better than an agent at all. We would not build a multi-agent graph where one agent with well-described tools would do the job.\n\nThese two are also not the only options. The LangChain documentation itself lists other runtimes, such as Temporal and Inngest, and other frameworks, such as the OpenAI Agents SDK and Vercel's AI SDK. Whichever you choose, the result depends more on an eval set built from real cases, tracing on every request and tightly scoped tool permissions than on the framework.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is LangGraph replacing LangChain?",
+      "answer": "No. Since version 1.0, LangChain's agents are built on LangGraph, and the two are maintained as separate layers: LangChain for standard agents, LangGraph for custom orchestration."
+    },
+    {
+      "question": "Do we have to rewrite a LangChain app built before 1.0?",
+      "answer": "Not straight away. Older functionality lives in the langchain-classic package for backward compatibility, and the project publishes migration guides. Plan the move for the next time you change the agent, and run your eval set before and after."
+    },
+    {
+      "question": "Does either one lock us into a model provider?",
+      "answer": "No. LangChain's model and tool interfaces are the same across providers. Switching is still not free, because models behave differently, so score the new model against your eval set before you move."
+    }
+  ],
+  "related": [
+    "ai-agents",
+    "rag-development",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "LangChain Blog: LangChain and LangGraph Agent Frameworks Reach v1.0 Milestones",
+      "url": "https://www.langchain.com/blog/langchain-langgraph-1dot0"
+    },
+    {
+      "title": "LangChain Docs: Frameworks, runtimes, and harnesses",
+      "url": "https://docs.langchain.com/oss/python/concepts/products"
+    },
+    {
+      "title": "LangChain Docs: What's new in LangGraph v1",
+      "url": "https://docs.langchain.com/oss/python/releases/langgraph-v1"
+    }
+  ]
+}
