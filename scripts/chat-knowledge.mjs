@@ -13,6 +13,8 @@ lines.push('', 'FIXED-SCOPE OFFERS:');
 for (const s of load('offers')) lines.push(`- ${clean(s.title)} (/${s.slug}/): ${clean(s.answer || s.description)}`);
 lines.push('', 'CASE STUDIES (client, industry, what was built, results):');
 for (const c of load('case-studies')) lines.push(`- ${c.name} (/case-studies/${c.slug}/), ${clean(c.industry)}: ${clean(c.headline)}. ${(c.metrics || []).slice(0, 3).map((m) => `${m.value} ${clean(m.label)}`).join('; ')}.${c.duration ? ` Engagement: ${clean(c.duration)}.` : ''}`);
+lines.push('', 'PRODUCT PORTFOLIO (client names are not published; Techlio engineering was on the delivery team from first build to release):');
+for (const p of load('products')) lines.push(`- ${clean(p.title)} (/portfolio/${p.slug}/), ${p.category}: ${clean(p.summary)} Stack: ${p.stack.join(', ')}.`);
 lines.push('', 'INDUSTRIES WITH PAGES:');
 for (const i of load('industries')) lines.push(`- ${i.name} (/industries/${i.slug}/)`);
 lines.push('', 'TECHNOLOGIES (each has a page under /technologies/<slug>/):');

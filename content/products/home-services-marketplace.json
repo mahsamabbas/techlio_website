@@ -1,0 +1,24 @@
+{
+  "slug": "home-services-marketplace",
+  "order": 15,
+  "title": "Multi-vendor home services marketplace",
+  "category": "Commerce",
+  "ai": "ready",
+  "summary": "A marketplace that connects homeowners with trades businesses and product vendors.",
+  "built": [
+    "API integrations for data flow between vendors and the marketplace",
+    "Multi-tenant performance and secure data handling",
+    "Automation workflows for vendor matching and user engagement",
+    "Architecture prepared for LLM APIs, RAG and AI agents"
+  ],
+  "stack": [
+    "Vue.js",
+    "Python"
+  ],
+  "flow": [
+    "Homeowner request",
+    "Vendor matching",
+    "Quote",
+    "Job booked"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "geolocation-social-network",
+  "order": 26,
+  "title": "Geolocation social network",
+  "category": "Consumer apps",
+  "ai": "ready",
+  "summary": "A mobile app where people discover and share recommendations for places around them.",
+  "built": [
+    "React Native app with location services",
+    "API integration and a backend built to scale",
+    "Architecture prepared for LLM APIs and RAG"
+  ],
+  "stack": [
+    "React Native",
+    "REST APIs"
+  ],
+  "flow": [
+    "Location",
+    "Nearby places",
+    "Shared tips",
+    "Discovery"
+  ]
+}

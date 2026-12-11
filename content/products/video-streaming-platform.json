@@ -1,0 +1,24 @@
+{
+  "slug": "video-streaming-platform",
+  "order": 18,
+  "title": "Video streaming platform",
+  "category": "Consumer apps",
+  "ai": "ready",
+  "summary": "An all-in-one streaming platform for web and mobile.",
+  "built": [
+    "React web app and React Native mobile app",
+    "Laravel backend with secure data handling and performance across devices",
+    "Architecture prepared for LLM and RAG content recommendations"
+  ],
+  "stack": [
+    "React",
+    "React Native",
+    "Laravel"
+  ],
+  "flow": [
+    "Catalogue",
+    "Web and mobile apps",
+    "Playback",
+    "Recommendations"
+  ]
+}

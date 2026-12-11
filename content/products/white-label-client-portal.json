@@ -1,0 +1,27 @@
+{
+  "slug": "white-label-client-portal",
+  "order": 6,
+  "title": "White-label client portal",
+  "category": "Operations",
+  "ai": "live",
+  "summary": "A branded client portal for a US vending-kiosk company, built on top of third-party APIs so customers see one product.",
+  "built": [
+    "Contextual customer assistance with LLMs and AI agents",
+    "Data retrieval with RAG",
+    "Streamlined service workflows",
+    "Architecture, secure data exchange, performance and the branded experience"
+  ],
+  "stack": [
+    "Vue.js",
+    "Laravel",
+    "LLMs",
+    "RAG",
+    "Third-party APIs"
+  ],
+  "flow": [
+    "Customer question",
+    "RAG retrieval",
+    "AI assistant",
+    "Service workflow"
+  ]
+}

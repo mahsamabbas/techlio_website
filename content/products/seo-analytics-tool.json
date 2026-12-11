@@ -1,0 +1,26 @@
+{
+  "slug": "seo-analytics-tool",
+  "order": 23,
+  "title": "SEO analytics tool",
+  "category": "Analytics and learning",
+  "ai": "live",
+  "summary": "A tool that helps businesses monitor search visibility and marketing performance.",
+  "built": [
+    "LLM APIs and AI agents that analyse SEO data",
+    "RAG to retrieve the relevant findings",
+    "Analytics that summarise performance and automate reporting",
+    "Vue.js front end connected to a Laravel backend"
+  ],
+  "stack": [
+    "Vue.js",
+    "Laravel",
+    "LLM APIs",
+    "RAG"
+  ],
+  "flow": [
+    "Search data",
+    "AI analysis",
+    "Performance summary",
+    "Scheduled report"
+  ]
+}

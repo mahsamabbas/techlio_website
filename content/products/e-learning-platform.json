@@ -1,0 +1,25 @@
+{
+  "slug": "e-learning-platform",
+  "order": 25,
+  "title": "E-learning platform",
+  "category": "Analytics and learning",
+  "ai": "live",
+  "summary": "A learning platform that gives students one place for courses, training materials and resources.",
+  "built": [
+    "Contextual content search with LLM APIs and RAG",
+    "Personalised study assistance and AI agent features",
+    "React front end and a PHP backend with API integration"
+  ],
+  "stack": [
+    "React",
+    "PHP",
+    "LLM APIs",
+    "RAG"
+  ],
+  "flow": [
+    "Course material",
+    "RAG search",
+    "Study assistant",
+    "Student answer"
+  ]
+}

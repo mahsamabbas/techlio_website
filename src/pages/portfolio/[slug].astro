@@ -1,0 +1,80 @@
+---
+// One product from the portfolio: work shown without the client's name. Content lives in content/products/.
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import Closing from '../../components/Closing.astro';
+import { products, productAiLabels, productRole, breadcrumbSchema, stackGroups } from '../../lib/content.js';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const stack = stackGroups(p);
+const more = products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 3);
+const schema = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Case studies', path: '/case-studies/' },
+    { name: p.title, path: `/portfolio/${p.slug}/` },
+  ]),
+];
+---
+
+<Base title={`${p.title}: product engineering`} description={p.summary} schema={schema}>
+  <section class="page-hero">
+    <div class="wrap">
+      <a class="back" href="/case-studies/#products">All case studies and products</a>
+      <span class="eyebrow">{p.category}</span>
+      <h1>{p.title}</h1>
+      <p class="lede">{p.summary}</p>
+      <ul class="chips chips-large case-services"><li>{productAiLabels[p.ai]}</li></ul>
+      <dl class="facts">
+        <div><dt>Client</dt><dd>Not named</dd></div>
+        <div><dt>Role</dt><dd>{productRole}</dd></div>
+        <div><dt>Sector</dt><dd>{p.category}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <Section eyebrow="Scope" tint title="What was *built*">
+    <ul class="product-built">{p.built.map((b) => <li>{b}</li>)}</ul>
+  </Section>
+
+  <Section eyebrow="Flow" title="How it *works*">
+    <ol class="product-flow">{p.flow.map((f) => <li>{f}</li>)}</ol>
+  </Section>
+
+  <Section eyebrow="Stack" tint title="Tech *stack*">
+    {stack.groups.length > 0 && (
+      <div class="arch-grid">
+        {stack.groups.map((g) => (
+          <a class="arch-card" href={`/technologies/${g.tech.slug}/`}>
+            <span class="tech-badge">{g.tech.category}</span>
+            <strong>{g.tech.name}</strong>
+            <span class="arch-items">Used here: {g.items.join(', ')}</span>
+          </a>
+        ))}
+      </div>
+    )}
+    {stack.other.length > 0 && stack.groups.length > 0 && <h3 class="sub">Also in the stack</h3>}
+    {stack.other.length > 0 && <ul class="chips chips-large">{stack.other.map((x) => <li>{x}</li>)}</ul>}
+  </Section>
+
+  {more.length > 0 && (
+    <Section eyebrow="More" title={`More in *${p.category.toLowerCase()}*`}>
+      <div class="insight-list">
+        {more.map((x) => (
+          <article class="insight-card">
+            <p class="case-tag">{productAiLabels[x.ai]}</p>
+            <h2><a href={`/portfolio/${x.slug}/`}>{x.title}</a></h2>
+            <p>{x.summary}</p>
+            <span class="more">See the product</span>
+          </article>
+        ))}
+      </div>
+    </Section>
+  )}
+
+  <Closing title="Building something in the same territory?" text="Tell us about it and we will share how we would approach the architecture." />
+</Base>

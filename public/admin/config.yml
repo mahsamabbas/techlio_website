@@ -254,6 +254,28 @@ collections:
             { label: "Answer", name: answer, widget: text } ] }
       - { label: "Related service pages", name: related, widget: list, required: false, field: { label: "Page address", name: item, widget: string }, hint: "For example: ai-agents" }
       - { label: "Sources", name: sources, widget: list, required: false, summary: "{{fields.title}}", fields: [ { label: "Title", name: title, widget: string }, { label: "Link", name: url, widget: string } ] }
+  - name: products
+    label: Product portfolio
+    label_singular: Product
+    folder: content/products
+    extension: json
+    format: json
+    create: true
+    identifier_field: title
+    slug: "{{fields.slug}}"
+    summary: "{{title}}"
+    sortable_fields: [order, title]
+    editor: { preview: false }
+    fields:
+      - { label: "Product title", name: title, widget: string, hint: "Describe the product; do not name the client" }
+      - { label: "Page address", name: slug, widget: string, hint: "Lowercase words joined by hyphens. The URL becomes /portfolio/your-address/" }
+      - { label: "Order", name: order, widget: number, value_type: int }
+      - { label: "Sector", name: category, widget: select, options: ["Healthcare", "Sales and CRM", "Operations", "Hiring and workforce", "Commerce", "Consumer apps", "Analytics and learning"] }
+      - { label: "AI scope", name: ai, widget: select, options: [ { label: "AI features in production", value: live }, { label: "Full-stack build, AI-ready architecture", value: ready }, { label: "Full-stack SaaS build", value: none } ] }
+      - { label: "Summary", name: summary, widget: text, hint: "One or two sentences on what the product does" }
+      - { label: "What was built", name: built, widget: list, field: { label: "Item", name: item, widget: string } }
+      - { label: "Tech stack", name: stack, widget: list, field: { label: "Technology", name: item, widget: string } }
+      - { label: "How it works (four steps)", name: flow, widget: list, field: { label: "Step", name: item, widget: string } }
   - name: industries
     label: Industries
     label_singular: Industry

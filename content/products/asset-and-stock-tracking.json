@@ -1,0 +1,24 @@
+{
+  "slug": "asset-and-stock-tracking",
+  "order": 16,
+  "title": "Asset and stock tracking SaaS",
+  "category": "Operations",
+  "ai": "ready",
+  "summary": "A tracking platform that helps beer companies monitor assets and stock levels in real time.",
+  "built": [
+    "Multi-tenant web application with secure operations",
+    "API integration for real-time data flow",
+    "Architecture prepared for LLM and RAG features"
+  ],
+  "stack": [
+    "React",
+    "Laravel",
+    "PHP"
+  ],
+  "flow": [
+    "Asset scan",
+    "Real-time data",
+    "Stock dashboard",
+    "Manager alert"
+  ]
+}

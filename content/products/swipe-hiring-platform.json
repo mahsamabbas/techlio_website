@@ -1,0 +1,27 @@
+{
+  "slug": "swipe-hiring-platform",
+  "order": 21,
+  "title": "Swipe-based hiring platform",
+  "category": "Hiring and workforce",
+  "ai": "live",
+  "summary": "A hiring platform for web and mobile where employers and candidates discover each other by swiping.",
+  "built": [
+    "AI agents and matching for personalised job recommendations",
+    "Contextual candidate search with LLMs and RAG",
+    "React web app and React Native mobile app",
+    "PHP backend services and API integration"
+  ],
+  "stack": [
+    "React",
+    "React Native",
+    "PHP",
+    "LLMs",
+    "RAG"
+  ],
+  "flow": [
+    "Candidate profile",
+    "AI matching",
+    "Swipe",
+    "Interview"
+  ]
+}

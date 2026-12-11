@@ -1,0 +1,23 @@
+{
+  "slug": "tender-management-platform",
+  "order": 13,
+  "title": "Multi-tenant tender platform",
+  "category": "Operations",
+  "ai": "ready",
+  "summary": "A multi-tenant platform that runs the tender process between organisations and the companies bidding.",
+  "built": [
+    "Secure data workflows across the tender lifecycle",
+    "Automation of tender steps",
+    "Architecture prepared for LLM API integration and RAG"
+  ],
+  "stack": [
+    "React",
+    "Laravel"
+  ],
+  "flow": [
+    "Tender opened",
+    "Submissions",
+    "Review",
+    "Award"
+  ]
+}

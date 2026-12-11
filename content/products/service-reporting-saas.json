@@ -1,0 +1,28 @@
+{
+  "slug": "service-reporting-saas",
+  "order": 29,
+  "title": "Service reporting SaaS",
+  "category": "Operations",
+  "ai": "none",
+  "summary": "A service reporting system that grew, through client feedback, into a SaaS for employee management, workload tracking and customer communication.",
+  "built": [
+    "Web application features and employee management",
+    "Workload tracking and customer communication",
+    "Integrations with SendGrid, Twilio, Stripe and PayPal",
+    "React front end, Laravel backend and MySQL"
+  ],
+  "stack": [
+    "React",
+    "Laravel",
+    "PHP",
+    "MySQL",
+    "Stripe",
+    "Twilio"
+  ],
+  "flow": [
+    "Service report",
+    "Workload tracking",
+    "Customer message",
+    "Subscription billing"
+  ]
+}

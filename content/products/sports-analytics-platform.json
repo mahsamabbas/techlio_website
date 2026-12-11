@@ -1,0 +1,24 @@
+{
+  "slug": "sports-analytics-platform",
+  "order": 22,
+  "title": "Sports analytics platform",
+  "category": "Analytics and learning",
+  "ai": "live",
+  "summary": "A Swedish sports analytics platform that makes it practical to analyse many matches at once.",
+  "built": [
+    "LLM processing of sports data",
+    "AI features that surface the relevant insights and support contextual analysis",
+    "Performance and data handling for multi-match analysis"
+  ],
+  "stack": [
+    "React",
+    "Node.js",
+    "LLMs"
+  ],
+  "flow": [
+    "Match data",
+    "LLM processing",
+    "Insights",
+    "Multi-match view"
+  ]
+}

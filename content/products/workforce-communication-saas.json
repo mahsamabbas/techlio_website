@@ -1,0 +1,27 @@
+{
+  "slug": "workforce-communication-saas",
+  "order": 20,
+  "title": "Workforce communication SaaS",
+  "category": "Hiring and workforce",
+  "ai": "live",
+  "summary": "A platform that connects organisations with skilled workers for real-time jobs and tasks.",
+  "built": [
+    "AI agents for worker matching",
+    "Contextual data retrieval with LLMs and RAG",
+    "Communication and workflow automation",
+    "Vue.js front end and a Laravel backend with API integrations"
+  ],
+  "stack": [
+    "Vue.js",
+    "Laravel",
+    "PHP",
+    "LLMs",
+    "RAG"
+  ],
+  "flow": [
+    "Job posted",
+    "Worker matching",
+    "Messaging",
+    "Task completed"
+  ]
+}

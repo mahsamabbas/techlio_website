@@ -1,0 +1,25 @@
+{
+  "slug": "connected-fitness-app",
+  "order": 24,
+  "title": "Connected fitness app",
+  "category": "Consumer apps",
+  "ai": "live",
+  "summary": "An iOS and Android fitness app connected to workout equipment and wearable sensors.",
+  "built": [
+    "LLM-based workout recommendations",
+    "Training personalised from activity and sensor data",
+    "Real-time integration with equipment and wearables",
+    "Backend services and API integration"
+  ],
+  "stack": [
+    "React Native",
+    "LLM APIs",
+    "Device integrations"
+  ],
+  "flow": [
+    "Sensor data",
+    "Activity history",
+    "LLM recommendation",
+    "Workout"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "logistics-saas",
+  "order": 12,
+  "title": "Logistics SaaS",
+  "category": "Operations",
+  "ai": "live",
+  "summary": "A web and mobile platform for shipment tracking, inventory visibility and operational monitoring.",
+  "built": [
+    "AI agents and RAG that retrieve shipment context",
+    "LLM analysis of logistics data that highlights risks",
+    "Stripe integration",
+    "Web and mobile apps"
+  ],
+  "stack": [
+    "Python",
+    "React",
+    "React Native",
+    "LLMs",
+    "RAG",
+    "Stripe"
+  ],
+  "flow": [
+    "Shipment data",
+    "Context retrieval",
+    "Risk analysis",
+    "Operations decision"
+  ]
+}

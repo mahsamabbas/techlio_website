@@ -1,0 +1,27 @@
+{
+  "slug": "crm-for-sales-teams",
+  "order": 8,
+  "title": "CRM for sales teams",
+  "category": "Sales and CRM",
+  "ai": "live",
+  "summary": "A CRM for sales teams with AI-assisted lead handling, running on AWS.",
+  "built": [
+    "Lead and customer management",
+    "Business data retrieval with LLMs and RAG",
+    "AI-assisted sales workflows that take over repetitive CRM tasks",
+    "API integrations"
+  ],
+  "stack": [
+    "Vue.js",
+    "Laravel",
+    "AWS",
+    "LLMs",
+    "RAG"
+  ],
+  "flow": [
+    "New lead",
+    "Context retrieval",
+    "AI-assisted follow-up",
+    "CRM updated"
+  ]
+}

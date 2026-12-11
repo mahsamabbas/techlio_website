@@ -1,0 +1,27 @@
+{
+  "slug": "care-home-engagement",
+  "order": 7,
+  "title": "Care home engagement platform",
+  "category": "Healthcare",
+  "ai": "live",
+  "summary": "A web and mobile platform that connects care home residents, their families and staff.",
+  "built": [
+    "Personalised content and contextual assistance with LLMs and RAG",
+    "Recommendations from AI agents",
+    "Communication workflows between residents, families and staff",
+    "Laravel backend, APIs and API testing"
+  ],
+  "stack": [
+    "React",
+    "React Native",
+    "Laravel",
+    "LLMs",
+    "RAG"
+  ],
+  "flow": [
+    "Resident activity",
+    "Personalised content",
+    "Family update",
+    "Staff workflow"
+  ]
+}

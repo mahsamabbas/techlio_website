@@ -1,0 +1,27 @@
+{
+  "slug": "training-management-saas",
+  "order": 11,
+  "title": "Training management SaaS for coaches",
+  "category": "Consumer apps",
+  "ai": "live",
+  "summary": "A platform where coaches manage clients, training programmes, groups and payments.",
+  "built": [
+    "Personalised workout planning and exercise recommendations with LLMs and AI agents",
+    "Client management, programmes, progress tracking, groups and payments",
+    "RAG and automation for coach assistance and progress-based guidance",
+    "Deployment on AWS"
+  ],
+  "stack": [
+    "React",
+    "Laravel",
+    "AWS",
+    "LLMs",
+    "RAG"
+  ],
+  "flow": [
+    "Client profile",
+    "Workout plan",
+    "Progress tracking",
+    "Coach guidance"
+  ]
+}

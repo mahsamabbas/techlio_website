@@ -1,0 +1,27 @@
+{
+  "slug": "win-loss-deal-analysis",
+  "order": 2,
+  "title": "Win-loss deal analysis SaaS",
+  "category": "Sales and CRM",
+  "ai": "live",
+  "summary": "A SaaS that shows companies why they win or lose deals, using feedback gathered from customers after each one.",
+  "built": [
+    "Feedback collection and analysis with LLMs and RAG",
+    "AI agents and a chatbot that turn feedback into findings a team can act on",
+    "Dashboards and PDF reports for users and executives",
+    "Python backend logic, Next.js features and the SaaS architecture"
+  ],
+  "stack": [
+    "Python",
+    "Next.js",
+    "LLMs",
+    "RAG",
+    "AI agents"
+  ],
+  "flow": [
+    "Closed deal",
+    "Customer feedback",
+    "AI analysis",
+    "Executive report"
+  ]
+}

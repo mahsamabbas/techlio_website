@@ -1,0 +1,26 @@
+{
+  "slug": "cabinet-estimation-software",
+  "order": 28,
+  "title": "Cabinet estimation software",
+  "category": "Operations",
+  "ai": "live",
+  "summary": "Estimation software for construction and interior design businesses that quote cabinetry.",
+  "built": [
+    "Cabinet configuration: cabinets, materials, accessories and pricing",
+    "Generation of accurate project quotes",
+    "LLM-assisted estimation workflows for faster quoting",
+    "Next.js and React front end with a Node.js backend"
+  ],
+  "stack": [
+    "Next.js",
+    "React",
+    "Node.js",
+    "LLM APIs"
+  ],
+  "flow": [
+    "Room specification",
+    "Cabinet configuration",
+    "AI estimate",
+    "Project quote"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "ai-patient-intake",
+  "order": 1,
+  "title": "AI patient intake and care coordination",
+  "category": "Healthcare",
+  "ai": "live",
+  "summary": "A platform for outpatient clinics that collects patient forms and medical documents, then prepares a structured pre-visit summary so staff walk in prepared.",
+  "built": [
+    "Patient form and medical document collection",
+    "LLM and RAG workflows that extract the key data and write the pre-visit summary",
+    "Patient communication and document management",
+    "Role-based access, audit logs and healthcare API integrations"
+  ],
+  "stack": [
+    "React",
+    "LLM APIs",
+    "RAG",
+    "AI agents"
+  ],
+  "flow": [
+    "Patient forms",
+    "Document extraction",
+    "RAG context",
+    "Pre-visit summary"
+  ]
+}

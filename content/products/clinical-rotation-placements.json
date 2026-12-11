@@ -1,0 +1,27 @@
+{
+  "slug": "clinical-rotation-placements",
+  "order": 3,
+  "title": "Clinical rotation placement platform",
+  "category": "Healthcare",
+  "ai": "live",
+  "summary": "A web and mobile platform that helps nurse practitioner students find and secure clinical rotations.",
+  "built": [
+    "Placement search and contextual retrieval with LLMs and RAG",
+    "Student requests, real-time openings, offer management and contract generation",
+    "Workflow automation with AI agents",
+    "Web and mobile apps on a shared API"
+  ],
+  "stack": [
+    "Python",
+    "LLMs",
+    "RAG",
+    "AI agents",
+    "REST APIs"
+  ],
+  "flow": [
+    "Student request",
+    "Placement search",
+    "Offer",
+    "Signed contract"
+  ]
+}

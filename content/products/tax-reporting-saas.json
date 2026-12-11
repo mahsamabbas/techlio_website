@@ -1,0 +1,26 @@
+{
+  "slug": "tax-reporting-saas",
+  "order": 5,
+  "title": "Tax reporting SaaS",
+  "category": "Operations",
+  "ai": "live",
+  "summary": "A tax reporting platform that retrieves, validates and reports tax data across regions, running on AWS.",
+  "built": [
+    "LLM agents for tax data retrieval and validation",
+    "Tax data processing with multi-region tax logic",
+    "Automated reports and exports, with secure access for employees",
+    "Backend services, API integration and cloud deployment"
+  ],
+  "stack": [
+    "Python",
+    "AWS",
+    "LLM agents",
+    "RAG"
+  ],
+  "flow": [
+    "Tax data",
+    "Validation agent",
+    "Regional rules",
+    "Report export"
+  ]
+}

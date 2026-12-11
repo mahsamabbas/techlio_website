@@ -39,3 +39,7 @@ https://techlio.netlify.app/*  https://techlio.co/:splat  301!
 
 # Service address used in some briefs
 /services/data-engineering/      /data-engineering/                   301
+
+# The product portfolio is a section of the case studies page
+/portfolio/   /case-studies/#products   301
+/portfolio    /case-studies/#products   301

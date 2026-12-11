@@ -1,0 +1,26 @@
+{
+  "slug": "crm-and-sales-management",
+  "order": 4,
+  "title": "CRM and sales management SaaS",
+  "category": "Sales and CRM",
+  "ai": "live",
+  "summary": "A CRM that brings customer management, sales, billing and day-to-day operations into one SaaS.",
+  "built": [
+    "Central workflows for customers, sales, billing and operations",
+    "LLM agents and RAG that pull business context and take over repetitive steps",
+    "Insights that support sales operations",
+    "APIs and dashboards across the platform"
+  ],
+  "stack": [
+    "Python",
+    "JavaScript",
+    "LLM agents",
+    "RAG"
+  ],
+  "flow": [
+    "Customer record",
+    "Business context",
+    "LLM agent",
+    "Sales insight"
+  ]
+}

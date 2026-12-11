@@ -1,0 +1,27 @@
+{
+  "slug": "kitchen-ordering-platform",
+  "order": 14,
+  "title": "Custom kitchen and furniture ordering platform",
+  "category": "Commerce",
+  "ai": "live",
+  "summary": "An ordering platform for custom-made kitchens and furniture, with a content-managed catalogue.",
+  "built": [
+    "Product discovery across catalogue data with LLMs and RAG",
+    "AI-assisted customer interactions",
+    "Custom CMS plugins and a responsive storefront",
+    "Performance, backend and data management work"
+  ],
+  "stack": [
+    "Nuxt.js",
+    "October CMS",
+    "MySQL",
+    "LLMs",
+    "RAG"
+  ],
+  "flow": [
+    "Catalogue",
+    "Product discovery",
+    "Configured order",
+    "Manufacturing"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "music-social-network",
+  "order": 17,
+  "title": "Music social network",
+  "category": "Consumer apps",
+  "ai": "ready",
+  "summary": "An iOS and Android app where people rate artists and playlists and follow what others listen to.",
+  "built": [
+    "Python backend with real-time data flow",
+    "API integrations with external music services",
+    "Architecture prepared for LLM and RAG recommendations"
+  ],
+  "stack": [
+    "React Native",
+    "Python"
+  ],
+  "flow": [
+    "Listener rating",
+    "Music APIs",
+    "Social feed",
+    "Recommendations"
+  ]
+}

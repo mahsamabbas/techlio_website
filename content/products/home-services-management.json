@@ -1,0 +1,28 @@
+{
+  "slug": "home-services-management",
+  "order": 27,
+  "title": "Home services management SaaS",
+  "category": "Operations",
+  "ai": "live",
+  "summary": "One system for a home services business: CRM, projects, employees, contracts, estimates, invoicing, reporting and field operations.",
+  "built": [
+    "LLM APIs, RAG and AI agents that give teams the business context they need",
+    "Automation and workflow assistance for daily operations",
+    "Integrations with QuickBooks, Twilio and Google Maps",
+    "Core CRM, contracts and invoicing features"
+  ],
+  "stack": [
+    "React",
+    "PHP",
+    "LLM APIs",
+    "RAG",
+    "QuickBooks",
+    "Twilio"
+  ],
+  "flow": [
+    "Job request",
+    "Estimate",
+    "Field work",
+    "Invoice"
+  ]
+}

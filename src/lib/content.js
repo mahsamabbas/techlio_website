@@ -20,6 +20,12 @@ export const specialistServices = services.filter((s) => s.specialist);
 export const offers = list(import.meta.glob('../../content/offers/*.json', { eager: true }));
 export const cases = list(import.meta.glob('../../content/case-studies/*.json', { eager: true }));
 export const technologies = list(import.meta.glob('../../content/technologies/*.json', { eager: true }));
+/** Product work shown without client names: the cards under the case studies and the pages at /portfolio/<slug>/. */
+export const products = list(import.meta.glob('../../content/products/*.json', { eager: true }));
+export const productAiLabels = { live: 'AI features in production', ready: 'Full-stack build, AI-ready architecture', none: 'Full-stack SaaS build' };
+export const productRole = 'Techlio engineering on the delivery team, from the first build to release';
+/** Products grouped by category, in the order the categories first appear. */
+export const productGroups = () => [...new Set(products.map((p) => p.category))].map((category) => ({ category, items: products.filter((p) => p.category === category) }));
 export const industries = list(import.meta.glob('../../content/industries/*.json', { eager: true }));
 export const insights = Object.values(import.meta.glob('../../content/insights/*.json', { eager: true }))
   .map((m) => m.default)

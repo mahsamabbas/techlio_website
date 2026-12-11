@@ -1,7 +1,7 @@
 // Plain Markdown copies of every public page, built from the same content files as the HTML pages.
 // They exist so AI assistants and other text readers can fetch a page's facts without the site chrome.
 // Each copy names its normal web page; /sitemap.md lists them all and /llms.txt points to that list.
-import { site, services, offers, cases, insights, technologies, industries, pages, pickCases, casesForTech, longDate } from './content.js';
+import { site, services, offers, cases, insights, technologies, industries, products, productAiLabels, productRole, pages, pickCases, casesForTech, longDate } from './content.js';
 
 const abs = (p) => new URL(p, site.url).href;
 /** Where the Markdown copy of a page lives: /ai-agents/ -> /ai-agents/index.md, / -> /index.md */
@@ -134,6 +134,19 @@ const caseDoc = (c) => ({
   },
 });
 
+const productDoc = (p) => ({
+  path: `/portfolio/${p.slug}/`, title: p.title, description: p.summary, topic: 'Product portfolio',
+  purpose: `What was built for this ${p.category.toLowerCase()} product and the stack used; the client is not named`,
+  body() {
+    return doc({ ...this, parts: [
+      section('Project facts', [`- Client: not named`, `- Sector: ${p.category}`, `- Role: ${productRole}`, `- AI scope: ${productAiLabels[p.ai]}`, `- Stack: ${p.stack.join(', ')}`].join('\n')),
+      section('What was built', bullets(p.built)),
+      section('How it works', p.flow.map((f, i) => `${i + 1}. ${line(f)}`).join('\n')),
+      contactBlock(),
+    ] });
+  },
+});
+
 const insightDoc = (a) => ({
   path: `/insights/${a.slug}/`, title: a.title, description: a.description, topic: 'Insights', updated: a.updated || a.date,
   purpose: `${line(a.category || 'Article')} by ${a.author}${a.authorRole ? `, ${a.authorRole}` : ''}. Published ${longDate(a.date)}`,
@@ -173,6 +186,7 @@ const techDocs = technologies.map(techDoc);
 const industryDocs = industries.map(industryDoc);
 const caseDocs = cases.map(caseDoc);
 const insightDocs = insights.map(insightDoc);
+const productDocs = products.map(productDoc);
 
 const home = {
   path: '/', title: `${site.name}: AI agents, automation and software engineering`, description: pages.home.metaDescription, topic: 'Company',
@@ -259,7 +273,7 @@ const company = [home, about, processDoc, contact, careers, legalDoc('privacy', 
 
 const listings = [
   listing('/case-studies/', 'Techlio case studies', 'Client work by Techlio, with the stack and reported results for each project.', 'Case studies', 'List of every client case study',
-    () => [{ title: 'Case studies', entries: caseDocs.map(entry) }]),
+    () => [{ title: 'Case studies', entries: caseDocs.map(entry) }, { title: 'Product portfolio (clients not named)', entries: productDocs.map(entry) }]),
   listing('/insights/', 'Techlio insights: guides and comparisons', "Practical guides and comparisons on AI agents, automation, RAG, AI security and running AI in production, written by Techlio's engineers.", 'Insights', 'List of every article',
     () => [{ title: 'Articles, newest first', entries: insightDocs.map((d) => ({ ...entry(d), note: `${d.description} (updated ${d.updated})` })) }]),
   listing('/technologies/', 'Technologies Techlio works with', 'The models, frameworks, databases and platforms Techlio builds with, and what it builds on each.', 'Technologies', 'List of every technology page',
@@ -269,9 +283,9 @@ const listings = [
 ];
 
 /** Every public page that has a Markdown copy, in the order the content map lists them. */
-export const docs = [...company, ...serviceDocs, ...offerDocs, ...listings, ...techDocs, ...industryDocs, ...caseDocs, ...insightDocs];
+export const docs = [...company, ...serviceDocs, ...offerDocs, ...listings, ...techDocs, ...industryDocs, ...caseDocs, ...productDocs, ...insightDocs];
 
-const topics = ['Company', 'Services', 'Fixed-scope offers', 'Technologies', 'Industries', 'Case studies', 'Insights'];
+const topics = ['Company', 'Services', 'Fixed-scope offers', 'Technologies', 'Industries', 'Case studies', 'Product portfolio', 'Insights'];
 
 /** /sitemap.md: every page, its Markdown copy and what it answers, grouped by topic. */
 export function contentMap() {

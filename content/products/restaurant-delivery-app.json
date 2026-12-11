@@ -1,0 +1,26 @@
+{
+  "slug": "restaurant-delivery-app",
+  "order": 10,
+  "title": "Restaurant delivery app",
+  "category": "Commerce",
+  "ai": "live",
+  "summary": "A food delivery app that connects customers with local restaurants, from browsing the menu to paying.",
+  "built": [
+    "Menu discovery and contextual recommendations with LLMs and RAG",
+    "AI-assisted customer interactions and ordering",
+    "Stripe payment flow"
+  ],
+  "stack": [
+    "React Native",
+    "Node.js",
+    "Stripe",
+    "LLMs",
+    "RAG"
+  ],
+  "flow": [
+    "Menu search",
+    "Recommendation",
+    "Order",
+    "Stripe payment"
+  ]
+}

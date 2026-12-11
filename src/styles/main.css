@@ -979,3 +979,15 @@ html.dialog-open { overflow: hidden; }
 .pager [aria-disabled='true'] { color: var(--muted); background: transparent; opacity: 0.6; }
 .pager .pager-gap { color: var(--muted); padding: 0 0.2rem; }
 @media (max-width: 480px) { .pager a, .pager span { min-width: 2.75rem; padding: 0 0.7rem; } }
+
+/* Product portfolio: cards under the case studies and the pages at /portfolio/<slug>/ */
+.product-group + .product-group { margin-top: 2.5rem; }
+.product-group .insight-list { margin-top: 1rem; }
+.product-group .insight-card .chips { margin-top: auto; padding-top: 0.4rem; position: relative; }
+.product-built { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.product-built li { padding: 1.15rem 1.3rem; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--blue); border-radius: var(--r); color: var(--ink); }
+.product-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; list-style: none; padding: 0; margin: 0; counter-reset: step; }
+.product-flow li { counter-increment: step; padding: 1.15rem 1.3rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); font-weight: 600; color: var(--ink); }
+.product-flow li::before { content: counter(step); display: block; margin-bottom: 0.5rem; font: 500 0.7rem var(--mono); letter-spacing: 0.12em; color: var(--blue); }
+@media (max-width: 860px) { .product-built { grid-template-columns: 1fr; } .product-flow { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .product-flow { grid-template-columns: 1fr; } }

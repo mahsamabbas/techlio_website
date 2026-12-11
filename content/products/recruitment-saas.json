@@ -1,0 +1,27 @@
+{
+  "slug": "recruitment-saas",
+  "order": 9,
+  "title": "Recruitment SaaS",
+  "category": "Hiring and workforce",
+  "ai": "live",
+  "summary": "A recruitment platform for managing scouts, recruiters and candidates.",
+  "built": [
+    "Candidate search and contextual retrieval with LLMs and RAG",
+    "Recruiter assistance and candidate screening with AI agents",
+    "Recruiting workflow automation",
+    "Bulk data processing and onboarding workflows"
+  ],
+  "stack": [
+    "React",
+    "Laravel",
+    "PHP",
+    "LLMs",
+    "RAG"
+  ],
+  "flow": [
+    "Candidate data",
+    "Contextual search",
+    "Screening agent",
+    "Recruiter shortlist"
+  ]
+}

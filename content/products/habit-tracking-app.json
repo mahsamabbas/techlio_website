@@ -1,0 +1,23 @@
+{
+  "slug": "habit-tracking-app",
+  "order": 19,
+  "title": "Habit tracking and meditation app",
+  "category": "Consumer apps",
+  "ai": "ready",
+  "summary": "A cross-platform app for iOS and Android that combines habit tracking with guided meditations.",
+  "built": [
+    "React Native app with a responsive interface",
+    "Python backend prepared to scale",
+    "Architecture prepared for LLM and RAG personalisation"
+  ],
+  "stack": [
+    "React Native",
+    "Python"
+  ],
+  "flow": [
+    "Daily habits",
+    "Guided sessions",
+    "Progress",
+    "Personalisation"
+  ]
+}

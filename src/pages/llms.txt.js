@@ -1,5 +1,5 @@
 // llms.txt: a plain-text summary of the company and its key pages for AI assistants. Built from the site content.
-import { site, services, offers, cases, insights, technologies, industries } from '../lib/content.js';
+import { site, services, offers, cases, insights, technologies, industries, products } from '../lib/content.js';
 import { mdPath } from '../lib/markdown.js';
 
 const url = (p) => new URL(p, site.url).href;
@@ -46,6 +46,10 @@ export function GET() {
     '## Case studies',
     '',
     ...cases.map((c) => `- [${c.name}](${md(`/case-studies/${c.slug}/`)}): ${clean(c.headline)} (${c.industry})`),
+    '',
+    '## Product portfolio (clients not named)',
+    '',
+    ...products.map((p) => `- [${clean(p.title)}](${md(`/portfolio/${p.slug}/`)}): ${clean(p.summary)} (${p.category})`),
     '',
     '## Insights',
     '',
