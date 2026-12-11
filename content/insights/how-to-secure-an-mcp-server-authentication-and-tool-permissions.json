@@ -1,0 +1,96 @@
+{
+  "slug": "how-to-secure-an-mcp-server-authentication-and-tool-permissions",
+  "title": "How to secure an MCP server: authentication, authorization and tool permissions",
+  "metaTitle": "How to Secure an MCP Server: Auth and Tool Permissions",
+  "description": "What the MCP specification requires to secure a remote MCP server, the two mistakes it forbids, and the permission, consent and logging decisions it leaves to you.",
+  "category": "Guide",
+  "date": "2026-12-11",
+  "updated": "2026-12-11",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Secure a remote MCP server the way you would secure any API that acts for a user, plus a few rules specific to the protocol. Put it behind OAuth 2.1 with your existing identity provider, accept only tokens issued for that server, and check the signed-in user's permissions inside every tool call. Then keep scopes narrow, ask for confirmation before destructive actions and log every call.",
+  "sections": [
+    {
+      "heading": "What the specification requires",
+      "text": "In the Model Context Protocol specification (the current revision is dated 28 July 2026), authorization is optional. For a server reached over HTTP, though, it defines how sign-in should work. A local server on the stdio transport takes its credentials from the environment instead.\n\nThe model is plain OAuth 2.1. Your MCP server is the resource server. The authorization server can be a separate system, which is how you reuse the identity provider you already have.",
+      "bullets": [
+        "The server publishes protected resource metadata (RFC 9728) that names its authorization server, so a client can discover where to send the user to sign in.",
+        "A request with no valid token gets a 401. A token without enough scope gets a 403 that names the scopes the operation needs.",
+        "Clients must use PKCE, and must send the token in the Authorization header on every request, never in the URL.",
+        "Clients must state which server a token is for (resource indicators, RFC 8707), and the server must check that each token was issued for it."
+      ]
+    },
+    {
+      "heading": "The two mistakes the specification forbids",
+      "text": "The first is token passthrough: the server receives a token from the AI client and forwards the same token to the API behind it. An MCP server must accept only tokens issued for itself, and when it calls an upstream API it must use a separate token that it obtained as a client of that API. Forwarding breaks the audit trail and lets a token stolen from one service be replayed through another.\n\nThe second is the confused deputy problem. It affects servers that sit in front of a third-party API and use one fixed client ID for every user. If the third party remembers an earlier consent, an attacker can register a new client and use that remembered consent to capture an authorization code. The required fix is that the proxying server asks the user for consent for each client before it forwards anything to the third party.",
+      "bullets": []
+    },
+    {
+      "heading": "Client registration changed in 2026",
+      "text": "An AI client has to identify itself to your authorization server before a user can sign in. The July 2026 revision prefers Client ID Metadata Documents: the client's ID is an HTTPS URL that points to a small JSON document describing it. Dynamic Client Registration, the earlier approach, is deprecated as of that revision and stays in the specification for at least twelve months for backwards compatibility.\n\nIn practice, check whether your identity provider supports metadata documents, keep dynamic registration only as a fallback, and pre-register the clients you already know. An authorization server that fetches these documents needs protection against server-side request forgery. Redirect URIs must be matched exactly.",
+      "bullets": []
+    },
+    {
+      "heading": "What the protocol leaves to you",
+      "text": "OAuth tells the server who the user is and which scopes they granted. It does not decide whether this user may edit this particular record. That logic lives in your tools.",
+      "bullets": [
+        "Check the user's permissions inside every tool, with the same rules your API applies. The MCP security guidance lists trusting the scopes in a token without server-side checks as a common mistake.",
+        "Keep scopes narrow. Start with low-risk read access and ask for more when a privileged tool is first used. The same guidance warns against wildcard scopes.",
+        "Do not treat an ID the server handed out, such as a cart or workflow ID, as proof of identity. Make these IDs unguessable and tie each one to the user from the verified token.",
+        "Validate every tool input, and require confirmation before destructive or billable actions.",
+        "Rate-limit and log every call by user and by tool."
+      ]
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "The weak points are usually ordinary ones.",
+      "bullets": [
+        "One shared API key for every user of a remote server. Every call looks identical, so there are no per-user permissions and no useful audit log.",
+        "Wrapping every API endpoint as a tool behind a single full-access scope.",
+        "Writing your own authorization server when you already run an identity provider.",
+        "Installing local MCP servers from unknown sources. A local server runs with the user's own privileges, which is why the MCP security guidance requires clients to show the exact command and get consent before a one-click install."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does an MCP server have to use OAuth?",
+      "answer": "The specification makes authorization optional. For a remote server that touches customer or company data, treat OAuth 2.1 as required. A local stdio server used by one person is the exception: it reads its credentials from the environment."
+    },
+    {
+      "question": "Can we use our existing identity provider?",
+      "answer": "Usually, because the authorization server may be separate from the MCP server. Check that it publishes authorization server metadata and advertises PKCE support there, since MCP clients must refuse to proceed without it, and find out whether it supports Client ID Metadata Documents."
+    },
+    {
+      "question": "Is passing the user's token through to our API acceptable if we own both?",
+      "answer": "No. The specification forbids token passthrough. The MCP server should validate a token issued for itself, then call your API with a separate credential, so each system can tell who called it."
+    }
+  ],
+  "related": [
+    "mcp-server-development",
+    "cybersecurity",
+    "ai-agents"
+  ],
+  "sources": [
+    {
+      "title": "Model Context Protocol specification 2026-07-28: Authorization",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
+    },
+    {
+      "title": "Model Context Protocol specification 2026-07-28: Authorization Server Discovery",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/authorization-server-discovery"
+    },
+    {
+      "title": "Model Context Protocol specification 2026-07-28: Client Registration",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration"
+    },
+    {
+      "title": "Model Context Protocol specification 2026-07-28: Authorization Security Considerations",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations"
+    },
+    {
+      "title": "Model Context Protocol: Security Best Practices",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    }
+  ]
+}
