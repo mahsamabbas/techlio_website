@@ -88,7 +88,7 @@ const techDoc = (e) => ({
       e.answer && section('In short', t(e.answer)),
       has(e.builds) && section(`What Techlio builds with ${line(e.short || e.name)}`, pairs(e.builds)),
       has(e.fits) && section('When it fits', bullets(e.fits)),
-      has(e.approach) && section(`How a ${line(e.short || e.name)} project runs`, pairs(e.approach)),
+      has(e.approach) && section(`How Techlio runs ${line(e.short || e.name)} projects`, pairs(e.approach)),
       has(e.watch) && section('What to watch for', bullets(e.watch)),
       caseLinks(casesForTech(e), 'Client work that uses it'),
       serviceLinks(e.services),
