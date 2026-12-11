@@ -35,6 +35,27 @@ export const insights = Object.values(import.meta.glob('../../content/insights/*
 export const INSIGHTS_PER_PAGE = 12;
 export const insightPages = Math.max(1, Math.ceil(insights.length / INSIGHTS_PER_PAGE));
 
+/**
+ * Articles to show on another page, most relevant first, newest first within a tie.
+ * slugs: articles named by hand; keywords: names that must appear in the article title;
+ * services: service or offer pages the article is filed under, the first one counting double; exclude: the article being read.
+ */
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export function insightsFor({ slugs = [], keywords = [], services: filed = [], exclude, limit = 3, fill = false } = {}) {
+  const named = slugs.map((s) => insights.find((a) => a.slug === s)).filter((a) => a && a.slug !== exclude);
+  const tests = keywords.filter(Boolean).map((k) => new RegExp(`(^|[^a-z0-9])${escapeRe(k.toLowerCase())}([^a-z0-9]|$)`));
+  const rest = insights.filter((a) => a.slug !== exclude && !named.includes(a));
+  const scored = rest
+    .map((a, i) => ({ a, i, score: tests.filter((r) => r.test(a.title.toLowerCase())).length * 10 + (a.related || []).reduce((n, r) => n + (r === filed[0] ? 2 : filed.includes(r) ? 1 : 0), 0) }))
+    .filter((x) => x.score > 0)
+    .sort((x, y) => y.score - x.score || x.i - y.i)
+    .map((x) => x.a);
+  const picked = [...named, ...scored];
+  return (fill ? [...picked, ...rest.filter((a) => !picked.includes(a))] : picked).slice(0, limit);
+}
+/** The names a technology page is known by, for matching article titles: "PyTorch and Scikit-learn" gives both names. */
+export const techKeywords = (t) => String(t.short || t.name).split(/\s+and\s+|\s*&\s*|\s*,\s*/).map((s) => s.trim()).filter((s) => s.length > 2);
+
 export const pages = { home, process: processPage, about, contact, privacy, terms, careers };
 export { site };
 
@@ -92,6 +113,7 @@ export const articleSchema = (a) => ({
       ? founderPerson
       : { '@type': 'Person', name: a.author, ...(a.authorRole ? { jobTitle: a.authorRole } : {}), worksFor: { '@id': `${site.url}/#organization` } },
   publisher: { '@id': `${site.url}/#organization` },
+  image: abs('/og.png'),
   mainEntityOfPage: abs(`/insights/${a.slug}/`),
 });
 export const longDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

@@ -4,7 +4,7 @@
   "name": "PostgreSQL & pgvector",
   "short": "PostgreSQL and pgvector",
   "category": "Data & ML",
-  "metaTitle": "PostgreSQL and pgvector Development for RAG and SaaS",
+  "metaTitle": "PostgreSQL and pgvector Development for RAG, SaaS",
   "description": "Techlio architects multi-tenant relational databases and hybrid semantic-keyword RAG retrieval stores on PostgreSQL and pgvector with strict Row-Level Security.",
   "h1": "One database for your data *and your AI retrieval.*",
   "answer": "PostgreSQL is a widely used open-source relational database, and pgvector is an extension that adds vector search to it. Techlio uses the pair to keep application data and AI retrieval in one place, so permissions, backups and queries work the same way for both.",
@@ -26,6 +26,11 @@
     "You already run Postgres and want AI retrieval without a second system",
     "Retrieved results must respect per-user or per-tenant permissions",
     "Your document volume is in the range one well-tuned database handles"
+  ],
+  "insights": [
+    "pgvector-vs-qdrant-vs-pinecone-which-vector-database-for-rag",
+    "postgresql-row-level-security-for-multi-tenant-saas",
+    "how-to-prepare-company-data-for-a-rag-system"
   ],
   "cases": [
     "ordaos"

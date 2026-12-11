@@ -5,7 +5,7 @@
   "short": "React Native",
   "category": "SaaS & Web Apps",
   "metaTitle": "React Native Mobile App Development",
-  "description": "Techlio builds cross-platform iOS and Android mobile applications in React Native that share business logic and real-time AI capabilities with your web platform.",
+  "description": "Techlio builds cross-platform iOS and Android apps in React Native that share business logic and real-time AI capabilities with your web platform.",
   "h1": "One codebase *for iOS and Android.*",
   "answer": "React Native builds iOS and Android apps from one codebase using React. Techlio uses it to deliver mobile apps that share logic with the web product, including camera, offline and real-time features.",
   "builds": [

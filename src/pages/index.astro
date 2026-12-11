@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import StatsBand from '../components/StatsBand.astro';
 import BookingForm from '../components/BookingForm.astro';
 import Proof from '../components/Proof.astro';
-import { site, pages, mainServices as services, specialistServices, offers, cases, cta, websiteSchema, pickCases, fmt } from '../lib/content.js';
+import { site, pages, mainServices as services, specialistServices, offers, cases, cta, websiteSchema, faqSchema, pickCases, fmt } from '../lib/content.js';
 
 const home = pages.home;
 const pad = (n) => String(n).padStart(2, '0');
@@ -17,7 +17,7 @@ const featured = pickCases(home.featuredCases);
 const host = (url) => (url ? new URL(url).hostname : '');
 ---
 
-<Base title={home.metaTitle} description={home.metaDescription} home form schema={[websiteSchema]}>
+<Base title={home.metaTitle} description={home.metaDescription} home form schema={[websiteSchema, ...faqSchema(home.faqs)]}>
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
@@ -109,6 +109,14 @@ const host = (url) => (url ? new URL(url).hostname : '');
     </div>
     <p class="section-foot"><a class="btn btn-ghost" href="/case-studies/">View all case studies</a></p>
   </Section>
+
+  {home.faqs && home.faqs.length > 0 && (
+    <Section id="faq" tint eyebrow="FAQ" title="Common *questions*">
+      <div class="faq">
+        {home.faqs.map((f) => <details><summary>{f.question}</summary><p>{f.answer}</p></details>)}
+      </div>
+    </Section>
+  )}
 
   <BookingForm />
   <Proof />

@@ -1,7 +1,7 @@
 {
   "slug": "home-services-small-business",
   "name": "Home services and small business",
-  "metaTitle": "Websites and Automation for Home Services and Small Businesses",
+  "metaTitle": "Home Services and Small Business Automation",
   "description": "Techlio builds lead-generating websites and n8n automations for home services companies and growing small businesses, including multi-location operators.",
   "h1": "Websites and automation for local businesses, *measured in leads.*",
   "answer": "Techlio builds websites that bring in enquiries and automations that handle the follow-up. For Carpet Tech, a home services and restoration company across Texas and New Mexico, we rebuilt the web presence as a lead-generation platform with 10+ city pages, and inbound leads grew 10 to 15% month over month.",
@@ -34,5 +34,10 @@
       "answer": "Yes, for a defined piece of work. A website rebuild or a first set of automations is typically a fixed-scope project; Carpet Tech was delivered in six months."
     }
   ],
-  "order": 8
+  "order": 8,
+  "insights": [
+    "ai-automation-for-dental-clinics-what-to-automate-first",
+    "n8n-agency-or-freelancer-how-to-choose",
+    "self-hosted-n8n-or-n8n-cloud-which-to-choose"
+  ]
 }

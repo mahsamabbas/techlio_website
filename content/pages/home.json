@@ -1,5 +1,5 @@
 {
-  "metaTitle": "Techlio | AI Agents, n8n Automation and Software Development Company",
+  "metaTitle": "Techlio | AI Agents, n8n Automation and SaaS Development",
   "metaDescription": "Techlio builds production AI agents, n8n and AI automation, SaaS products and secure, governed AI systems for teams in the US, UK and Europe.",
   "heroTitle": "We build AI agents, automations and software *that run your business.*",
   "heroIntro": "Most AI pilots never reach production. Techlio builds AI agents, n8n and AI automations and SaaS products that do: tested against evals, secured and governed, and run by the senior engineers who scoped them.",
@@ -73,5 +73,27 @@
     "You leave the call with a written scope outline"
   ],
   "proofTitle": "Don't take it from us",
-  "proofIntro": "Outcomes from platforms we built, and what the people who run them say."
+  "proofIntro": "Outcomes from platforms we built, and what the people who run them say.",
+  "faqs": [
+    {
+      "question": "What is Techlio?",
+      "answer": "Techlio is an AI engineering firm founded in 2019. We plan, build, secure and run AI agents, automations and SaaS products for startups, enterprises and growing businesses."
+    },
+    {
+      "question": "What does Techlio build?",
+      "answer": "AI agents and agentic systems, RAG systems, MCP servers, n8n and AI workflow automation, AI-native SaaS products, data pipelines for AI, and the cloud, LLMOps and security work needed to run them in production."
+    },
+    {
+      "question": "Where is Techlio based and who does it work with?",
+      "answer": "Techlio has offices in The Colony (Dallas), Texas and in Lahore, Pakistan, and works with teams in the US, UK and Europe."
+    },
+    {
+      "question": "How does a project with Techlio start?",
+      "answer": "With a technical scoping call. We reply within 24 hours, and a mutual NDA is available before the first call. Work can start with a fixed-scope offer: the 14-Day AI & Architecture Sprint, AI Pilot-to-Production Rescue or Legacy-to-AI Modernization."
+    },
+    {
+      "question": "Does Techlio work on existing systems or only new builds?",
+      "answer": "Both. We build new products and agents, take stalled AI pilots to production, and modernise legacy applications so AI features can be added to them."
+    }
+  ]
 }

@@ -27,6 +27,34 @@
     "Your SaaS customers are asking to use your product from their AI tools",
     "You need one integration that works across several AI clients"
   ],
+  "approach": [
+    {
+      "title": "Choose what to expose",
+      "text": "We list the actions and data an assistant should reach, and leave out anything the task does not need."
+    },
+    {
+      "title": "Design the tools",
+      "text": "Each tool has a clear name, typed inputs and a description the model can follow, and returns only the fields the task needs."
+    },
+    {
+      "title": "Secure every call",
+      "text": "Remote servers authenticate the user, check that user's permissions on each call, and log what was requested and returned."
+    },
+    {
+      "title": "Test with real clients",
+      "text": "The server is tested with the AI clients your users have, including attempts to misuse tools through injected instructions."
+    }
+  ],
+  "watch": [
+    "A tool that wraps a whole API gives the model more reach than the task needs",
+    "The server should act with the signed-in user's permissions, not a shared admin account",
+    "Actions that change or delete data should ask for confirmation",
+    "Text returned by a tool can carry injected instructions, so treat it as data"
+  ],
+  "insights": [
+    "what-is-an-mcp-server-and-does-your-saas-need-one",
+    "how-to-secure-an-mcp-server-authentication-and-tool-permissions"
+  ],
   "cases": [
     "convert"
   ],

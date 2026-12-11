@@ -2,7 +2,7 @@
   "slug": "how-to-prepare-company-data-for-a-rag-system",
   "title": "How to prepare company data for a RAG system",
   "metaTitle": "How to Prepare Company Data for a RAG System",
-  "description": "A practical order of work for getting company documents ready for retrieval-augmented generation: test questions, document audit, chunking, metadata, permissions and freshness.",
+  "description": "A practical order of work for getting company documents ready for RAG: test questions, document audit, chunking, metadata, permissions and freshness.",
   "category": "Guide",
   "date": "2026-11-30",
   "updated": "2026-11-30",

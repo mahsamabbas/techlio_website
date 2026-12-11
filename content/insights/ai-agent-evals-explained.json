@@ -1,7 +1,7 @@
 {
   "slug": "ai-agent-evals-explained",
   "title": "Evals explained: how to know your AI agent is right",
-  "metaTitle": "AI Agent Evals Explained: How to Know Your Agent Is Right",
+  "metaTitle": "AI Agent Evals Explained: Is Your Agent Right?",
   "description": "What an eval is, how the three kinds of grader work, why you run each case more than once, and how to start an eval set for an AI agent from your own failures.",
   "category": "Explainer",
   "date": "2026-11-28",

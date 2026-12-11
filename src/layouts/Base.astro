@@ -12,7 +12,8 @@ import BookDialog from '../components/BookDialog.astro';
 import { site, services, founderPerson } from '../lib/content.js';
 import { docs, mdPath } from '../lib/markdown.js';
 
-const { title, description, diagrams = false, home = false, form = false, schema = [] } = Astro.props;
+// article: { published, modified } on Insights articles, so shared links and search engines see them as articles with dates.
+const { title, description, diagrams = false, home = false, form = false, schema = [], article = null } = Astro.props;
 // The company name is added once: titles that already contain it are left as they are.
 const fullTitle = home || title.includes(site.name) ? title : `${title} | ${site.name}`;
 // Pages with a plain Markdown copy (see src/lib/markdown.js) link to it for AI assistants and other text readers.
@@ -36,7 +37,7 @@ const org = {
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: site.email, telephone: site.phone, url: new URL('/contact/', site.url).href, availableLanguage: 'English' },
   ...(founderPerson ? { founder: founderPerson } : {}),
   knowsAbout: services.map((s) => s.title),
-  sameAs: [site.linkedin, site.clutch, site.google].filter(Boolean),
+  sameAs: [site.linkedin, site.clutch, site.google, site.crunchbase, site.manifest].filter(Boolean),
   address: site.offices.map((o) => ({ '@type': 'PostalAddress', streetAddress: o.address, addressCountry: o.country })),
 };
 ---
@@ -49,7 +50,9 @@ const org = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    {article && article.published && <meta property="article:published_time" content={`${article.published}T00:00:00Z`} />}
+    {article && article.modified && <meta property="article:modified_time" content={`${article.modified}T00:00:00Z`} />}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

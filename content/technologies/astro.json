@@ -27,6 +27,33 @@
     "Your current site is slow or hard to edit",
     "You want a content site without the upkeep of a heavy CMS"
   ],
+  "approach": [
+    {
+      "title": "Plan content and URLs",
+      "text": "We agree the page types, the URL for each, and redirects from the old site before design starts, so existing search traffic carries over."
+    },
+    {
+      "title": "Model the content",
+      "text": "Page content lives in structured files an editor can change through a simple admin screen, with no developer needed for routine updates."
+    },
+    {
+      "title": "Build pages as static HTML",
+      "text": "Pages are generated at build time, with JavaScript added only to the components that need it."
+    },
+    {
+      "title": "Add search and AI foundations",
+      "text": "Titles, descriptions, structured data and sitemaps are generated from the same content and checked on every build."
+    }
+  ],
+  "watch": [
+    "Astro makes pages fast by default; it does not write titles, structured data, redirects or content for you",
+    "Highly interactive, logged-in applications are usually a better fit for React and Next.js",
+    "Each interactive component adds JavaScript, so add them deliberately",
+    "A site migration without redirects loses the rankings the old pages had"
+  ],
+  "insights": [
+    "astro-for-seo-what-it-does-well-and-what-you-still-have-to-do"
+  ],
   "cases": [],
   "services": [
     "product-development"

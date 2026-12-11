@@ -1,8 +1,8 @@
 {
   "slug": "astro-for-seo-what-it-does-well-and-what-you-still-have-to-do",
   "title": "Astro for SEO: what it does well and what you still have to do yourself",
-  "metaTitle": "Astro for SEO: What It Does Well and What It Doesn't",
-  "description": "Astro gives a content site fast, crawlable HTML by default. It does not write your titles, structured data, redirects or content. Here is where the framework stops and the SEO work starts.",
+  "metaTitle": "Astro for SEO: What It Does and Doesn't Do",
+  "description": "Astro gives a content site fast, crawlable HTML by default. It does not write your titles, structured data, redirects or content. Where the SEO work starts.",
   "category": "Guide",
   "date": "2026-12-05",
   "updated": "2026-12-05",

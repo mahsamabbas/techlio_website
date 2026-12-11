@@ -3,7 +3,7 @@
   "order": 19,
   "name": "AWS (Bedrock, ECS, Lambda, RDS)",
   "metaTitle": "AWS Cloud and DevOps Services for AI Workloads",
-  "description": "Techlio designs, deploys, and runs software and private AI systems on AWS: cloud architecture, CI/CD, serverless compute, observability, and FinOps cost control.",
+  "description": "Techlio designs, deploys and runs software and private AI systems on AWS: cloud architecture, CI/CD, serverless compute, observability and FinOps cost control.",
   "h1": "AWS architecture and operations *for software and AI.*",
   "answer": "Amazon Web Services is the cloud platform most of Techlio's client systems run on. Techlio designs the architecture, automates releases, and operates applications and AI workloads on AWS, working inside the client's own account.",
   "builds": [
@@ -24,6 +24,11 @@
     "You want infrastructure in an account you own and control",
     "The system needs to scale with demand",
     "Security reviews require clear access control, logging and encryption"
+  ],
+  "insights": [
+    "llmops-on-aws-what-running-an-ai-feature-costs-each-month",
+    "llmops-explained-keeping-an-ai-feature-running-after-launch",
+    "how-to-reduce-llm-api-costs-caching-batching-and-model-routing"
   ],
   "cases": [
     "dp360-crm",

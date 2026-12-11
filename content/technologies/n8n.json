@@ -3,7 +3,7 @@
   "order": 6,
   "name": "n8n",
   "metaTitle": "n8n Development and Automation Services",
-  "description": "Techlio builds and maintains self-hosted and cloud n8n workflows and AI agents for business automation: bookings, orders, invoicing, CRM syncs, and internal operations.",
+  "description": "Techlio builds and maintains self-hosted and cloud n8n workflows and AI agents for business automation: bookings, orders, invoicing, CRM syncs and operations.",
   "h1": "n8n workflows and AI agents, *built to keep running.*",
   "answer": "n8n is a workflow automation platform that connects business apps and can run AI agents inside a workflow. Techlio designs, builds and maintains n8n automations for companies that want control over their data, logic and running cost, with error handling, logging and a human approval step for unusual cases.",
   "builds": [
@@ -25,6 +25,35 @@
     "Customer or patient data must stay in your own environment",
     "Volumes are high enough that per-task pricing on other platforms adds up",
     "Workflows need custom code, branching logic or AI agents"
+  ],
+  "approach": [
+    {
+      "title": "Pick the first workflows",
+      "text": "We list the manual tasks, how often each runs and what a mistake costs, then start with the ones that are frequent, rule-based and low risk."
+    },
+    {
+      "title": "Build with error handling",
+      "text": "Each workflow gets retries, an error branch that alerts a person, and logging, so a failed run is seen and can be run again."
+    },
+    {
+      "title": "Add AI where it earns its place",
+      "text": "Classification, extraction or an agent step is added where rules alone fall short, with a human approval step for unusual or high-value cases."
+    },
+    {
+      "title": "Deploy and hand over",
+      "text": "Workflows run in your n8n Cloud or self-hosted instance under your accounts, with credentials kept in n8n's credential store, backups and a short runbook."
+    }
+  ],
+  "watch": [
+    "Workflows built without error handling fail silently",
+    "Self-hosting gives data control, but someone has to own upgrades, backups and security",
+    "Credentials belong in the credential store, never typed into workflow nodes",
+    "An AI agent step needs limits on which tools it can call and a person to approve risky actions"
+  ],
+  "insights": [
+    "self-hosted-n8n-or-n8n-cloud-which-to-choose",
+    "n8n-vs-make-vs-zapier-ai-automation",
+    "n8n-agency-or-freelancer-how-to-choose"
   ],
   "cases": [
     "ordaos",

@@ -4,7 +4,7 @@
   "name": "PostgreSQL Row-Level Security (RLS)",
   "short": "PostgreSQL RLS",
   "category": "Cybersecurity & Cloud",
-  "metaTitle": "PostgreSQL Row-Level Security for Multi-Tenant SaaS",
+  "metaTitle": "Postgres Row-Level Security for Multi-Tenant SaaS",
   "description": "Techlio implements database-enforced tenant isolation using PostgreSQL RLS to prevent cross-customer data leakage across multi-tenant SaaS and RAG applications.",
   "h1": "Tenant isolation *enforced by the database.*",
   "answer": "Row-Level Security is a PostgreSQL feature that makes the database itself decide which rows each user or tenant can see. Techlio uses it in multi-tenant SaaS and RAG systems so that a bug in application code cannot expose one customer's data to another.",
@@ -26,6 +26,33 @@
     "Several customers share one database",
     "AI retrieval must respect document permissions",
     "A security review asks how isolation is guaranteed"
+  ],
+  "approach": [
+    {
+      "title": "Model tenants and roles",
+      "text": "We map which tables hold tenant data, which roles connect to the database, and which of them must never bypass policies."
+    },
+    {
+      "title": "Write and enable policies",
+      "text": "Each tenant table gets a policy tied to a tenant identifier set for the request, and row-level security is enabled and forced so the table owner is covered too."
+    },
+    {
+      "title": "Fix the connection path",
+      "text": "The application sets the tenant context inside each transaction, which matters when connections are pooled and reused across tenants."
+    },
+    {
+      "title": "Test isolation",
+      "text": "Automated tests sign in as one tenant and try to read and write another tenant's rows, and they run on every release."
+    }
+  ],
+  "watch": [
+    "Superusers and roles with BYPASSRLS ignore policies, so the application must not connect as one",
+    "Table owners are not subject to policies unless row security is forced on the table",
+    "Tenant context set at session level can leak between requests on a pooled connection",
+    "Policies add a filter to every query, so the tenant column needs an index"
+  ],
+  "insights": [
+    "postgresql-row-level-security-for-multi-tenant-saas"
   ],
   "cases": [],
   "services": [

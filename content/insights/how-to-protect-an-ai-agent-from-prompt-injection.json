@@ -2,7 +2,7 @@
   "slug": "how-to-protect-an-ai-agent-from-prompt-injection",
   "title": "How to protect an AI agent from prompt injection",
   "metaTitle": "How to Protect an AI Agent From Prompt Injection",
-  "description": "Prompt injection cannot be fully prevented, so the defence is to limit what a tricked agent can do. A practical guide to the controls that matter, drawing on NCSC and OWASP guidance.",
+  "description": "Prompt injection cannot be fully prevented, so the defence is to limit what a tricked agent can do. The controls that matter, from NCSC and OWASP guidance.",
   "category": "Guide",
   "date": "2026-12-02",
   "updated": "2026-12-02",

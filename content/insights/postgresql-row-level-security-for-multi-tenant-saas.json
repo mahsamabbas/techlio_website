@@ -2,7 +2,7 @@
   "slug": "postgresql-row-level-security-for-multi-tenant-saas",
   "title": "PostgreSQL row-level security for multi-tenant SaaS: how it works and where it goes wrong",
   "metaTitle": "PostgreSQL RLS for Multi-Tenant SaaS: How It Works",
-  "description": "How PostgreSQL row-level security isolates tenants in a shared database, the usual tenant_id policy pattern, and the ways it fails: bypassing roles, pooled connections, views and untested policies.",
+  "description": "How PostgreSQL row-level security isolates tenants in a shared database, the usual tenant_id policy pattern, and how it fails: bypass roles, pooling and views.",
   "category": "Guide",
   "date": "2026-12-04",
   "updated": "2026-12-04",

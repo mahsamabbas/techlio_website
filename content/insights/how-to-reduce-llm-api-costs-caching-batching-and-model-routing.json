@@ -1,8 +1,8 @@
 {
   "slug": "how-to-reduce-llm-api-costs-caching-batching-and-model-routing",
   "title": "How to reduce LLM API costs: prompt caching, batching and model routing",
-  "metaTitle": "How to Reduce LLM API Costs: Caching, Batching, Routing",
-  "description": "Where the money in an LLM bill goes and the order to cut it in: measure cost per feature, cache repeated prompt prefixes, batch work that can wait, and route simple tasks to smaller models.",
+  "metaTitle": "How to Reduce LLM API Costs: Cache, Batch, Route",
+  "description": "Where the money in an LLM bill goes and the order to cut it: measure cost per feature, cache repeated prompts, batch what can wait, route simple tasks down.",
   "category": "Guide",
   "date": "2026-12-10",
   "updated": "2026-12-10",

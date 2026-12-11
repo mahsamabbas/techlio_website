@@ -2,8 +2,8 @@
   "slug": "pytorch-scikit-learn",
   "order": 7,
   "name": "PyTorch & Scikit-learn",
-  "metaTitle": "PyTorch and Scikit-learn Machine Learning Development",
-  "description": "Techlio develops and deploys custom machine learning models for forecasting, classification, anomaly detection, and computer vision backed by reproducible training pipelines.",
+  "metaTitle": "PyTorch and Scikit-learn ML Development Services",
+  "description": "Techlio builds and deploys custom machine learning models for forecasting, classification, anomaly detection and computer vision, with reproducible training.",
   "h1": "Custom machine learning models, *from training to production.*",
   "answer": "PyTorch and Scikit-learn are the standard Python libraries for building machine learning models: PyTorch for deep learning and computer vision, Scikit-learn for classical prediction and classification. Techlio uses them to build custom models when a general language model is not the right tool, with reproducible training, held-out evaluation and monitored serving.",
   "builds": [
@@ -24,6 +24,33 @@
     "You have historical data and a decision that is made repeatedly",
     "A general language model alone does not solve the problem",
     "You need the model running in production, not only in a notebook"
+  ],
+  "approach": [
+    {
+      "title": "Frame the decision",
+      "text": "We start from the decision the model supports and the data that exists today, then set a baseline that a simple rule or a Scikit-learn model must beat before anything deeper is tried."
+    },
+    {
+      "title": "Build a reproducible pipeline",
+      "text": "Data preparation, training and evaluation run from versioned code and fixed data splits, so any result can be reproduced and compared with the last one."
+    },
+    {
+      "title": "Evaluate on held-out data",
+      "text": "The model is scored on data it has never seen, using the measure that matches the business cost of a wrong answer, not accuracy alone."
+    },
+    {
+      "title": "Serve and monitor",
+      "text": "The model is deployed behind an API or a batch job, with monitoring for data drift and a retraining routine for when performance slips."
+    }
+  ],
+  "watch": [
+    "Start with Scikit-learn for tabular data; move to PyTorch when the problem involves images, audio, text or very large datasets",
+    "Data leaking between training and test sets makes a model look better than it is",
+    "A model nobody retrains goes stale as the data changes",
+    "A model that cannot be explained may not pass a compliance or customer review"
+  ],
+  "insights": [
+    "scikit-learn-vs-pytorch-for-a-business-machine-learning-project"
   ],
   "cases": [],
   "services": [

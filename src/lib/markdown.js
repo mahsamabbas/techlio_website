@@ -1,7 +1,7 @@
 // Plain Markdown copies of every public page, built from the same content files as the HTML pages.
 // They exist so AI assistants and other text readers can fetch a page's facts without the site chrome.
 // Each copy names its normal web page; /sitemap.md lists them all and /llms.txt points to that list.
-import { site, services, offers, cases, insights, technologies, industries, products, productAiLabels, productRole, pages, pickCases, casesForTech, longDate } from './content.js';
+import { site, services, offers, cases, insights, technologies, industries, products, productAiLabels, productRole, pages, pickCases, casesForTech, insightsFor, techKeywords, longDate } from './content.js';
 
 const abs = (p) => new URL(p, site.url).href;
 /** Where the Markdown copy of a page lives: /ai-agents/ -> /ai-agents/index.md, / -> /index.md */
@@ -22,6 +22,8 @@ const caseLinks = (slugs, title = 'Related client work') =>
   linkList(title, pickCases(slugs).map((c) => ({ title: c.name, path: `/case-studies/${c.slug}/`, note: c.headline })));
 const serviceLinks = (slugs = [], title = 'Related services') =>
   linkList(title, slugs.map((s) => [...services, ...offers].find((x) => x.slug === s)).filter(Boolean).map((s) => ({ title: s.title, path: `/${s.slug}/`, note: s.description })));
+const readingLinks = (items, title = 'Related reading') =>
+  linkList(title, items.map((a) => ({ title: a.title, path: `/insights/${a.slug}/`, note: a.description })));
 const contactBlock = () =>
   section('Contact', [`- Book a scoping call: ${abs('/contact/')}`, `- Email: ${site.email}`, `- Phone: ${site.phone}`, `- ${site.responsePromise}`].join('\n'));
 
@@ -52,6 +54,7 @@ const serviceDoc = (e) => ({
       has(e.techs) && linkList(e.techsTitle || 'Technologies used', e.techs.map((s) => technologies.find((x) => x.slug === s)).filter(Boolean).map((x) => ({ title: x.name, path: `/technologies/${x.slug}/`, note: x.description }))),
       caseLinks(e.cases),
       faqBlock(e.faqs),
+      readingLinks(insightsFor({ services: [e.slug], limit: 3 })),
       contactBlock(),
     ] });
   },
@@ -71,6 +74,7 @@ const offerDoc = (e) => ({
       has(e.why) && section(e.whyTitle || 'Why Techlio', pairs(e.why)),
       caseLinks(e.cases),
       faqBlock(e.faqs),
+      readingLinks(insightsFor({ services: [e.slug], limit: 3 })),
       contactBlock(),
     ] });
   },
@@ -84,9 +88,12 @@ const techDoc = (e) => ({
       e.answer && section('In short', t(e.answer)),
       has(e.builds) && section(`What Techlio builds with ${line(e.short || e.name)}`, pairs(e.builds)),
       has(e.fits) && section('When it fits', bullets(e.fits)),
+      has(e.approach) && section(`How a ${line(e.short || e.name)} project runs`, pairs(e.approach)),
+      has(e.watch) && section('What to watch for', bullets(e.watch)),
       caseLinks(casesForTech(e), 'Client work that uses it'),
       serviceLinks(e.services),
       faqBlock(e.faqs),
+      readingLinks(insightsFor({ slugs: e.insights || [], keywords: techKeywords(e), limit: 3 })),
       contactBlock(),
     ] });
   },
@@ -102,6 +109,7 @@ const industryDoc = (e) => ({
       caseLinks(e.cases, 'Client work in this industry'),
       serviceLinks(e.services),
       faqBlock(e.faqs),
+      readingLinks(insightsFor({ slugs: e.insights || [], limit: 3 })),
       contactBlock(),
     ] });
   },
@@ -157,6 +165,7 @@ const insightDoc = (a) => ({
       faqBlock(a.faqs),
       has(a.sources) && section('Sources', a.sources.map((s) => `- [${line(s.title)}](${s.url})`).join('\n')),
       serviceLinks(a.related),
+      readingLinks(insightsFor({ services: a.related || [], exclude: a.slug, limit: 3, fill: true }), 'Keep reading'),
       contactBlock(),
     ] });
   },
@@ -210,6 +219,7 @@ const home = {
       has(h.process) && section(h.processTitle, [t(h.processIntro), h.process.map((s) => `### ${line(s.title)}: ${line(s.lead)}\n\n${t(s.text)}`).join('\n\n')].join('\n\n')),
       caseLinks(h.featuredCases, 'Featured client work'),
       has(site.reviews) && section('What clients say', site.reviews.map((r) => `- "${line(r.quote)}" ${r.name}, ${r.role}, ${r.company}`).join('\n')),
+      faqBlock(h.faqs),
       contactBlock(),
     ] });
   },

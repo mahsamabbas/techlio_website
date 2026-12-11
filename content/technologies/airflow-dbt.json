@@ -25,6 +25,35 @@
     "Reports are compiled by hand each week",
     "An AI project is blocked by data access or quality"
   ],
+  "approach": [
+    {
+      "title": "Map sources and questions",
+      "text": "We list the systems that hold the data, who owns each one, and the reports or AI features the pipeline has to feed."
+    },
+    {
+      "title": "Land the raw data",
+      "text": "Airflow jobs extract from each source on a schedule and load it unchanged into the warehouse, so every later step can be run again."
+    },
+    {
+      "title": "Transform with dbt",
+      "text": "dbt models turn raw tables into clean, documented ones in version-controlled SQL, with tests for uniqueness, missing values and relationships."
+    },
+    {
+      "title": "Alert and hand over",
+      "text": "Failures and late data raise alerts, and your team receives the code, lineage documentation and a runbook."
+    }
+  ],
+  "watch": [
+    "Airflow orchestrates and dbt transforms; heavy SQL transformations written as Airflow tasks are hard to test",
+    "Pipelines without data tests fail silently, and the first sign is a wrong dashboard",
+    "A small team with a single warehouse may need only dbt and a scheduler",
+    "Backfills and schema changes need a plan before the first source changes"
+  ],
+  "insights": [
+    "airflow-vs-dbt-what-each-does-and-why-teams-use-both",
+    "snowflake-vs-bigquery-which-data-warehouse-to-choose",
+    "how-to-prepare-company-data-for-a-rag-system"
+  ],
   "cases": [],
   "services": [
     "data-engineering",

@@ -2,7 +2,7 @@
   "slug": "insurtech-fintech",
   "name": "Insurtech and fintech",
   "metaTitle": "Insurtech and Fintech Software Development",
-  "description": "Techlio builds compliance-sensitive platforms for insurance and financial workflows: agreement engines, multi-party portals, audit trails and automated tracking.",
+  "description": "Techlio builds compliance-sensitive platforms for insurance and financial workflows: agreement engines, multi-party portals, audit trails and tracking.",
   "h1": "Platforms for money and insurance workflows, *with the audit trail built in.*",
   "answer": "Techlio builds software for financial and insurance workflows where every step has to be recorded. For Fund My Deductible we built a secure three-sided platform that connects contractors, sales teams and homeowners with automated agreements, income tracking and full audit trails. Contractors report closing twice as many deals, and a homeowner can be set up in five minutes.",
   "problems": [
@@ -34,5 +34,9 @@
       "answer": "Fund My Deductible was a fixed-scope build delivered in seven months. Your timeline depends on scope, which we set out after a scoping call."
     }
   ],
-  "order": 6
+  "order": 6,
+  "insights": [
+    "what-the-eu-ai-act-requires-from-a-saas-company",
+    "postgresql-row-level-security-for-multi-tenant-saas"
+  ]
 }

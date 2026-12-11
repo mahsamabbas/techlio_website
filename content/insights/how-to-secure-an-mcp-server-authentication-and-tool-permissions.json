@@ -1,8 +1,8 @@
 {
   "slug": "how-to-secure-an-mcp-server-authentication-and-tool-permissions",
   "title": "How to secure an MCP server: authentication, authorization and tool permissions",
-  "metaTitle": "How to Secure an MCP Server: Auth and Tool Permissions",
-  "description": "What the MCP specification requires to secure a remote MCP server, the two mistakes it forbids, and the permission, consent and logging decisions it leaves to you.",
+  "metaTitle": "How to Secure an MCP Server: Auth, Permissions",
+  "description": "What the MCP specification requires to secure a remote MCP server, the two mistakes it forbids, and the permission, consent and logging choices left to you.",
   "category": "Guide",
   "date": "2026-12-11",
   "updated": "2026-12-11",

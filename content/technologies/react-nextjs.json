@@ -2,7 +2,7 @@
   "slug": "react-nextjs",
   "order": 16,
   "name": "React & Next.js",
-  "metaTitle": "React and Next.js Development for SaaS and AI Products",
+  "metaTitle": "React and Next.js Development for SaaS and AI",
   "description": "Techlio builds fast, server-rendered SaaS applications, complex analytics dashboards, and interactive AI interfaces in React and Next.js.",
   "h1": "React and Next.js front ends *for products people use every day.*",
   "answer": "React is the most widely used library for building web interfaces, and Next.js adds server rendering and routing for fast, search-friendly applications. Techlio uses them to build SaaS products, dashboards and AI interfaces, with design, accessibility and performance handled by the same team.",
@@ -24,6 +24,9 @@
     "You need a responsive web product with rich interaction",
     "You want web and mobile to share code and skills",
     "You are adding AI features that need streaming responses and review screens"
+  ],
+  "insights": [
+    "how-to-modernise-a-legacy-angular-application-without-a-rewrite"
   ],
   "cases": [
     "coverai",

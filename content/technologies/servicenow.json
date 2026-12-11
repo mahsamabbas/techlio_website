@@ -5,7 +5,7 @@
   "short": "ServiceNow",
   "category": "Enterprise & Automation",
   "metaTitle": "ServiceNow Development and Integration Services",
-  "description": "Techlio builds and integrates custom ServiceNow workflows, ITSM/CSM modules, and AI-assisted ticketing automations connected to your internal APIs and enterprise data systems.",
+  "description": "Techlio builds and integrates custom ServiceNow workflows, ITSM/CSM modules and AI-assisted ticketing automations connected to your internal APIs and data.",
   "h1": "ServiceNow workflows, *connected to the rest of your business.*",
   "answer": "ServiceNow is an enterprise platform for IT, customer and employee service workflows. Techlio builds custom workflows and integrations on it, and adds AI assistance to ticket handling, so requests are routed, enriched and resolved with less manual work.",
   "builds": [

@@ -2,7 +2,7 @@
   "slug": "saas-communications",
   "name": "SaaS and communications platforms",
   "metaTitle": "SaaS and Communications Platform Engineering",
-  "description": "Techlio engineers SaaS products and communications platforms: self-serve portals, billing, analytics, MCP servers and integrations that let AI agents use the product.",
+  "description": "Techlio engineers SaaS products and communications platforms: self-serve portals, billing, analytics, MCP servers and integrations that let AI agents use them.",
   "h1": "SaaS engineering for products that *other software depends on.*",
   "answer": "Techlio builds and extends SaaS platforms, including the parts that make a product usable by AI agents. For Signal House we built a self-serve messaging and voice platform end to end. For Convert, an experimentation platform behind 40,000+ sites, we built full-stack experimentation and a remote MCP server for AI-driven workflows.",
   "problems": [
@@ -36,5 +36,10 @@
       "answer": "Performance is set as a requirement before the design, then measured in the release pipeline. On Convert the new experimentation work added no load time to the tracking snippet."
     }
   ],
-  "order": 5
+  "order": 5,
+  "insights": [
+    "what-is-an-mcp-server-and-does-your-saas-need-one",
+    "how-to-secure-an-mcp-server-authentication-and-tool-permissions",
+    "postgresql-row-level-security-for-multi-tenant-saas"
+  ]
 }

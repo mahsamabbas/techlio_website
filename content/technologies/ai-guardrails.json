@@ -4,8 +4,8 @@
   "name": "NeMo Guardrails & Presidio",
   "short": "NeMo Guardrails and Presidio",
   "category": "Cybersecurity & Cloud",
-  "metaTitle": "AI Guardrails and PII Redaction: NeMo Guardrails and Presidio",
-  "description": "Techlio adds input and output guardrails and automatic redaction of personal data to AI systems, so sensitive information stays protected and responses stay within policy.",
+  "metaTitle": "AI Guardrails and PII Redaction: NeMo, Presidio",
+  "description": "Techlio adds input and output guardrails and automatic redaction of personal data to AI systems, so sensitive data stays protected and responses stay in policy.",
   "h1": "Guardrails and data redaction *for AI in production.*",
   "answer": "NeMo Guardrails is an open-source toolkit for controlling what an AI system will accept and say, and Presidio is an open-source tool for detecting and redacting personal data. Techlio uses them to screen inputs, constrain outputs and remove sensitive data before it reaches a model or a log.",
   "builds": [
@@ -26,6 +26,11 @@
     "Your AI system handles personal or regulated data",
     "A security team needs evidence of controls",
     "The assistant is exposed to the public or to customers"
+  ],
+  "insights": [
+    "how-to-protect-an-ai-agent-from-prompt-injection",
+    "human-in-the-loop-where-an-ai-agent-should-stop-and-ask",
+    "what-the-eu-ai-act-requires-from-a-saas-company"
   ],
   "cases": [],
   "services": [

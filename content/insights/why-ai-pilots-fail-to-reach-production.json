@@ -1,11 +1,11 @@
 {
   "slug": "why-ai-pilots-fail-to-reach-production",
   "title": "Why most AI pilots never reach production, and what fixes them",
-  "metaTitle": "Why AI Pilots Fail to Reach Production (and How to Fix Them)",
+  "metaTitle": "Why AI Pilots Fail to Reach Production",
   "description": "The six reasons AI pilots stall before production, and the engineering practices that get them live: evals, data access, guardrails, ownership and cost control.",
   "category": "Guide",
   "date": "2026-11-25",
-  "updated": "2026-11-25",
+  "updated": "2026-12-12",
   "author": "Mahsam Abbas",
   "authorRole": "Founder, Techlio",
   "answer": "AI pilots stall because a demo only has to work once, on chosen examples, for a friendly audience. Production has to work every day on messy data, inside real systems, with someone accountable when it is wrong. The fix is to treat the pilot as software: measure answer quality with an eval set, connect it to real data with real permissions, add guardrails and a human approval path, and give it an owner and a budget.",
@@ -59,5 +59,23 @@
     "ai-agents",
     "ai-consulting",
     "llmops"
+  ],
+  "sources": [
+    {
+      "title": "Claude Platform Docs: Define success criteria and build evaluations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+      "title": "OWASP Gen AI Security Project: LLM01:2025 Prompt Injection",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+      "title": "OWASP Gen AI Security Project: LLM06:2025 Excessive Agency",
+      "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "title": "Claude Platform Docs: Model deprecations",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    }
   ]
 }

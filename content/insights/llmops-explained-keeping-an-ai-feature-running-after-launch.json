@@ -1,8 +1,8 @@
 {
   "slug": "llmops-explained-keeping-an-ai-feature-running-after-launch",
   "title": "LLMOps explained: what it takes to keep an AI feature running after launch",
-  "metaTitle": "LLMOps Explained: Running an AI Feature After Launch",
-  "description": "What LLMOps covers once an AI feature is live: monitoring quality, cost and latency, gating every change, handling model retirements, and giving the feature an owner.",
+  "metaTitle": "LLMOps Explained: Running AI After Launch",
+  "description": "What LLMOps covers once an AI feature is live: monitoring quality, cost and latency, gating every change, handling model retirements and naming an owner.",
   "category": "Explainer",
   "date": "2026-12-07",
   "updated": "2026-12-07",

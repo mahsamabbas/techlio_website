@@ -34,5 +34,9 @@
       "answer": "By treating them as a contract. Integrations are inventoried, covered by automated tests and released through CI/CD so a change that breaks one is caught before it ships. DP360 kept 300+ running through its modernization."
     }
   ],
-  "order": 3
+  "order": 3,
+  "insights": [
+    "dealership-crm-software-build-buy-or-modernise",
+    "how-to-modernise-a-legacy-angular-application-without-a-rewrite"
+  ]
 }

@@ -1,11 +1,11 @@
 {
   "slug": "how-to-evaluate-an-ai-development-agency",
   "title": "How to evaluate an AI development agency: 12 questions to ask",
-  "metaTitle": "How to Evaluate an AI Development Agency: 12 Questions",
+  "metaTitle": "How to Evaluate an AI Development Agency",
   "description": "Twelve questions that separate AI agencies who ship production systems from those who ship demos, with what a good answer sounds like.",
   "category": "Guide",
   "date": "2026-11-25",
-  "updated": "2026-11-25",
+  "updated": "2026-12-12",
   "author": "Mahsam Abbas",
   "authorRole": "Founder, Techlio",
   "answer": "Judge an AI development agency on how it proves quality, not on its demo. Ask how they measure answer accuracy, how the system connects to your real data and permissions, what happens when the AI is unsure, who will do the work, and who owns the code. An agency that ships production systems answers these with specifics and examples; one that ships demos answers with enthusiasm.",
@@ -69,5 +69,23 @@
     "ai-consulting",
     "ai-architecture-sprint",
     "ai-agents"
+  ],
+  "sources": [
+    {
+      "title": "OWASP Gen AI Security Project: LLM01:2025 Prompt Injection",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+      "title": "OWASP Gen AI Security Project: LLM06:2025 Excessive Agency",
+      "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "title": "OpenAI: Data controls in the OpenAI platform",
+      "url": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "title": "Claude Platform Docs: Define success criteria and build evaluations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    }
   ]
 }

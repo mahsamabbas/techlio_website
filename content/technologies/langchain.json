@@ -3,7 +3,7 @@
   "order": 4,
   "name": "LangChain & LangGraph",
   "metaTitle": "LangChain and LangGraph Development Services",
-  "description": "Techlio builds stateful, multi-agent AI workflows and retrieval systems with LangChain and LangGraph, with human-in-the-loop approvals, guardrails, and LangSmith tracing built in.",
+  "description": "Techlio builds stateful, multi-agent AI workflows and retrieval systems with LangChain and LangGraph, with human approvals, guardrails and LangSmith tracing.",
   "h1": "LangChain agents and RAG systems *that hold up in production.*",
   "answer": "LangChain is an open-source framework for building applications on language models, and LangGraph extends it for multi-step agents with state. Techlio uses them to build retrieval systems and agents that are evaluated against real cases, traced end to end, and limited to approved tools.",
   "builds": [
@@ -24,6 +24,35 @@
     "The system needs several steps, tools or data sources, not a single prompt",
     "You want to switch or compare models without a rewrite",
     "You need traces and evaluations to satisfy a security or quality review"
+  ],
+  "approach": [
+    {
+      "title": "Start from real cases",
+      "text": "We collect real questions or tasks with known good answers and turn them into an evaluation set before building."
+    },
+    {
+      "title": "Build the simplest thing that passes",
+      "text": "A single chain or retrieval step comes first; a LangGraph agent with state is added only when the task needs several steps or tools."
+    },
+    {
+      "title": "Trace and evaluate",
+      "text": "Every run is traced so a wrong answer can be followed to the step that caused it, and each change is scored against the evaluation set."
+    },
+    {
+      "title": "Limit and release",
+      "text": "Tools are restricted to an approved list, risky actions wait for a person, and the system goes live behind monitoring."
+    }
+  ],
+  "watch": [
+    "Not every project needs a framework; a few direct API calls can be simpler to maintain",
+    "LangChain and LangGraph release often, so pin versions and plan upgrades",
+    "An agent without an evaluation set cannot be changed safely",
+    "Tracing can capture sensitive data, so decide what is logged and for how long"
+  ],
+  "insights": [
+    "langchain-vs-langgraph-which-to-build-an-ai-agent-on",
+    "ai-agent-evals-explained",
+    "human-in-the-loop-where-an-ai-agent-should-stop-and-ask"
   ],
   "cases": [
     "ordaos"

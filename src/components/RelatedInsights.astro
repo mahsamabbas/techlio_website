@@ -1,0 +1,23 @@
+---
+// Articles related to the page it sits on. Shows nothing when there are none.
+import Section from './Section.astro';
+import { longDate } from '../lib/content.js';
+const { items = [], tint = false, title = 'Related *reading*' } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <Section tint={tint} eyebrow="Insights" title={title}>
+      <div class="insight-list related-insights">
+        {items.map((a) => (
+          <article class="insight-card">
+            <p class="case-tag">{a.category} <span>{longDate(a.date)}</span></p>
+            <h3><a href={`/insights/${a.slug}/`}>{a.title}</a></h3>
+            <p>{a.description}</p>
+            <span class="more">Read the article</span>
+          </article>
+        ))}
+      </div>
+    </Section>
+  )
+}

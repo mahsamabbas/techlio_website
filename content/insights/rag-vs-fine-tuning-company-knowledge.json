@@ -1,11 +1,11 @@
 {
   "slug": "rag-vs-fine-tuning-company-knowledge",
   "title": "RAG or fine-tuning: how to choose for company knowledge",
-  "metaTitle": "RAG vs Fine-Tuning for Company Knowledge: How to Choose",
-  "description": "When to use retrieval-augmented generation, when to fine-tune a model, and when to combine them, explained for teams building AI on their own documents and data.",
+  "metaTitle": "RAG vs Fine-Tuning for Company Knowledge",
+  "description": "When to use retrieval-augmented generation, when to fine-tune a model, and when to combine them, for teams building AI on their own documents and data.",
   "category": "Comparison",
   "date": "2026-11-25",
-  "updated": "2026-11-25",
+  "updated": "2026-12-12",
   "author": "Mahsam Abbas",
   "authorRole": "Founder, Techlio",
   "answer": "Use retrieval-augmented generation (RAG) when the AI must answer from your own documents and data, especially when that information changes or access to it is restricted. Use fine-tuning when you need the model to follow a consistent style, format or narrow task that prompting cannot achieve. For company knowledge, RAG is almost always the starting point, and fine-tuning is an optional later step.",
@@ -58,5 +58,19 @@
     "rag-development",
     "ai-agents",
     "ai-consulting"
+  ],
+  "sources": [
+    {
+      "title": "AWS Prescriptive Guidance: Comparing Retrieval Augmented Generation and fine-tuning",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/retrieval-augmented-generation-options/rag-vs-fine-tuning.html"
+    },
+    {
+      "title": "OpenAI API: Supervised fine-tuning",
+      "url": "https://developers.openai.com/api/docs/guides/supervised-fine-tuning"
+    },
+    {
+      "title": "Claude Platform Docs: Reduce hallucinations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+    }
   ]
 }

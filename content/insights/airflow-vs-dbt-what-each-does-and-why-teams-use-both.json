@@ -1,8 +1,8 @@
 {
   "slug": "airflow-vs-dbt-what-each-does-and-why-teams-use-both",
   "title": "Airflow vs dbt: what each one does and why most data teams use both",
-  "metaTitle": "Airflow vs dbt: What Each Does and Why Teams Use Both",
-  "description": "Airflow orchestrates whole data pipelines; dbt transforms data inside the warehouse with tested SQL. Where each fits, how they work together, and when you need only one.",
+  "metaTitle": "Airflow vs dbt: What Each Does, Why Use Both",
+  "description": "Airflow orchestrates whole data pipelines; dbt transforms data in the warehouse with tested SQL. Where each fits, how they work together and when one is enough.",
   "category": "Comparison",
   "date": "2026-12-03",
   "updated": "2026-12-03",

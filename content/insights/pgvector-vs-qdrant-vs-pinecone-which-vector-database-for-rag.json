@@ -1,8 +1,8 @@
 {
   "slug": "pgvector-vs-qdrant-vs-pinecone-which-vector-database-for-rag",
   "title": "pgvector vs Qdrant vs Pinecone: which vector database should a RAG system use?",
-  "metaTitle": "pgvector vs Qdrant vs Pinecone for RAG: How to Choose",
-  "description": "How pgvector, Qdrant and Pinecone differ for retrieval-augmented generation, and the signs that tell you when PostgreSQL is enough and when a dedicated vector database is worth it.",
+  "metaTitle": "pgvector vs Qdrant vs Pinecone for RAG",
+  "description": "How pgvector, Qdrant and Pinecone differ for RAG, and the signs that tell you when PostgreSQL is enough and when a dedicated vector database is worth it.",
   "category": "Comparison",
   "date": "2026-12-08",
   "updated": "2026-12-08",

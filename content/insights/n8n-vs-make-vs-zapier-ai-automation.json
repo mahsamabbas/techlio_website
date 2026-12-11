@@ -5,7 +5,7 @@
   "description": "A practical comparison of n8n, Make and Zapier for AI-powered business automation: control, cost model, AI agent support and who each one suits.",
   "category": "Comparison",
   "date": "2026-11-25",
-  "updated": "2026-11-25",
+  "updated": "2026-12-12",
   "author": "Mahsam Abbas",
   "authorRole": "Founder, Techlio",
   "answer": "Choose Zapier when a non-technical team needs simple automations live this week. Choose Make when the workflows branch and you want a visual builder with more control. Choose n8n when the automation is core to the business, involves AI agents or sensitive data, or will run at a volume where per-task pricing hurts, because n8n can be self-hosted and extended with code.",
@@ -21,7 +21,7 @@
       "bullets": [
         "Ease of use: Zapier is the simplest to start with. Make takes a few hours to learn. n8n expects someone comfortable with data structures and, sometimes, a little JavaScript or Python.",
         "Hosting and data: Zapier and Make are cloud services. n8n can run in its cloud or on your own servers, which matters when customer or patient data must stay inside your environment.",
-        "Cost model: Zapier charges by task and Make by operation, so cost rises with every step a workflow runs. n8n charges by workflow execution in its cloud, and self-hosting replaces usage fees with server and maintenance cost.",
+        "Cost model: Zapier charges by task and Make by credits, where a standard module run uses one credit, so cost rises with every step a workflow runs. n8n charges by workflow execution in its cloud, and self-hosting replaces usage fees with server and maintenance cost.",
         "AI agents: all three can call a language model. n8n goes further with agent nodes that hold memory, call tools and query a vector store, so a multi-step agent can live inside the workflow.",
         "Custom logic: n8n lets you drop into code at any step and build your own nodes. Make and Zapier offer code steps with tighter limits.",
         "Integrations: Zapier has the largest catalogue of ready-made connectors. With n8n, anything with an API can be connected through an HTTP request, at the cost of a little more setup."
@@ -60,5 +60,27 @@
   "related": [
     "n8n-ai-automation",
     "ai-workflow-automation"
+  ],
+  "sources": [
+    {
+      "title": "n8n Plans and Pricing",
+      "url": "https://n8n.io/pricing"
+    },
+    {
+      "title": "How is task usage measured in Zapier?",
+      "url": "https://help.zapier.com/hc/en-us/articles/8496196837261-Tasks-in-Zapier"
+    },
+    {
+      "title": "Make Help Center: Credits",
+      "url": "https://help.make.com/credits"
+    },
+    {
+      "title": "n8n Docs: Community license",
+      "url": "https://docs.n8n.io/n8n-community-license/community-license"
+    },
+    {
+      "title": "n8n Docs: How memory works",
+      "url": "https://docs.n8n.io/build/integrate-ai/understand-ai-components/how-memory-works"
+    }
   ]
 }

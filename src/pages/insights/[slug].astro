@@ -1,14 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Closing from '../../components/Closing.astro';
-import { insights, services, offers, articleSchema, faqSchema, breadcrumbSchema, longDate } from '../../lib/content.js';
+import { insights, services, offers, site, insightsFor, articleSchema, faqSchema, breadcrumbSchema, longDate } from '../../lib/content.js';
 
 export function getStaticPaths() {
   return insights.map((a) => ({ params: { slug: a.slug }, props: { a } }));
 }
 const { a } = Astro.props;
 const linked = (a.related || []).map((s) => [...services, ...offers].find((e) => e.slug === s)).filter(Boolean);
-const others = insights.filter((o) => o.slug !== a.slug).slice(0, 2);
+// Keep reading: articles filed under the same services first, then the newest.
+const others = insightsFor({ services: a.related || [], exclude: a.slug, limit: 3, fill: true });
 const paras = (t = '') => String(t).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 const schema = [
   articleSchema(a),
@@ -17,13 +18,13 @@ const schema = [
 ];
 ---
 
-<Base title={a.metaTitle || a.title} description={a.description} schema={schema}>
+<Base title={a.metaTitle || a.title} description={a.description} schema={schema} article={{ published: a.date, modified: a.updated || a.date }}>
   <article class="page-hero">
     <div class="wrap doc article">
       <a class="back" href="/insights/">All insights</a>
       <span class="eyebrow">{a.category}</span>
       <h1>{a.title}</h1>
-      <p class="article-meta">By {a.author}{a.authorRole && `, ${a.authorRole}`} <span>Published {longDate(a.date)}</span>{a.updated && a.updated !== a.date && <span>Updated {longDate(a.updated)}</span>}</p>
+      <p class="article-meta">By {a.author === site.founder ? <a href="/about/">{a.author}</a> : a.author}{a.authorRole && `, ${a.authorRole}`} <span>Published {longDate(a.date)}</span>{a.updated && a.updated !== a.date && <span>Updated {longDate(a.updated)}</span>}</p>
       <div class="article-answer">
         <strong>The short answer</strong>
         <p>{a.answer}</p>

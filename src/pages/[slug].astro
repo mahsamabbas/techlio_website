@@ -7,7 +7,8 @@ import Steps from '../components/Steps.astro';
 import Blocks from '../components/Blocks.astro';
 import CaseCards from '../components/CaseCards.astro';
 import Closing from '../components/Closing.astro';
-import { services, offers, technologies, specialistServices, serviceSchema, faqSchema, breadcrumbSchema } from '../lib/content.js';
+import RelatedInsights from '../components/RelatedInsights.astro';
+import { services, offers, technologies, specialistServices, insightsFor, serviceSchema, faqSchema, breadcrumbSchema } from '../lib/content.js';
 
 export function getStaticPaths() {
   return [
@@ -21,6 +22,8 @@ const has = (list) => Array.isArray(list) && list.length > 0;
 // A specialist page links up to its main service; a main service links down to its specialist pages.
 const parent = e.parent ? services.find((s) => s.slug === e.parent) : null;
 const children = kind === 'service' ? specialistServices.filter((s) => s.parent === e.slug) : [];
+// Articles filed under this page.
+const reading = insightsFor({ services: [e.slug], limit: 3 });
 const schema = [
   serviceSchema(e),
   breadcrumbSchema([{ name: 'Home', path: '/' }, ...(e.parent && services.find((s) => s.slug === e.parent) ? [{ name: services.find((s) => s.slug === e.parent).title, path: `/${e.parent}/` }] : []), { name: e.title, path: `/${e.slug}/` }]),
@@ -142,5 +145,6 @@ const schema = [
       </>
     )
   }
+  <RelatedInsights items={reading} tint />
   <Closing title={e.closeTitle} text={e.closeText} />
 </Base>

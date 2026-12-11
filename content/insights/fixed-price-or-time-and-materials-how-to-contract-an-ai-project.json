@@ -1,11 +1,11 @@
 {
   "slug": "fixed-price-or-time-and-materials-how-to-contract-an-ai-project",
   "title": "Fixed price or time and materials: how to contract an AI project",
-  "metaTitle": "Fixed Price vs Time and Materials for an AI Project",
-  "description": "Why a fixed price for a whole AI build is risky for both sides, where fixed price does work, and how to structure a phased contract with caps, eval-based acceptance and clear exit points.",
+  "metaTitle": "Fixed Price vs Time and Materials for AI Work",
+  "description": "Why a fixed price for a whole AI build is risky for both sides, where it does work, and how to structure a phased contract with caps and eval-based acceptance.",
   "category": "Guide",
   "date": "2026-12-10",
-  "updated": "2026-12-10",
+  "updated": "2026-12-12",
   "author": "Mahsam Abbas",
   "authorRole": "Founder, Techlio",
   "answer": "Use a fixed price for the parts of an AI project that can be specified in advance: a short prototype or discovery phase, and well-understood integration work. Use time and materials with a cap and milestones for the part nobody can specify yet, which is getting answer quality to the level the business needs. A single fixed price for the whole build, agreed before anyone has tested the idea on your data, is the option we would steer you away from.",
@@ -72,5 +72,18 @@
     "ai-consulting",
     "ai-agents"
   ],
-  "sources": []
+  "sources": [
+    {
+      "title": "OpenAI API: Deprecations",
+      "url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "title": "Claude Platform Docs: Model deprecations",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "title": "Claude Platform Docs: Define success criteria and build evaluations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    }
+  ]
 }

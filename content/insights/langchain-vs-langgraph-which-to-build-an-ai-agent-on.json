@@ -1,7 +1,7 @@
 {
   "slug": "langchain-vs-langgraph-which-to-build-an-ai-agent-on",
   "title": "LangChain vs LangGraph: which should you build an AI agent on?",
-  "metaTitle": "LangChain vs LangGraph: Which to Build an AI Agent On",
+  "metaTitle": "LangChain vs LangGraph for Building an AI Agent",
   "description": "LangChain and LangGraph are two layers of one stack, not rivals. What each does since the 1.0 releases, and which fits which kind of AI agent.",
   "category": "Comparison",
   "date": "2026-12-11",

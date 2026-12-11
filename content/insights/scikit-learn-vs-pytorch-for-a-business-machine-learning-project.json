@@ -1,7 +1,7 @@
 {
   "slug": "scikit-learn-vs-pytorch-for-a-business-machine-learning-project",
   "title": "Scikit-learn vs PyTorch: which to use for a business machine learning project",
-  "metaTitle": "Scikit-learn vs PyTorch for Business Machine Learning",
+  "metaTitle": "Scikit-learn vs PyTorch for Business ML",
   "description": "Scikit-learn fits prediction on tables of business data; PyTorch fits images, audio, text and custom neural networks. How to choose, and when you need neither.",
   "category": "Comparison",
   "date": "2026-12-03",

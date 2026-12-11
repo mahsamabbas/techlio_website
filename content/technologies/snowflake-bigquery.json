@@ -27,6 +27,10 @@
     "Leadership needs one set of numbers",
     "Query cost or speed has become a problem"
   ],
+  "insights": [
+    "snowflake-vs-bigquery-which-data-warehouse-to-choose",
+    "airflow-vs-dbt-what-each-does-and-why-teams-use-both"
+  ],
   "cases": [],
   "services": [
     "data-engineering",

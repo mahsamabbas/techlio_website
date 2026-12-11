@@ -2,7 +2,7 @@
   "slug": "how-to-modernise-a-legacy-angular-application-without-a-rewrite",
   "title": "How to modernise a legacy Angular application without a rewrite",
   "metaTitle": "Modernise a Legacy Angular App Without a Rewrite",
-  "description": "A staged way to bring an old Angular or AngularJS application up to a supported version: one major version at a time for Angular, module by module for AngularJS, with releases continuing throughout.",
+  "description": "A staged way to bring an old Angular or AngularJS app up to a supported version: one major version or one module at a time, with releases continuing throughout.",
   "category": "Guide",
   "date": "2026-12-01",
   "updated": "2026-12-01",

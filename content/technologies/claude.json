@@ -3,7 +3,7 @@
   "order": 1,
   "name": "Claude (Anthropic)",
   "metaTitle": "Claude API Integration and Development Services",
-  "description": "Techlio integrates Anthropic's Claude and Claude Code into production products and internal tools: autonomous agents, document intelligence, retrieval systems, and MCP servers.",
+  "description": "Techlio integrates Anthropic's Claude and Claude Code into products and internal tools: AI agents, document intelligence, retrieval systems and MCP servers.",
   "h1": "Claude, integrated into *your product and your workflows.*",
   "answer": "Claude is a family of AI models from Anthropic, used through an API for reasoning, writing, code and document analysis. Techlio integrates Claude into products and internal systems, including agents that use tools, retrieval over company knowledge, and MCP servers that connect Claude to your own software.",
   "builds": [
@@ -24,6 +24,35 @@
     "Tasks involve long documents, careful reasoning or code",
     "You want an assistant that follows instructions closely and cites sources",
     "You are connecting AI to internal tools through MCP"
+  ],
+  "approach": [
+    {
+      "title": "Match the model to the task",
+      "text": "We test the task on more than one Claude model and pick the smallest that meets the quality bar, since larger models cost more per request."
+    },
+    {
+      "title": "Ground it in your data",
+      "text": "Answers draw on retrieved company documents or tool results, and the system is asked to cite the passage it used."
+    },
+    {
+      "title": "Evaluate before launch",
+      "text": "Prompts and settings are scored against real cases with known good answers, and the same set is run again when a model version changes."
+    },
+    {
+      "title": "Control cost and access",
+      "text": "Usage is tracked per feature, repeated prompt content is cached where it helps, and tools are limited to what each user may do."
+    }
+  ],
+  "watch": [
+    "Model versions are retired on a published schedule, so plan for upgrades",
+    "Check the provider's current data-use and retention terms before sending sensitive data",
+    "Long prompts raise the cost of every call; cache or trim what repeats",
+    "An assistant connected to tools needs the same permission checks as any other user"
+  ],
+  "insights": [
+    "how-much-does-it-cost-to-build-an-ai-agent",
+    "how-to-reduce-llm-api-costs-caching-batching-and-model-routing",
+    "what-is-an-mcp-server-and-does-your-saas-need-one"
   ],
   "cases": [
     "ordaos",

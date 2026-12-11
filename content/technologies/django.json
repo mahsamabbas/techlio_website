@@ -2,7 +2,7 @@
   "slug": "django",
   "order": 14,
   "name": "Django",
-  "metaTitle": "Django Development Services for SaaS and AI Products",
+  "metaTitle": "Django Development for SaaS and AI Products",
   "description": "Techlio builds and modernizes secure web platforms, internal admin portals, and multi-tenant SaaS backends with Django and AI integrations.",
   "h1": "Django platforms and APIs, *ready for AI features.*",
   "answer": "Django is a Python web framework for building secure, data-driven applications quickly. Techlio uses it for SaaS back ends, internal tools and APIs, and for adding AI features to products already built on Python.",

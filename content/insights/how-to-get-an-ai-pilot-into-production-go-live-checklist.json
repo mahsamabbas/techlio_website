@@ -1,11 +1,11 @@
 {
   "slug": "how-to-get-an-ai-pilot-into-production-go-live-checklist",
   "title": "How to get an AI pilot into production: what has to be true before go-live",
-  "metaTitle": "How to Get an AI Pilot into Production: Go-Live Checklist",
-  "description": "A go-live checklist for AI pilots: measured quality with an agreed pass mark, real data and permissions, working integration, limits on risky actions, known running cost, monitoring and a named owner.",
+  "metaTitle": "AI Pilot to Production: A Go-Live Checklist",
+  "description": "A go-live checklist for AI pilots: an agreed pass mark, real data and permissions, working integration, limits on risky actions, known cost and a named owner.",
   "category": "Guide",
   "date": "2026-12-04",
-  "updated": "2026-12-04",
+  "updated": "2026-12-12",
   "author": "Mahsam Abbas",
   "authorRole": "Founder, Techlio",
   "answer": "An AI pilot is ready for production when seven things are true: quality is measured against an eval set with an agreed pass mark, it runs on real data with real permissions, its output lands in the systems people work in, risky actions are limited and reviewed, the running cost at real volume is known, the system is monitored, and a named owner is responsible for it. If one is missing, close that gap before launch instead of launching and hoping.",
@@ -83,5 +83,22 @@
     "llmops",
     "ai-agents"
   ],
-  "sources": []
+  "sources": [
+    {
+      "title": "OWASP Gen AI Security Project: LLM01:2025 Prompt Injection",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+    },
+    {
+      "title": "OWASP Gen AI Security Project: LLM06:2025 Excessive Agency",
+      "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "title": "NIST AI 600-1: Artificial Intelligence Risk Management Framework, Generative AI Profile",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+    },
+    {
+      "title": "Claude Platform Docs: Model deprecations",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    }
+  ]
 }

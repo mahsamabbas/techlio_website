@@ -33,6 +33,8 @@ collections:
           - { label: "LinkedIn URL", name: linkedin, widget: string }
           - { label: "Clutch profile URL", name: clutch, widget: string, required: false }
           - { label: "Google Business Profile URL", name: google, widget: string, required: false }
+          - { label: "Crunchbase profile URL", name: crunchbase, widget: string, required: false, hint: "Listed in the company details search engines and AI assistants read. Not shown on the page." }
+          - { label: "The Manifest profile URL", name: manifest, widget: string, required: false, hint: "Listed in the company details search engines and AI assistants read. Not shown on the page." }
           - { label: "Clutch logo", name: clutchLogo, widget: image, required: false, hint: "Official logo file from Clutch. Shown on the review card on the home page." }
           - { label: "Google logo", name: googleLogo, widget: image, required: false, hint: "Official logo file from Google's brand page." }
           - { label: "LinkedIn logo", name: linkedinLogo, widget: image, required: false, hint: "Official logo file from LinkedIn's brand page." }
@@ -91,6 +93,7 @@ collections:
           - { label: "Booking points", name: bookingPoints, widget: list, field: { label: "Point", name: item, widget: string } }
           - { label: "Proof heading", name: proofTitle, widget: string }
           - { label: "Proof intro", name: proofIntro, widget: text }
+          - { label: "Questions", name: faqs, widget: list, required: false, summary: "{{fields.question}}", hint: "Shown above the booking form and marked up for search engines", fields: [ { label: "Question", name: question, widget: string }, { label: "Answer", name: answer, widget: text } ] }
       - name: process
         label: Process
         file: content/pages/process.json
@@ -300,6 +303,7 @@ collections:
       - { label: "Case studies", name: cases, widget: list, field: { label: "Case study address", name: item, widget: string }, hint: "The page addresses of the case studies to show, for example onequext. The client details on the page are taken from each case study." }
       - { label: "Related service pages", name: services, widget: list, required: false, field: { label: "Page address", name: item, widget: string } }
       - { label: "Questions", name: faqs, widget: list, summary: "{{fields.question}}", fields: [ { label: "Question", name: question, widget: string }, { label: "Answer", name: answer, widget: text } ] }
+      - { label: "Related articles", name: insights, widget: list, required: false, field: { label: "Article address", name: item, widget: string }, hint: "Up to three Insights articles to show on this page, by page address, for example ai-automation-for-dental-clinics-what-to-automate-first" }
   - name: technologies
     label: Technologies
     label_singular: Technology
@@ -329,6 +333,9 @@ collections:
       - { label: "Client projects", name: cases, widget: relation, collection: case_studies, search_fields: ["name"], value_field: "slug", display_fields: ["name"], multiple: true, required: false }
       - { label: "Related service pages", name: services, widget: list, required: false, field: { label: "Page address", name: item, widget: string } }
       - { label: "FAQs", name: faqs, widget: list, required: false, summary: "{{fields.question}}", fields: [ { label: "Question", name: question, widget: string }, { label: "Answer", name: answer, widget: text } ] }
+      - { label: "How a project runs", name: approach, widget: list, required: false, summary: "{{fields.title}}", fields: [ { label: "Step", name: title, widget: string }, { label: "Text", name: text, widget: text } ] }
+      - { label: "What to watch for", name: watch, widget: list, required: false, field: { label: "Point", name: item, widget: string } }
+      - { label: "Related articles", name: insights, widget: list, required: false, field: { label: "Article address", name: item, widget: string }, hint: "Up to three Insights articles to show first on this page, by page address. Articles whose title names this technology are added automatically." }
   - name: services
     label: Services
     label_singular: Service
