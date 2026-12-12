@@ -1,0 +1,110 @@
+{
+  "slug": "multi-tenant-rag-how-to-keep-each-customers-data-separate",
+  "title": "Multi-tenant RAG: how to keep each customer's data separate",
+  "metaTitle": "Multi-Tenant RAG: Keeping Customer Data Separate",
+  "description": "How a SaaS product keeps one customer's documents out of another customer's AI answers: isolation models, what pgvector, Pinecone and Qdrant offer, where to enforce the filter, and how to test it.",
+  "category": "Guide",
+  "date": "2026-12-12",
+  "updated": "2026-12-12",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Keep tenants separate in the retrieval layer, not in the prompt. Every search must carry a tenant scope that the server sets from the signed-in session and that the vector store applies inside the query, so another customer's chunks are never candidates. Use one shared index with enforced partitioning for many small tenants, and a separate index or database for customers whose contracts or data sensitivity require it.",
+  "sections": [
+    {
+      "heading": "How tenant data leaks in a RAG system",
+      "text": "OWASP lists cross-context leaks among the vector and embedding weaknesses in its Top 10 for LLM applications: when several groups share one vector database, embeddings that belong to one group can be retrieved for another group's query. Once a chunk is in the prompt, the model will use it. The leak is almost always an ordinary engineering mistake.",
+      "bullets": [
+        "One code path searches without the tenant filter, often a new agent tool or a background job added after launch.",
+        "The filter runs after the similarity search instead of inside it. OWASP's newer guidance warns that result counts, scores and timing can then reveal that another tenant's documents exist, even if their text is never shown.",
+        "The tenant ID is taken from the request the browser sent, so a user can change it.",
+        "Ingestion stores a chunk with the wrong tenant tag, or with none.",
+        "A cache or conversation memory is keyed by question only, not by tenant."
+      ]
+    },
+    {
+      "heading": "Three ways to separate tenants",
+      "text": "Microsoft's architecture guidance for multitenant RAG describes the trade-off between a store per tenant and a shared store, and notes that one product can combine them.",
+      "bullets": [
+        "Shared index, tenant field on every chunk. Lowest cost and supports the most tenants. Isolation depends on every query carrying the filter, and one busy tenant can slow the others.",
+        "One index, a partition per tenant. The store itself limits each query to one partition, and removing a customer means deleting that partition.",
+        "A store per tenant. The strongest isolation and the simplest cost allocation, with more to operate and pay for. Microsoft advises against it when you have many small tenants."
+      ]
+    },
+    {
+      "heading": "What the common vector stores offer",
+      "text": "The products differ in which of those models they make easy. Check each vendor's current documentation for limits on namespaces, collections and shards before you commit to a design.",
+      "bullets": [
+        "pgvector keeps embeddings in PostgreSQL, so row-level security can filter chunks by tenant in the database itself. The PostgreSQL documentation is clear that superusers, roles with BYPASSRLS and, by default, table owners skip those policies, so the application must connect as an ordinary role.",
+        "Pinecone recommends a namespace per tenant unless you need to query across tenants. Its metadata-filter alternative keeps all tenants on shared resources and makes offboarding a batch delete.",
+        "Qdrant advises against a collection per tenant in most cases because each collection adds overhead. It recommends one collection with an indexed tenant field for many small tenants, and dedicated shards for a smaller number of large ones."
+      ]
+    },
+    {
+      "heading": "Enforce the scope in one place",
+      "text": "Microsoft recommends putting an API layer in front of the stores and sending every data request through it, so tenant logic lives in one component that can be reviewed and tested. Nothing else in the application queries the vector store directly.",
+      "bullets": [
+        "The tenant comes from the verified session, never from the request body and never from the model. OWASP calls a client-supplied scope \"a suggestion, not a control\".",
+        "The same layer serves agents. A retrieval call made in the middle of a tool loop gets the same filter as a search made before the model is called.",
+        "Apply user permissions inside the tenant too, at chunk level. A mostly public document can contain one confidential paragraph.",
+        "Log each retrieval with tenant, user and the chunk IDs returned, in a log the application cannot edit.",
+        "Do not return raw similarity scores to clients."
+      ]
+    },
+    {
+      "heading": "How to test it, and what we would not do",
+      "text": "Isolation is a property you can test automatically, so we treat it like any other release check.",
+      "bullets": [
+        "Seed two test tenants with distinctive documents. Query as the first for the second's content and assert that no chunk comes back. Run it on every release.",
+        "Cover every path: chat, agent tools, batch jobs, and internal admin and support tools.",
+        "Test offboarding. Delete a tenant and confirm its chunks and cached answers are gone.",
+        "We would not rely on a system prompt that tells the model to use only the current customer's data. If the chunk reached the prompt, the control has already failed.",
+        "We would not filter results after retrieval, or fine-tune one shared model on several customers' private documents."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is a metadata filter enough to isolate tenants?",
+      "answer": "It can be, if the server sets it, the store applies it inside the query, and tests prove no path skips it. Its weakness is that isolation depends on application code being right every time. Partitions or row-level security move that guarantee into the data store."
+    },
+    {
+      "question": "When does a customer need its own index or database?",
+      "answer": "When a contract or regulator requires it, when the data is highly sensitive, or when one large tenant's load would affect the others. OWASP recommends physically separate indexes for high-sensitivity workloads. Many products run a shared store for most customers and dedicated stores for a few."
+    },
+    {
+      "question": "What about content that every tenant should see?",
+      "answer": "Keep it in a separate shared store or partition, such as product documentation or general reference material. Microsoft's guidance treats this as a third store type that needs no tenant filter. Do not mix it into tenant partitions, where it would have to be copied for each customer."
+    }
+  ],
+  "related": [
+    "rag-development",
+    "product-development",
+    "cybersecurity"
+  ],
+  "sources": [
+    {
+      "title": "OWASP Gen AI Security Project: LLM08:2025 Vector and Embedding Weaknesses",
+      "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/"
+    },
+    {
+      "title": "OWASP Gen AI Security Project: LLM09:2026 Vector and Embedding Weaknesses",
+      "url": "https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/"
+    },
+    {
+      "title": "Microsoft Learn: Design a secure multitenant RAG inferencing solution",
+      "url": "https://learn.microsoft.com/azure/architecture/ai-ml/guide/secure-multitenant-rag"
+    },
+    {
+      "title": "Pinecone: Vector database multi-tenancy",
+      "url": "https://www.pinecone.io/learn/series/vector-databases-in-production-for-busy-engineers/vector-database-multi-tenancy"
+    },
+    {
+      "title": "Qdrant documentation: Configure multitenancy",
+      "url": "https://qdrant.tech/documentation/manage-data/multitenancy/"
+    },
+    {
+      "title": "PostgreSQL documentation: Row security policies",
+      "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+    }
+  ]
+}
