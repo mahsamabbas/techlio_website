@@ -1,0 +1,103 @@
+{
+  "slug": "how-to-write-a-brief-for-an-ai-project",
+  "title": "How to write a brief for an AI project before you ask for quotes",
+  "metaTitle": "How to Write a Brief for an AI Project",
+  "description": "What to put in an AI project brief so suppliers quote on the same thing: the problem, real examples, data and systems, a measurable definition of success, and constraints.",
+  "category": "Guide",
+  "date": "2026-12-12",
+  "updated": "2026-12-12",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "A good AI project brief describes the problem, not the solution. State the process you want to improve and what it costs you today, give real examples of inputs and correct outputs, say which data and systems are involved, define how success will be measured, and list your constraints. A few pages is enough, and it means every supplier quotes on the same thing, so the proposals can be compared.",
+  "sections": [
+    {
+      "heading": "Describe the problem, not the solution",
+      "text": "Weak briefs start with a technology: \"we need a chatbot\" or \"we want an agent on our CRM\". That fixes the answer before anyone has looked at the process, and it invites quotes for the thing you named whether or not it is the right thing.\n\nThe UK government's guidelines for AI procurement were written for public buyers, but the advice holds for any company: set out the challenge and the user need, explain why you think AI is relevant, and let suppliers propose how to solve it. In practice that is a short description of the process as it runs today.",
+      "bullets": [
+        "Who does the work now, and roughly how many cases they handle.",
+        "What starts a case and what a finished case looks like.",
+        "Where it goes wrong: delays, errors, work nobody gets to.",
+        "What a better outcome would be worth to the business.",
+        "What you have already tried, including tools that did not work."
+      ]
+    },
+    {
+      "heading": "Include real examples",
+      "text": "Nothing improves a quote as much as examples. A set of real cases, with personal data removed, shows a supplier what the input actually looks like and what a correct result is. It also exposes the awkward cases, which are what decide how hard the project is. The same examples later become the start of the test set the system is scored against.",
+      "bullets": [
+        "Typical cases, with the output a good employee would produce.",
+        "Hard cases: incomplete input, conflicting information, unusual requests.",
+        "Cases where the right answer is \"pass this to a person\".",
+        "Who decides what correct means. If two of your own people disagree about the right output, settle that before asking a model to produce it."
+      ]
+    },
+    {
+      "heading": "Say what data and systems are involved",
+      "text": "The same guidelines recommend assessing your data before going to market, and say that where this has not been done, the tender should ask the supplier for a thorough data check. You do not need a full audit to write a brief, but you do need to be honest about the state of things. A supplier who discovers in week three that the data sits in scanned PDFs will re-quote.",
+      "bullets": [
+        "Where the data lives and in what form: database, documents, email, spreadsheets.",
+        "How it can be reached: an API, an export, or neither yet.",
+        "Known quality problems such as duplicates, gaps and outdated records.",
+        "Sensitivity: personal data, regulated data, and any rule on where it may be stored or processed.",
+        "Which systems the result must be written back to, and who inside your company owns each one."
+      ]
+    },
+    {
+      "heading": "Define success and constraints",
+      "text": "Write success as something that can be measured on your examples, not as \"accurate and fast\". An AI system's output varies, so the useful questions are how often it must be right, and what a wrong answer costs.",
+      "bullets": [
+        "The quality level the business needs, and how it will be checked.",
+        "What must never happen, for example sending a message to a customer without approval.",
+        "Expected volume and how quickly a response is needed.",
+        "Where a person stays in the loop.",
+        "Fixed constraints: cloud provider, model providers you may or may not use, security review, target date."
+      ]
+    },
+    {
+      "heading": "Ask about life after launch",
+      "text": "The procurement guidelines treat testing as ongoing work, and ask buyers to plan for monitoring, knowledge transfer and the end of the contract from the start. Put the same questions to every supplier in the brief, so the answers arrive in a comparable form.",
+      "bullets": [
+        "Who monitors quality and cost once the system is live.",
+        "What happens when the model provider retires or changes a model.",
+        "Who owns the code, the prompts and the test set.",
+        "What documentation and training your team receives.",
+        "How you would move the system to another supplier or in-house."
+      ]
+    },
+    {
+      "heading": "What we would leave out",
+      "text": "Some things make a brief look thorough and make the proposals worse.",
+      "bullets": [
+        "A named model or framework, unless it is a real constraint. Let suppliers justify their choice.",
+        "A long feature list with no priorities. Say what the first release must do and what can wait.",
+        "An accuracy target with no examples to measure it on.",
+        "A demand for one fixed price for the whole build before anyone has tested the idea on your data."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How long should an AI project brief be?",
+      "answer": "A few pages plus the examples. If it is much longer, it is probably specifying the solution. If you cannot fill in the data or success sections, say so in the brief. That gap is a finding, and a short discovery or readiness phase exists to close it."
+    },
+    {
+      "question": "Should we share our budget?",
+      "answer": "Share a range if you have one. Without it, suppliers guess, and you receive proposals of very different sizes that cannot be compared. A range lets each supplier show what they would build for that money and what they would leave out."
+    },
+    {
+      "question": "What if we are not sure AI is the right tool?",
+      "answer": "Say that in the brief and ask suppliers to challenge it. Some processes are better served by a fixed workflow or a change to the existing software. A supplier who tells you so is giving you useful information."
+    }
+  ],
+  "related": [
+    "ai-consulting",
+    "ai-readiness-assessment",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "GOV.UK: Guidelines for AI procurement",
+      "url": "https://www.gov.uk/government/publications/guidelines-for-ai-procurement/guidelines-for-ai-procurement"
+    }
+  ]
+}
