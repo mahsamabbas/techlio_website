@@ -1,0 +1,105 @@
+{
+  "slug": "do-ai-providers-train-on-your-api-data-what-to-check",
+  "title": "Do AI providers train on your data? What to check before sending company data to an LLM API",
+  "metaTitle": "Do AI Providers Train on Your API Data?",
+  "description": "What OpenAI, Anthropic, Google and AWS say about training on API data and how long they keep it, and the checks to run before company data goes to a model.",
+  "category": "Explainer",
+  "date": "2026-12-13",
+  "updated": "2026-12-13",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "On paid business APIs, the main providers say they do not train on your prompts and outputs by default. Training is the wrong place to stop, though: most of them still keep that data for a period for abuse monitoring, some features store it until you delete it, and free tiers follow different rules. Check the plan, the retention period and each feature you use, not only the headline.",
+  "sections": [
+    {
+      "heading": "What the main providers say",
+      "text": "We opened each of these pages on 13 December 2026. Terms change, so read the current version before you sign anything.",
+      "bullets": [
+        "OpenAI: its API data guide says data sent to the API is not used to train or improve its models unless you explicitly opt in.",
+        "Anthropic: its commercial terms say it may not train models on customer content from its services.",
+        "Amazon Bedrock: AWS says inputs and outputs are not shared with model providers and are not used to train base models. Models run in accounts operated by the Bedrock team, which the model providers cannot access.",
+        "Google Gemini API: the answer depends on the tier. On paid services Google says it does not use prompts or responses to improve its products. On unpaid services it does, and human reviewers may read them."
+      ]
+    },
+    {
+      "heading": "Not trained on does not mean not stored",
+      "text": "A security reviewer will ask where the data sits and for how long. The default answers are not zero.\n\nOpenAI says its abuse monitoring logs can contain prompts and responses and are kept for up to 30 days by default. Anthropic's privacy centre says API inputs and outputs are deleted from its backend within 30 days, and that content flagged by its trust and safety systems may be kept for up to 2 years. Google says it logs paid-tier prompts and responses for a limited time to detect policy violations.\n\nBoth OpenAI and Anthropic offer zero data retention arrangements. Neither is a setting you switch on yourself: OpenAI requires prior approval, and Anthropic arranges it through its sales team for each organization.",
+      "bullets": []
+    },
+    {
+      "heading": "The features that quietly store data",
+      "text": "This is where teams get caught. A retention promise covers plain request and response traffic. Features that hold state for you are a different matter, and most of them fall outside zero data retention.",
+      "bullets": [
+        "Uploaded files. Both OpenAI and Anthropic keep files until you delete them or they expire.",
+        "Batch jobs. OpenAI lists batches as stored application state, and Anthropic lists batch processing with 29-day retention.",
+        "Stored conversations and agent state. OpenAI keeps Assistants, threads and vector stores until deleted, and Responses API data for 30 days by default unless you turn storage off.",
+        "Hosted tools. Anthropic lists code execution, its MCP connector and Managed Agents as not eligible for zero data retention."
+      ]
+    },
+    {
+      "heading": "Free tiers and staff tools are the real leak",
+      "text": "The contract your engineers negotiated does not cover the free tool a colleague uses on a personal account. Google's terms say plainly not to submit sensitive, confidential or personal information to its unpaid services. They also apply the paid-tier data rules to all services for users in the EEA, Switzerland and the UK, which shows how much the answer can vary by tier and region.\n\nWe would not recommend prototyping with real customer data on a free tier or a consumer chat product, even for a day. Use a paid business account from the first experiment, or use synthetic data until one exists.",
+      "bullets": []
+    },
+    {
+      "heading": "What to check before data leaves your systems",
+      "text": "These are the questions we work through with a client before an AI feature touches production data.",
+      "bullets": [
+        "Which account and plan will the calls run on, and is a data processing agreement in place?",
+        "What is the default retention, and do you need a zero-retention arrangement? If so, apply early, because it needs approval.",
+        "Which features will you use, and is each one covered? Files, batches, stored threads and hosted tools need a line each.",
+        "Where is the data processed? If you need a specific region, check the provider's data residency options, or use a cloud platform where you choose the region.",
+        "What must never be sent? Redact or mask personal data before the call where the task does not need it.",
+        "What do your own logs keep? Prompt logs in your observability tool often hold the same data for longer than the provider does."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does ChatGPT or Claude train on what my staff type into it?",
+      "answer": "That depends on the plan and its settings, and consumer plans follow different rules from business APIs. Check the terms for the exact product your staff use, and give them a business account so the answer is the same for everyone."
+    },
+    {
+      "question": "Is zero data retention worth asking for?",
+      "answer": "If you handle health, financial or other regulated data, usually yes. Check first that the features you plan to use are eligible, because several stateful features are not, and design around the ones that are."
+    },
+    {
+      "question": "Is running an open-weights model ourselves safer?",
+      "answer": "It removes the third party from the data path, which matters for some contracts. It also makes you responsible for hosting, patching and securing the model. For most companies a business API with the right contract and retention settings is enough."
+    }
+  ],
+  "related": [
+    "cybersecurity",
+    "ai-agents",
+    "llmops"
+  ],
+  "sources": [
+    {
+      "title": "OpenAI API docs: Your data",
+      "url": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "title": "Anthropic: Commercial Terms of Service",
+      "url": "https://www.anthropic.com/legal/commercial-terms"
+    },
+    {
+      "title": "Anthropic Privacy Center: How long do you store my organization's data?",
+      "url": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data"
+    },
+    {
+      "title": "Claude Platform Docs: API and data retention",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+    },
+    {
+      "title": "AWS: Amazon Bedrock security, privacy and responsible AI",
+      "url": "https://aws.amazon.com/bedrock/security-privacy-responsible-ai"
+    },
+    {
+      "title": "Amazon Bedrock User Guide: Data protection",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+    },
+    {
+      "title": "Google: Gemini API Additional Terms of Service",
+      "url": "https://ai.google.dev/gemini-api/terms"
+    }
+  ]
+}
