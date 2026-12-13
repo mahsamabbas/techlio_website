@@ -1,0 +1,81 @@
+{
+  "slug": "how-to-automate-invoice-processing-with-ai",
+  "title": "How to automate invoice processing with AI: what the model reads, what rules check and what a person approves",
+  "metaTitle": "How to Automate Invoice Processing with AI",
+  "description": "A practical design for AI invoice processing: the model reads the document, code checks the totals and matches, and a person approves the exceptions.",
+  "category": "Guide",
+  "date": "2026-12-13",
+  "updated": "2026-12-13",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Split the work three ways. A language model reads the invoice and returns the fields in a fixed structure. Ordinary code checks the arithmetic, the supplier, the purchase order and duplicates. A person approves anything that fails a check or crosses a value threshold. The model should never be the part that decides an invoice is correct or releases a payment.",
+  "sections": [
+    {
+      "heading": "What the model is good at, and what it is not",
+      "text": "Invoices arrive as PDFs, scans, photos and email bodies, in layouts nobody controls. Reading them is the part older template-based tools struggled with, and it is the part current models do well. Anthropic's documentation, for example, describes how Claude receives both the extracted text and an image of each PDF page, so it can read tables and visual layout as well as plain text.\n\nA model can also return its answer in a fixed format. OpenAI's Structured Outputs feature ensures the response follows the JSON schema you supply. That solves the shape of the data, not its truth. The same guide tells developers to validate the business rules a schema cannot express. A response can be perfectly formed and still carry a misread total.",
+      "bullets": []
+    },
+    {
+      "heading": "The pipeline, step by step",
+      "text": "This is the order we build it in. Each step has one job and writes a log entry.",
+      "bullets": [
+        "Intake. Collect invoices from the shared inbox, supplier portal or upload folder, and keep the original file.",
+        "Classify. Confirm the document is an invoice and not a statement, credit note or reminder.",
+        "Extract. The model returns supplier, invoice number, dates, currency, line items, tax and totals in a fixed schema, with a blank where a field is not on the page.",
+        "Validate. Code checks the extracted data against your records.",
+        "Route. Clean invoices go forward. Failed checks go to a person with the document and the reason side by side.",
+        "Post. Write the approved invoice to the accounting system or ERP through its API, and store the result."
+      ]
+    },
+    {
+      "heading": "The checks that belong in code",
+      "text": "None of these need a model, and none should use one. They are cheap, exact and easy to audit.",
+      "bullets": [
+        "Arithmetic. Line items add up to the subtotal, and subtotal plus tax equals the total.",
+        "Supplier. The supplier exists in your master data, and the bank details on the invoice match the ones on file. A change of bank details always goes to a person.",
+        "Purchase order. The order number exists, is open, and quantity and price agree within a tolerance you set.",
+        "Duplicates. The same supplier and invoice number, or the same supplier, amount and date, has not been seen before.",
+        "Sanity. Dates are plausible, the currency is expected for that supplier, and required tax fields are present."
+      ]
+    },
+    {
+      "heading": "Where a person approves",
+      "text": "Decide the approval rules before you choose a model. Typical ones are: any failed check, any invoice above a value limit, any new supplier, and any invoice with no purchase order. Everything else can post without review once the pipeline has earned trust.\n\nIt earns that trust by running beside the manual process first. For a trial period staff process invoices as usual while the pipeline processes the same ones, and you compare the two field by field. The mismatches become your test set. Every later change to the prompt or the model is scored against that set before it goes live.",
+      "bullets": []
+    },
+    {
+      "heading": "When we would not build this",
+      "text": "If you receive a small number of invoices each month, the invoice capture already included in your accounting software is likely enough, and a custom build will not pay for itself. Check what your current tool does before commissioning anything.\n\nIf most of your volume comes from a few large suppliers, ask them for structured electronic invoices first. Data that arrives structured does not need to be read by a model at all.\n\nA custom pipeline makes sense when volume is high, formats vary widely, and the matching rules are specific to your business or your ERP. Even then, we would not let the automation release payments on its own. Posting an approved invoice is automated. Paying it stays behind your existing payment approval.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do we still need OCR if we use a language model?",
+      "answer": "Often not as a separate step, because current models read page images directly. A dedicated OCR or document service can still help with poor scans or very high volume. Test both on your own documents and compare the error rates."
+    },
+    {
+      "question": "How accurate is AI invoice extraction?",
+      "answer": "It depends on your documents, so measure it on a few hundred of your own invoices instead of trusting a vendor figure. What matters most is that errors are caught by the validation checks, not that extraction is perfect."
+    },
+    {
+      "question": "Can this be built in n8n?",
+      "answer": "Yes, for small and mid-size volumes. n8n handles the inbox, the model call, the checks and the approval message well. Higher volumes or complex purchase order matching usually justify a coded service with its own tests."
+    }
+  ],
+  "related": [
+    "ai-workflow-automation",
+    "n8n-ai-automation",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "Claude Platform Docs: PDF support",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+      "title": "OpenAI API docs: Structured model outputs",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs"
+    }
+  ]
+}
