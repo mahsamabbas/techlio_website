@@ -1,0 +1,97 @@
+{
+  "slug": "strangler-fig-pattern-how-to-replace-a-legacy-system-in-stages",
+  "title": "Strangler fig pattern: how to replace a legacy system one route at a time",
+  "metaTitle": "Strangler Fig Pattern: Replace Legacy in Stages",
+  "description": "How the strangler fig pattern replaces a legacy system in stages behind a routing facade, why the data is the hard part, and when the pattern is the wrong choice.",
+  "category": "Explainer",
+  "date": "2026-12-14",
+  "updated": "2026-12-14",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "The strangler fig pattern replaces a legacy system in stages. A routing layer goes in front of the old application, and each piece of functionality is rebuilt as a new service and switched over on its own, until nothing is left on the old system and it can be retired. It suits large systems that must stay in use during the work. It is the wrong choice for a small system, or one whose requests you cannot intercept.",
+  "sections": [
+    {
+      "heading": "What the pattern is and where the name comes from",
+      "text": "Martin Fowler named the pattern after strangler figs he saw in the Queensland rainforest in 2001. The fig starts in the branches of a host tree, grows its own roots and canopy, and in time stands by itself in the shape of the tree it grew around. He later renamed his article from Strangler Application to Strangler Fig Application to make the botanical origin clear.\n\nIn software the idea is the same. You do not switch off the old system and turn on a new one. You build the new system next to the old one and move behaviour across piece by piece. Users keep the same screens and the same URLs throughout.",
+      "bullets": []
+    },
+    {
+      "heading": "Why not rewrite the whole system",
+      "text": "Fowler's case against the full replacement is practical, and he writes that it has failed in most of the cases he has seen.",
+      "bullets": [
+        "A serious system takes a long time to replace, and the business cannot wait that long for new features.",
+        "Nobody can fully specify what the old system does, so a replacement built from a specification gets things wrong.",
+        "A good share of the old behaviour is no longer wanted, so copying all of it is wasted work.",
+        "With small steps, each one carries less risk, teaches the team something about the old system, and returns value before the whole job is done."
+      ]
+    },
+    {
+      "heading": "How a migration runs",
+      "text": "Microsoft's Azure Architecture Center describes four phases. AWS Prescriptive Guidance describes the same loop as transform, coexist and eliminate.",
+      "bullets": [
+        "Introduce the facade. A proxy sits between clients and the back end. At first it sends almost every request to the legacy system, so nothing changes for users.",
+        "Move one capability. Build it as a new service, keep the old path available for rollback, then change the routing so that capability is served by the new code.",
+        "Retire the old code for that capability and repeat. The legacy system shrinks with each round.",
+        "Decommission the legacy system once nothing depends on it.",
+        "Remove the facade, or keep it on purpose as an adapter for older clients. Microsoft treats it as transitional architecture, which is temporary by design."
+      ]
+    },
+    {
+      "heading": "The data is the hard part",
+      "text": "Routing requests is the easy half. Most legacy systems have one large database that every module reads and writes, and the old and new code must both work against it while the migration runs.\n\nMicrosoft's guidance gives a staged route. The new service starts by reading and writing the existing tables for its domain. Next, those tables and their history are copied to a separate database, and change data capture keeps the two in step while you compare them. Only after that check does the new database become the system of record, and the old tables are removed.\n\nThat last step matters for rollback. While the old tables and the sync still exist, you can send the capability back to the legacy path. Once they are gone, going back means restoring objects and replaying changes, so removal should be a deliberate final step for each domain.\n\nThe two systems will also need to call each other for a while. Microsoft recommends an anti-corruption layer, an adapter that translates between them, so the new design does not inherit the old system's conventions.",
+      "bullets": []
+    },
+    {
+      "heading": "When the pattern is the wrong choice",
+      "text": "Both Microsoft and AWS list cases where it does not fit.",
+      "bullets": [
+        "The system is small and simple. Replacing it in one go is cheaper than building a facade.",
+        "Requests to the back end cannot be intercepted and routed.",
+        "You have no access to the legacy source code and no other integration point, such as its database, that you can change.",
+        "The old system has to be switched off quickly. The pattern assumes it can keep running for an extended period."
+      ]
+    },
+    {
+      "heading": "What we would and would not recommend",
+      "text": "This is the pattern behind our own legacy modernisation work: a routing facade in front of the old application, one capability moved at a time, and the old path kept until the new one has proved itself. It is also what makes a legacy system usable for AI, because each new service exposes clean data and a clear API that an AI feature can use.",
+      "bullets": [
+        "We would not recommend a feature freeze. The point of the pattern is that the old system keeps shipping while it shrinks.",
+        "Do not treat the facade as an afterthought. AWS and Microsoft both warn that it can become a single point of failure or a bottleneck, so it needs the same monitoring and redundancy as any production component.",
+        "Do not stop halfway. Two systems cost more to run than one, so agree at the start how progress will be reported and what done means for each capability."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How long does a strangler fig migration take?",
+      "answer": "It depends on the size of the system and how cleanly it divides into capabilities, so there is no honest standard figure. The useful measure is cadence: how often a capability moves to the new system and the old code for it is removed."
+    },
+    {
+      "question": "Is the strangler fig pattern only for moving to microservices?",
+      "answer": "No. AWS describes it in the context of breaking up a monolith into microservices, but the routing idea works for any target, including a newer framework or a well-structured single application."
+    },
+    {
+      "question": "What is the facade in practice?",
+      "answer": "Usually an HTTP proxy or API gateway that routes by URL path. AWS uses Amazon API Gateway as its example. What matters is that changing a route is quick and reversible."
+    }
+  ],
+  "related": [
+    "legacy-modernization",
+    "product-development",
+    "cloud-devops"
+  ],
+  "sources": [
+    {
+      "title": "Martin Fowler: Strangler Fig",
+      "url": "https://www.martinfowler.com/bliki/StranglerFigApplication.html"
+    },
+    {
+      "title": "Microsoft Azure Architecture Center: Strangler Fig pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig"
+    },
+    {
+      "title": "AWS Prescriptive Guidance: Strangler fig pattern",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-decomposing-monoliths/strangler-fig.html"
+    }
+  ]
+}
