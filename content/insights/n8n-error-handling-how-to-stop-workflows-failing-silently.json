@@ -1,0 +1,99 @@
+{
+  "slug": "n8n-error-handling-how-to-stop-workflows-failing-silently",
+  "title": "n8n error handling: how to stop workflows failing silently",
+  "metaTitle": "n8n Error Handling: Stop Silent Workflow Failures",
+  "description": "How to make n8n tell you when an automation breaks: one shared error workflow, retries for unreliable APIs, checks that fail loudly on bad data, and saved failed runs.",
+  "category": "Guide",
+  "date": "2026-12-14",
+  "updated": "2026-12-14",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Create one error workflow that starts with an Error Trigger node and sends an alert, then select it in the settings of every production workflow. Turn on Retry On Fail for nodes that call unreliable APIs, use a Stop And Error node to fail on bad data, and keep failed executions saved so you can see what happened. Without these, a failed run is only a line in the executions list that nobody is reading.",
+  "sections": [
+    {
+      "heading": "Why n8n workflows fail without anyone noticing",
+      "text": "An automation that books appointments or sends invoices runs when nobody is watching. When a run fails, n8n records it in the executions list. If no one opens that list, the first sign of trouble is a customer asking why they never got a confirmation.\n\nn8n's documentation says failures usually come from a problem in a node's settings or from the workflow running out of memory. In practice you also see expired credentials, an API that is briefly down, and rate limits. None of these are unusual, so plan for them before go-live, not after the first missed booking.",
+      "bullets": []
+    },
+    {
+      "heading": "Set up one error workflow and use it everywhere",
+      "text": "An error workflow is a normal n8n workflow that runs when another workflow fails. You build it once and point every production workflow at it.",
+      "bullets": [
+        "Create a new workflow whose first node is the Error Trigger. Add a node that sends the alert to a place people read, such as email or Slack.",
+        "Publish it. n8n's documentation says the workflow that holds the Error Trigger must be published.",
+        "In each workflow you want covered, open the workflow settings and choose it under Error workflow. One error workflow can serve many workflows.",
+        "Put the useful fields in the alert. The Error Trigger receives the workflow name, the node that ran last, the error message and a link to the failed execution.",
+        "Know its limit. It fires only for automatic runs, so you cannot test it by running a workflow manually. And if the failure is in the trigger node of the main workflow, there is no execution ID or link, because the workflow never ran."
+      ]
+    },
+    {
+      "heading": "Retry the steps that fail for temporary reasons",
+      "text": "Many failures fix themselves a second later. In a node's Settings tab, Retry On Fail makes n8n try the step again. The documentation gives the limits: at most five tries, and at most 5,000 milliseconds between tries. It also notes that the HTTP Request node does not automatically follow an API's Retry-After header.\n\nThat is enough for a brief outage, not for a strict rate limit. For those, n8n documents two other options: a Loop Over Items node with a Wait node to send items in paced batches, or the HTTP Request node's own Batching option.\n\nBe careful with steps that are not safe to repeat. Retrying a read costs nothing. Retrying a step that sends a message or creates an invoice can do it twice if the first attempt worked but the reply was lost. For those steps, check whether the record already exists before creating it.",
+      "bullets": []
+    },
+    {
+      "heading": "Make bad data fail loudly",
+      "text": "The worst failures are the ones n8n counts as successes: the workflow ran, but it wrote an empty phone number to the CRM or booked the wrong date. n8n cannot know that the data was wrong unless you tell it.\n\nAdd a check after any step whose output you do not control, then send bad cases to a Stop And Error node. It forces the execution to fail with a message you write, which triggers the error workflow like any other failure.\n\nThis matters most for AI steps. A model that reads a customer message can return a field in the wrong format or leave it out. Check that required fields are present and valid before anything is written or sent, and route what fails the check to a person.",
+      "bullets": []
+    },
+    {
+      "heading": "Keep the evidence",
+      "text": "An alert tells you something broke. The saved execution tells you why. Three workflow settings matter here.",
+      "bullets": [
+        "Save failed production executions: keep this on, so every failure can be opened and inspected.",
+        "Save execution progress: stores data after each node, so a failed run can resume from where it stopped. n8n notes this may add latency.",
+        "Timeout Workflow: cancels a run after a set time, so a stuck execution does not hang indefinitely. n8n Cloud caps the timeout by plan.",
+        "Retention: on a self-hosted instance, pruning is on by default and removes executions older than 336 hours (14 days) or beyond the newest 10,000. On n8n Cloud, retention depends on the plan, so check the vendor's current pricing page."
+      ]
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "When we build n8n automations for a business, the error workflow and the alert channel are part of the first delivery, not something added after the first incident. A few habits cause most of the silent failures we are asked to look at.",
+      "bullets": [
+        "Sending alerts to an inbox nobody checks. Use the channel the owner or the team already reads every day.",
+        "Turning on retries everywhere without asking whether each step is safe to repeat.",
+        "Handing over a workflow without showing someone how to open a failed execution and read the error."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does n8n notify me when a workflow fails?",
+      "answer": "Only if you set it up. A failed run appears in the executions list. To get a message, create an error workflow with an Error Trigger node and select it in each workflow's settings."
+    },
+    {
+      "question": "Can I test an n8n error workflow by running a workflow manually?",
+      "answer": "No. n8n's documentation says the Error Trigger fires only when an automatic execution fails, so manual runs do not trigger it. Test with a published workflow on a real trigger."
+    },
+    {
+      "question": "How many times will n8n retry a failed node?",
+      "answer": "With Retry On Fail turned on, up to five tries with up to five seconds between them, according to n8n's documentation. For longer waits, use a Loop Over Items node with a Wait node."
+    }
+  ],
+  "related": [
+    "n8n-ai-automation",
+    "ai-workflow-automation"
+  ],
+  "sources": [
+    {
+      "title": "n8n Docs: Handle errors gracefully",
+      "url": "https://docs.n8n.io/build/flow-logic/handle-errors-gracefully"
+    },
+    {
+      "title": "n8n Docs: Error Trigger node",
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/"
+    },
+    {
+      "title": "n8n Docs: Handle rate limits",
+      "url": "https://docs.n8n.io/integrations/builtin/handle-rate-limits"
+    },
+    {
+      "title": "n8n Docs: Configure workflow settings",
+      "url": "https://docs.n8n.io/build/manage-workflows/configure-workflow-settings"
+    },
+    {
+      "title": "n8n Docs: Manage execution data",
+      "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/scaling/manage-execution-data"
+    }
+  ]
+}
