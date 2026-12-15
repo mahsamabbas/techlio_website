@@ -22,5 +22,14 @@
     "Cabinet configuration",
     "AI estimate",
     "Project quote"
+  ],
+  "flowNotes": [
+    "The project's cabinetry needs are entered.",
+    "Cabinets, materials, accessories and pricing are configured.",
+    "LLM-assisted workflows speed up the estimate.",
+    "An accurate project quote is generated."
+  ],
+  "services": [
+    "product-development"
   ]
 }

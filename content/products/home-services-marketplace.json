@@ -20,5 +20,16 @@
     "Vendor matching",
     "Quote",
     "Job booked"
-  ]
+  ],
+  "flowNotes": [
+    "A homeowner posts a request on the marketplace.",
+    "Automation workflows match the request with vendors.",
+    "Vendors respond with quotes.",
+    "The homeowner books the job."
+  ],
+  "services": [
+    "ai-readiness-assessment",
+    "product-development"
+  ],
+  "industry": "home-services-small-business"
 }

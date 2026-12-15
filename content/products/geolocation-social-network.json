@@ -19,5 +19,15 @@
     "Nearby places",
     "Shared tips",
     "Discovery"
+  ],
+  "flowNotes": [
+    "The app uses the phone's location services.",
+    "People discover places around them.",
+    "Users share recommendations with others.",
+    "The architecture is prepared for LLM APIs and RAG."
+  ],
+  "services": [
+    "ai-readiness-assessment",
+    "product-development"
   ]
 }

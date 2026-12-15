@@ -21,5 +21,14 @@
     "Activity history",
     "LLM recommendation",
     "Workout"
+  ],
+  "flowNotes": [
+    "Workout equipment and wearables send data in real time.",
+    "Activity history builds up for each user.",
+    "An LLM recommends workouts from that data.",
+    "The user trains with a personalised session."
+  ],
+  "services": [
+    "product-development"
   ]
 }

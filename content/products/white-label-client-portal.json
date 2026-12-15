@@ -23,5 +23,15 @@
     "RAG retrieval",
     "AI assistant",
     "Service workflow"
+  ],
+  "flowNotes": [
+    "A customer asks a question in the branded portal.",
+    "RAG retrieves the relevant data from the connected APIs.",
+    "An LLM assistant answers in context.",
+    "The request moves into a streamlined service workflow."
+  ],
+  "services": [
+    "rag-development",
+    "product-development"
   ]
 }

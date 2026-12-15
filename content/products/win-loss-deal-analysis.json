@@ -23,5 +23,16 @@
     "Customer feedback",
     "AI analysis",
     "Executive report"
+  ],
+  "flowNotes": [
+    "A deal closes, won or lost, and enters the analysis.",
+    "Feedback is gathered from the customer after the deal.",
+    "LLMs, RAG and AI agents turn the feedback into findings.",
+    "Users and executives get dashboards and PDF reports."
+  ],
+  "services": [
+    "ai-agents",
+    "rag-development",
+    "product-development"
   ]
 }

@@ -20,5 +20,15 @@
     "Web and mobile apps",
     "Playback",
     "Recommendations"
+  ],
+  "flowNotes": [
+    "Content is organised in a single catalogue.",
+    "Viewers use the React web app or the React Native mobile app.",
+    "Playback is tuned for performance across devices.",
+    "The architecture is prepared for LLM and RAG recommendations."
+  ],
+  "services": [
+    "ai-readiness-assessment",
+    "product-development"
   ]
 }

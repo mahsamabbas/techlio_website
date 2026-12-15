@@ -149,7 +149,7 @@ const productDoc = (p) => ({
     return doc({ ...this, parts: [
       section('Project facts', [`- Sector: ${p.category}`, `- Role: ${productRole}`, `- AI scope: ${productAiLabels[p.ai]}`, `- Stack: ${p.stack.join(', ')}`].join('\n')),
       section('What was built', bullets(p.built)),
-      section('How it works', p.flow.map((f, i) => `${i + 1}. ${line(f)}`).join('\n')),
+      section('How it works', p.flow.map((f, i) => `${i + 1}. ${line(f)}${p.flowNotes?.[i] ? ': ' + line(p.flowNotes[i]) : ''}`).join('\n')),
       contactBlock(),
     ] });
   },

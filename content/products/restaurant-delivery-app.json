@@ -22,5 +22,15 @@
     "Recommendation",
     "Order",
     "Stripe payment"
+  ],
+  "flowNotes": [
+    "Customers search local restaurant menus.",
+    "LLMs and RAG recommend dishes in context.",
+    "AI-assisted interactions help the customer place the order.",
+    "Payment is taken through Stripe."
+  ],
+  "services": [
+    "rag-development",
+    "product-development"
   ]
 }

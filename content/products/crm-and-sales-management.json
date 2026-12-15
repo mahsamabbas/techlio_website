@@ -22,5 +22,16 @@
     "Business context",
     "LLM agent",
     "Sales insight"
+  ],
+  "flowNotes": [
+    "Customers, sales, billing and operations sit in one record.",
+    "RAG retrieves the business context around each record.",
+    "LLM agents take over the repetitive steps.",
+    "Teams get insights that support sales operations."
+  ],
+  "services": [
+    "ai-agents",
+    "rag-development",
+    "product-development"
   ]
 }

@@ -24,5 +24,14 @@
     "Workload tracking",
     "Customer message",
     "Subscription billing"
+  ],
+  "flowNotes": [
+    "Teams file service reports in the system.",
+    "Managers track employee workload.",
+    "Customers are kept informed by email and SMS.",
+    "Payments are taken through Stripe and PayPal."
+  ],
+  "services": [
+    "product-development"
   ]
 }

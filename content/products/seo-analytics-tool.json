@@ -22,5 +22,15 @@
     "AI analysis",
     "Performance summary",
     "Scheduled report"
+  ],
+  "flowNotes": [
+    "Search visibility and marketing data are collected.",
+    "LLM APIs and AI agents analyse the SEO data.",
+    "Analytics summarise performance.",
+    "Reporting is automated."
+  ],
+  "services": [
+    "rag-development",
+    "product-development"
   ]
 }

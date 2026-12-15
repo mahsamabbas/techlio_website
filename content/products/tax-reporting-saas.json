@@ -22,5 +22,16 @@
     "Validation agent",
     "Regional rules",
     "Report export"
+  ],
+  "flowNotes": [
+    "Tax data is retrieved into the platform.",
+    "LLM agents validate the retrieved data.",
+    "Multi-region tax logic is applied.",
+    "Reports and exports are generated automatically."
+  ],
+  "services": [
+    "ai-agents",
+    "rag-development",
+    "product-development"
   ]
 }

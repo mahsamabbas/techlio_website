@@ -43,3 +43,11 @@ https://techlio.netlify.app/*  https://techlio.co/:splat  301!
 # The product portfolio is a section of the case studies page
 /portfolio/   /case-studies/   301
 /portfolio    /case-studies/   301
+
+# Old WordPress query-string addresses still listed in Search Console (15 Dec 2026)
+/   page_id=603            /#services        301
+/   page_id=353            /about/           301
+/   page_id=605            /case-studies/    301
+/   awsm_job_openings=:j   /careers/         301
+/   cat=:c                 /insights/        301
+/   feed=:f                /insights/        301

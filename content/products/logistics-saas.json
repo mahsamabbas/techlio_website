@@ -24,5 +24,15 @@
     "Context retrieval",
     "Risk analysis",
     "Operations decision"
+  ],
+  "flowNotes": [
+    "Shipment, inventory and operations data flows into the platform.",
+    "AI agents and RAG retrieve the context for each shipment.",
+    "LLMs analyse the logistics data and highlight risks.",
+    "Teams act on it from the web and mobile apps."
+  ],
+  "services": [
+    "rag-development",
+    "product-development"
   ]
 }

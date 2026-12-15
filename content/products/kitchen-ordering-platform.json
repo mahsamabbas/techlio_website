@@ -23,5 +23,15 @@
     "Product discovery",
     "Configured order",
     "Manufacturing"
+  ],
+  "flowNotes": [
+    "Products are managed in a content-managed catalogue.",
+    "LLMs and RAG help customers find products in the catalogue.",
+    "The customer configures and places a custom order.",
+    "The order moves on to be made."
+  ],
+  "services": [
+    "rag-development",
+    "product-development"
   ]
 }

@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
 import Closing from '../../components/Closing.astro';
-import { products, productAiLabels, productRole, breadcrumbSchema, stackGroups } from '../../lib/content.js';
+import { products, productAiLabels, productRole, breadcrumbSchema, stackGroups, services, industries, insightsFor } from '../../lib/content.js';
 
 export function getStaticPaths() {
   return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -11,6 +11,9 @@ export function getStaticPaths() {
 
 const { p } = Astro.props;
 const stack = stackGroups(p);
+const related = (p.services || []).map((x) => services.find((v) => v.slug === x)).filter(Boolean);
+const industry = industries.find((i) => i.slug === p.industry);
+const articles = insightsFor({ services: p.services || [], limit: 3 });
 const more = products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 3);
 const schema = [
   breadcrumbSchema([
@@ -42,7 +45,7 @@ const schema = [
   </Section>
 
   <Section eyebrow="Flow" title="How it *works*">
-    <ol class="product-flow">{p.flow.map((f) => <li>{f}</li>)}</ol>
+    <ol class="product-flow">{p.flow.map((f, i) => <li>{f}{p.flowNotes?.[i] && <span class="note">{p.flowNotes[i]}</span>}</li>)}</ol>
   </Section>
 
   <Section eyebrow="Stack" tint title="Tech *stack*">
@@ -61,8 +64,35 @@ const schema = [
     {stack.other.length > 0 && <ul class="chips chips-large">{stack.other.map((x) => <li>{x}</li>)}</ul>}
   </Section>
 
+  {(related.length > 0 || industry) && (
+    <Section eyebrow="Related" title="Services behind *this build*">
+      <div class="arch-grid">
+        {related.map((v) => (
+          <a class="arch-card" href={`/${v.slug}/`}>
+            <span class="tech-badge">Service</span>
+            <strong>{v.name || v.title}</strong>
+            <span class="arch-items">{v.summary || v.description}</span>
+          </a>
+        ))}
+        {industry && (
+          <a class="arch-card" href={`/industries/${industry.slug}/`}>
+            <span class="tech-badge">Industry</span>
+            <strong>{industry.name || industry.title}</strong>
+            <span class="arch-items">{industry.summary || industry.description}</span>
+          </a>
+        )}
+      </div>
+      {articles.length > 0 && (
+        <>
+          <h3 class="sub">Related reading</h3>
+          <ul class="product-reading">{articles.map((a) => <li><a href={`/insights/${a.slug}/`}>{a.title}</a></li>)}</ul>
+        </>
+      )}
+    </Section>
+  )}
+
   {more.length > 0 && (
-    <Section eyebrow="More" title={`More in *${p.category.toLowerCase()}*`}>
+    <Section eyebrow="More" tint title={`More in *${p.category.toLowerCase()}*`}>
       <div class="insight-list">
         {more.map((x) => (
           <article class="insight-card">

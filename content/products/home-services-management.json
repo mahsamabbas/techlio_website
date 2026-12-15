@@ -24,5 +24,16 @@
     "Estimate",
     "Field work",
     "Invoice"
-  ]
+  ],
+  "flowNotes": [
+    "A job request enters the CRM.",
+    "The team prepares the estimate and contract.",
+    "Field operations and employees are managed in the system.",
+    "Invoicing and reporting close the job."
+  ],
+  "services": [
+    "rag-development",
+    "product-development"
+  ],
+  "industry": "home-services-small-business"
 }

@@ -279,6 +279,9 @@ collections:
       - { label: "What was built", name: built, widget: list, field: { label: "Item", name: item, widget: string } }
       - { label: "Tech stack", name: stack, widget: list, field: { label: "Technology", name: item, widget: string } }
       - { label: "How it works (four steps)", name: flow, widget: list, field: { label: "Step", name: item, widget: string } }
+      - { label: "Step explanations (one per step, same order)", name: flowNotes, widget: list, required: false, field: { label: "Explanation", name: item, widget: string } }
+      - { label: "Related service addresses (e.g. rag-development)", name: services, widget: list, required: false, field: { label: "Service", name: item, widget: string } }
+      - { label: "Related industry address (e.g. education)", name: industry, widget: string, required: false }
   - name: industries
     label: Industries
     label_singular: Industry

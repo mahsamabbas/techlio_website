@@ -23,5 +23,16 @@
     "Worker matching",
     "Messaging",
     "Task completed"
-  ]
+  ],
+  "flowNotes": [
+    "An organisation posts a job or task.",
+    "AI agents match it with skilled workers.",
+    "Organisations and workers communicate in real time.",
+    "Workflow automation carries the task through to completion."
+  ],
+  "services": [
+    "rag-development",
+    "product-development"
+  ],
+  "industry": "saas-communications"
 }

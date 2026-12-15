@@ -20,5 +20,15 @@
     "Real-time data",
     "Stock dashboard",
     "Manager alert"
+  ],
+  "flowNotes": [
+    "Assets are scanned as they move.",
+    "API integrations carry the data in real time.",
+    "Stock levels appear on a live dashboard.",
+    "Managers are alerted to what needs attention."
+  ],
+  "services": [
+    "ai-readiness-assessment",
+    "product-development"
   ]
 }

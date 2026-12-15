@@ -23,5 +23,15 @@
     "Context retrieval",
     "AI-assisted follow-up",
     "CRM updated"
+  ],
+  "flowNotes": [
+    "A new lead is added to the CRM.",
+    "LLMs and RAG retrieve the related business data.",
+    "AI-assisted workflows handle the follow-up steps.",
+    "The CRM record is kept current without manual entry."
+  ],
+  "services": [
+    "rag-development",
+    "product-development"
   ]
 }

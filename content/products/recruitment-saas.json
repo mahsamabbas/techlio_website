@@ -23,5 +23,15 @@
     "Contextual search",
     "Screening agent",
     "Recruiter shortlist"
+  ],
+  "flowNotes": [
+    "Candidate data is brought in, including bulk imports.",
+    "LLM and RAG search finds candidates in context.",
+    "AI agents screen candidates and assist recruiters.",
+    "Recruiters work from a shortlist and onboarding workflows."
+  ],
+  "services": [
+    "rag-development",
+    "product-development"
   ]
 }

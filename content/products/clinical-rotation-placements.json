@@ -23,5 +23,17 @@
     "Placement search",
     "Offer",
     "Signed contract"
-  ]
+  ],
+  "flowNotes": [
+    "A nurse practitioner student submits a rotation request.",
+    "LLM and RAG search matches the request against real-time openings.",
+    "Offers are issued and managed inside the platform.",
+    "The contract is generated and the placement is secured."
+  ],
+  "services": [
+    "ai-agents",
+    "rag-development",
+    "product-development"
+  ],
+  "industry": "biotech-healthtech"
 }

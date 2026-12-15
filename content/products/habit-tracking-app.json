@@ -19,5 +19,15 @@
     "Guided sessions",
     "Progress",
     "Personalisation"
+  ],
+  "flowNotes": [
+    "Users track their daily habits in the app.",
+    "Guided meditations sit alongside the habit tracker.",
+    "Progress is recorded over time.",
+    "The architecture is prepared for LLM and RAG personalisation."
+  ],
+  "services": [
+    "ai-readiness-assessment",
+    "product-development"
   ]
 }

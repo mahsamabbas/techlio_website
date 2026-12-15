@@ -21,5 +21,16 @@
     "RAG search",
     "Study assistant",
     "Student answer"
-  ]
+  ],
+  "flowNotes": [
+    "Courses, training materials and resources live in one place.",
+    "LLM APIs and RAG search the content in context.",
+    "An AI study assistant personalises the help.",
+    "Students get answers grounded in the course content."
+  ],
+  "services": [
+    "rag-development",
+    "product-development"
+  ],
+  "industry": "education"
 }

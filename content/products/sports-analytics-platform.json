@@ -20,5 +20,14 @@
     "LLM processing",
     "Insights",
     "Multi-match view"
+  ],
+  "flowNotes": [
+    "Data from many matches is loaded into the platform.",
+    "LLMs process the sports data.",
+    "AI features surface the relevant insights.",
+    "Analysts review many matches at once."
+  ],
+  "services": [
+    "product-development"
   ]
 }

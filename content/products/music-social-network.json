@@ -19,5 +19,15 @@
     "Music APIs",
     "Social feed",
     "Recommendations"
+  ],
+  "flowNotes": [
+    "Listeners rate artists and playlists.",
+    "External music services are connected through APIs.",
+    "Ratings and activity appear in a social feed.",
+    "The architecture is prepared for LLM and RAG recommendations."
+  ],
+  "services": [
+    "ai-readiness-assessment",
+    "product-development"
   ]
 }

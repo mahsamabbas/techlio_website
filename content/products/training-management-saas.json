@@ -23,5 +23,16 @@
     "Workout plan",
     "Progress tracking",
     "Coach guidance"
-  ]
+  ],
+  "flowNotes": [
+    "Coaches set up each client's profile.",
+    "LLMs and AI agents propose workout plans and exercises.",
+    "Programmes, groups and progress are tracked in the platform.",
+    "RAG-based assistance guides the coach from client progress."
+  ],
+  "services": [
+    "rag-development",
+    "product-development"
+  ],
+  "industry": "education"
 }

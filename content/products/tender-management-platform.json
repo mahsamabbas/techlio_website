@@ -19,5 +19,15 @@
     "Submissions",
     "Review",
     "Award"
+  ],
+  "flowNotes": [
+    "An organisation opens a tender on the platform.",
+    "Bidding companies submit their responses.",
+    "Submissions move through a secure review workflow.",
+    "The tender is awarded and the process is closed."
+  ],
+  "services": [
+    "ai-readiness-assessment",
+    "product-development"
   ]
 }

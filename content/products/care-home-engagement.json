@@ -23,5 +23,16 @@
     "Personalised content",
     "Family update",
     "Staff workflow"
-  ]
+  ],
+  "flowNotes": [
+    "Residents' activity is captured on the platform.",
+    "LLMs and RAG produce personalised content and assistance.",
+    "Families are kept up to date through communication workflows.",
+    "Staff manage communication from the same system."
+  ],
+  "services": [
+    "rag-development",
+    "product-development"
+  ],
+  "industry": "biotech-healthtech"
 }

@@ -23,5 +23,15 @@
     "AI matching",
     "Swipe",
     "Interview"
+  ],
+  "flowNotes": [
+    "Candidates and employers create their profiles.",
+    "AI agents produce personalised job recommendations.",
+    "Both sides discover each other by swiping.",
+    "Matches move on to interview."
+  ],
+  "services": [
+    "rag-development",
+    "product-development"
   ]
 }

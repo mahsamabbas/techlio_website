@@ -22,5 +22,17 @@
     "Document extraction",
     "RAG context",
     "Pre-visit summary"
-  ]
+  ],
+  "flowNotes": [
+    "Patients complete intake forms and upload medical documents before the visit.",
+    "LLM workflows pull the key data out of the forms and documents.",
+    "Retrieval supplies the relevant patient context to the model.",
+    "Staff receive a structured summary before the appointment."
+  ],
+  "services": [
+    "ai-agents",
+    "rag-development",
+    "product-development"
+  ],
+  "industry": "biotech-healthtech"
 }

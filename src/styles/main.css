@@ -989,6 +989,8 @@ html.dialog-open { overflow: hidden; }
 .product-built li { padding: 1.15rem 1.3rem; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--blue); border-radius: var(--r); color: var(--ink); }
 .product-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; list-style: none; padding: 0; margin: 0; counter-reset: step; }
 .product-flow li { counter-increment: step; padding: 1.15rem 1.3rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); font-weight: 600; color: var(--ink); }
+.product-flow li .note { display: block; margin-top: 0.45rem; font-weight: 400; font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
+.product-reading { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; }
 .product-flow li::before { content: counter(step); display: block; margin-bottom: 0.5rem; font: 500 0.7rem var(--mono); letter-spacing: 0.12em; color: var(--blue); }
 @media (max-width: 860px) { .product-built { grid-template-columns: 1fr; } .product-flow { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .product-flow { grid-template-columns: 1fr; } }
