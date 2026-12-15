@@ -1,0 +1,75 @@
+{
+  "slug": "ai-architecture-review-what-gets-checked-and-what-you-receive",
+  "title": "AI architecture review: what gets checked and what you receive",
+  "metaTitle": "AI Architecture Review: What It Covers",
+  "description": "What an AI architecture review looks at in an existing or planned AI system, the questions it should answer, and the written findings you should receive.",
+  "category": "Explainer",
+  "date": "2026-12-15",
+  "updated": "2026-12-15",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "An AI architecture review is a short, independent look at how an AI system is designed: where the data comes from, how the model is called, how answers are tested, what protects the system from misuse, what it costs to run and who keeps it working. You should finish with a written list of risks in order of importance, a recommended design, and a clear statement of what to fix first.",
+  "sections": [
+    {
+      "heading": "When a review is worth doing",
+      "text": "A review earns its cost at a decision point. The common ones are these.",
+      "bullets": [
+        "Before a build. You have a design or a vendor proposal and want a second opinion before committing budget.",
+        "When a pilot has stalled. The demo worked, production keeps slipping, and nobody can say exactly why.",
+        "Before a launch or a customer security questionnaire. You need to know what an outside reviewer would find.",
+        "After a team change. The people who built the system have moved on and the new owners need a map.",
+        "When the monthly bill or the response time has grown faster than usage."
+      ]
+    },
+    {
+      "heading": "What gets checked",
+      "text": "A useful review reads the code and the configuration and does not stop at the diagram. These are the areas it should cover.",
+      "bullets": [
+        "Data. Which sources feed the system, how they are cleaned and kept current, who is allowed to see what, and whether one customer's data can reach another customer's answers.",
+        "Model use. Which models are called for which task, how prompts are versioned, how structured output is enforced, and what happens when a provider is slow or unavailable.",
+        "Retrieval. For RAG systems: how documents are split and indexed, how search results are filtered by permission, and whether answers can be traced back to a source.",
+        "Evaluation. Whether there is a test set built from real cases, what the current scores are, and whether a change to a prompt or model is tested before release.",
+        "Agents and tools. Which actions the system can take, which need a person's approval, and what limits stop it from repeating or escalating a mistake.",
+        "Security. Handling of prompt injection, secrets and credentials, personal data sent to providers, logging, and access to the admin side.",
+        "Operations. Monitoring, alerting, cost per request, rate limits, and who is on call when it fails.",
+        "Ownership. Where the code lives, whose cloud and provider accounts it runs in, and how much depends on one person or one vendor."
+      ]
+    },
+    {
+      "heading": "What you should receive",
+      "text": "Ask for the outputs before the review starts, and ask for them in writing. A call and a slide deck are not enough to act on.\n\nYou should get a diagram of the system as it really is, which is often different from the one in the original proposal. You should get a list of findings, each with what was seen, why it matters, how serious it is and what to do about it. And you should get a short recommendation that a non-technical decision maker can read: continue as is, fix these things first, change the design, or stop.\n\nWhere the review recommends a different design, it should record the options that were considered and why one was chosen. That record is what stops the same argument from being repeated six months later.",
+      "bullets": []
+    },
+    {
+      "heading": "How long it takes and who should do it",
+      "text": "The length depends on the size of the system and how easy it is to get access. A review of one AI feature is usually a matter of days or a couple of weeks, not months. If you are quoted a long discovery phase, ask what will be produced each week.\n\nThe reviewers should be engineers who have run AI systems in production, because most of the serious findings are about what happens after launch. They should also be free to say that the system is fine. A review that always ends in a proposal for a rebuild is a sales process.\n\nYour side of the work is small but it matters: read access to the repository and the cloud account, a sample of real inputs and outputs, and an hour or two with the people who built it.",
+      "bullets": []
+    },
+    {
+      "heading": "Review or sprint: which one you need",
+      "text": "A review suits a system that already exists. It tells you what you have and what to fix.\n\nWhen nothing is built yet, a review of a slide deck has little to check. In that case Techlio's 14-Day AI & Architecture Sprint is the closer fit: two weeks that end with a working prototype on your own data, an architecture decision record, an eval set with baseline scores and a production build estimate. You get the architecture and the evidence that it works.\n\nWhen a pilot exists but cannot reach production, the work is diagnosis followed by fixing, which is what our AI Pilot-to-Production Rescue covers. And if the question is wider than one system, such as whether the company's data and processes are ready for AI at all, an AI readiness assessment comes before any of these.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the difference between an AI architecture review and a code review?",
+      "answer": "A code review looks at whether specific changes are correct and maintainable. An architecture review looks at the design as a whole: data flow, model use, evaluation, security, cost and ownership. It reads code as evidence but judges the system."
+    },
+    {
+      "question": "Do we need a review if the AI feature already works?",
+      "answer": "It depends on what is at stake. If the feature handles customer data, takes actions on its own or is about to be sold to larger customers, a review before that step is cheaper than finding the gaps afterwards. For a small internal tool it may not be needed."
+    },
+    {
+      "question": "What access does a reviewer need?",
+      "answer": "Read access to the code repository and the cloud and model provider configuration, a sample of real inputs and outputs, any existing test results, and time with the engineers who built it. A reviewer should not need production write access."
+    }
+  ],
+  "related": [
+    "ai-consulting",
+    "ai-architecture-sprint",
+    "ai-pilot-rescue",
+    "ai-readiness-assessment"
+  ],
+  "sources": []
+}

@@ -51,6 +51,7 @@
     "An AI agent step needs limits on which tools it can call and a person to approve risky actions"
   ],
   "insights": [
+    "how-to-automate-order-intake-with-n8n-and-ai",
     "self-hosted-n8n-or-n8n-cloud-which-to-choose",
     "n8n-vs-make-vs-zapier-ai-automation",
     "n8n-agency-or-freelancer-how-to-choose"
