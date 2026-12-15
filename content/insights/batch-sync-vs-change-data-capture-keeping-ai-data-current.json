@@ -1,0 +1,92 @@
+{
+  "slug": "batch-sync-vs-change-data-capture-keeping-ai-data-current",
+  "title": "Batch sync or change data capture: how to keep an AI system's data current",
+  "metaTitle": "Batch Sync vs Change Data Capture for AI Data",
+  "description": "A RAG index or AI agent is only as current as the data feeding it. When a scheduled batch sync is enough, when change data capture is worth its operating cost, and what each one breaks.",
+  "category": "Comparison",
+  "date": "2026-12-15",
+  "updated": "2026-12-15",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Start with a scheduled incremental batch sync. It is simpler to run and is enough when answers can be minutes or hours behind the source. Move to change data capture (CDC) when a stale answer causes real harm, when deletes and permission changes must reach the AI system quickly, or when the source tables are too large to scan on a schedule. CDC is fresher, but it adds a moving part that sits on your production database and needs monitoring.",
+  "sections": [
+    {
+      "heading": "Why freshness is an AI problem",
+      "text": "A dashboard that is a day old looks a day old. An AI assistant that is a day old sounds exactly as confident as one that is current. It will quote the old price, cite the policy that was replaced this morning, or surface a document the user lost access to yesterday.\n\nSo the first design question is not which tool to use. It is how stale each source is allowed to be, and what happens when a record is deleted or its access rules change.",
+      "bullets": []
+    },
+    {
+      "heading": "How a batch sync works, and where it fails",
+      "text": "A job runs on a schedule, asks the source for rows changed since the last run, and updates the warehouse or vector index. An orchestrator such as Airflow handles the schedule, retries and alerts. For most internal knowledge bases this is the right answer.",
+      "bullets": [
+        "It depends on a trustworthy \"last updated\" column. Rows changed by a bulk script or a trigger that does not touch that column are missed without any error.",
+        "It does not see hard deletes. A row that has been removed simply stops appearing, so the old chunk stays in the index unless you add soft deletes or a periodic full comparison."
+      ]
+    },
+    {
+      "heading": "How change data capture works",
+      "text": "CDC reads the database's own transaction log instead of querying tables. In PostgreSQL this is logical decoding: the server turns its write-ahead log into a stream of row changes, delivered in order through a replication slot. A connector such as Debezium takes a snapshot of the existing tables first, then follows the stream and publishes every insert, update and delete as an event.\n\nBecause deletes arrive as events, removing a record from the index becomes a normal part of the pipeline. Debezium emits a delete event for each removed row, followed by a tombstone record by default.",
+      "bullets": []
+    },
+    {
+      "heading": "What CDC costs you in operations",
+      "text": "CDC is a production dependency on your primary database. These are the points the PostgreSQL and Debezium documentation warn about, and the ones we plan for.",
+      "bullets": [
+        "A replication slot keeps write-ahead log until its consumer confirms it. If the connector stops, the log accumulates on the database server. The PostgreSQL manual warns that this consumes storage and that an unused slot should be dropped. Alert on slot lag and on disk.",
+        "Delivery is at least once. After a crash PostgreSQL may resend recent changes, and the manual makes the client responsible for coping with repeats. Make every write to the index an idempotent upsert keyed on the source record ID.",
+        "Schema changes need a plan. PostgreSQL's logical replication does not carry DDL, so a renamed or dropped column has to be handled in the pipeline before it reaches the embedding step.",
+        "Quiet databases need heartbeats so you can tell a healthy idle connector from a dead one."
+      ]
+    },
+    {
+      "heading": "How to choose",
+      "text": "A mixed design is common and usually the cheapest to run: CDC for the few sources where minutes matter, batch for the rest.",
+      "bullets": [
+        "Batch: documents, wikis, product catalogues and policies that change a few times a day, where an hourly or nightly refresh is acceptable.",
+        "CDC: orders, tickets, account status, inventory, permissions and anything an agent acts on, where the cost of a stale read is a wrong action.",
+        "Either way: store the source record ID, a content hash and a last-synced time on every chunk, so you only re-embed what changed and can answer \"how old is this answer?\""
+      ]
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "",
+      "bullets": [
+        "Adopting CDC and a streaming platform for a knowledge base that changes weekly. You take on operating cost for freshness nobody asked for.",
+        "Dual writes, where the application writes to the database and the index in the same request. One of the two will fail on its own and they will drift.",
+        "Running CDC with nobody named as owner of the replication slot. The failure does not stay in the AI feature. It fills the disk on the production database."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does change data capture slow down the source database?",
+      "answer": "It avoids repeated table scans, but it is not free. The server must run with logical decoding enabled, and a stalled consumer makes it retain log files. The main risk is disk use on the database server, which is why slot lag needs an alert."
+    },
+    {
+      "question": "Can a batch sync handle deleted records?",
+      "answer": "Yes, with extra work. Use soft deletes in the source so a deletion shows up as a changed row, or run a periodic comparison of source IDs against the index and remove what is missing. Without one of these, deleted content stays retrievable."
+    },
+    {
+      "question": "Do we need Kafka to use CDC?",
+      "answer": "Not always. Debezium is usually run on Kafka Connect, but some managed databases, warehouses and data integration tools offer log-based replication as a service. Check what your current platform already provides before adding a streaming cluster."
+    }
+  ],
+  "related": [
+    "data-engineering",
+    "rag-development"
+  ],
+  "sources": [
+    {
+      "title": "PostgreSQL Documentation: Logical Decoding Concepts",
+      "url": "https://www.postgresql.org/docs/current/logicaldecoding-explanation.html"
+    },
+    {
+      "title": "PostgreSQL Documentation: Logical Replication Restrictions",
+      "url": "https://www.postgresql.org/docs/19/logical-replication-restrictions.html"
+    },
+    {
+      "title": "Confluent Docs: Configuration Reference for Debezium PostgreSQL Source Connector",
+      "url": "https://docs.confluent.io/kafka-connectors/debezium-postgres-source/current/postgres_source_connector_config.html"
+    }
+  ]
+}
