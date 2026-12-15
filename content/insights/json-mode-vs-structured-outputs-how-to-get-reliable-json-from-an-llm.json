@@ -1,0 +1,85 @@
+{
+  "slug": "json-mode-vs-structured-outputs-how-to-get-reliable-json-from-an-llm",
+  "title": "JSON mode vs structured outputs: how to get reliable JSON from an LLM",
+  "metaTitle": "JSON Mode vs Structured Outputs for LLMs",
+  "description": "JSON mode gives you valid JSON. Structured outputs give you JSON that matches your schema. Neither checks that the values are right. What each guarantees and what your code still has to do.",
+  "category": "Comparison",
+  "date": "2026-12-15",
+  "updated": "2026-12-15",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Use structured outputs wherever your model provider supports them: the response is constrained to your JSON Schema, so required fields and types are there every time. JSON mode only promises syntactically valid JSON, and a prompt that asks for JSON promises nothing. In all three cases the values can still be wrong, so keep your own validation, handle refusals and cut-off responses, and send doubtful cases to a person.",
+  "sections": [
+    {
+      "heading": "Three levels of guarantee",
+      "text": "When an AI feature writes to a database, calls an API or fills a form, the model's reply has to be parsed by code. There are three ways to ask for that, and they are not equally safe.",
+      "bullets": [
+        "Prompt only. You describe the format and hope. It works most of the time, which is the problem: the failures arrive in production as a missing field or a sentence of commentary before the opening brace.",
+        "JSON mode. OpenAI's documentation is clear that this guarantees valid JSON and nothing about its shape. You still have to validate the result against your schema yourself.",
+        "Structured outputs. You supply a JSON Schema and the provider constrains generation to it. OpenAI and Anthropic both offer this in two forms: one for the model's reply, and a strict setting for tool or function calls so the arguments match the tool's definition."
+      ]
+    },
+    {
+      "heading": "What structured outputs do not guarantee",
+      "text": "The guarantee is about format. It says nothing about whether the content is true.\n\nOpenAI's guide states that structured outputs can still contain mistakes, and that if the input has nothing to do with the schema the model may invent values to fill it.\n\nThe schema guarantee also has exits. Both providers document that a safety refusal replaces the structured reply, and that a response cut off by the token limit can be incomplete JSON. Anthropic notes that a refused request still returns a normal success status, so code that only checks for an HTTP error will miss it.",
+      "bullets": [
+        "Check the stop reason or status on every response before you parse it.",
+        "Give the model a legitimate way to say \"not applicable\": a nullable field, an explicit status value or an empty list."
+      ]
+    },
+    {
+      "heading": "Schema limits that catch teams out",
+      "text": "Strict schemas are a subset of JSON Schema, and the subset differs by provider. These are the rules that most often force a redesign. They change, so read the current documentation for the provider and model you use.",
+      "bullets": [
+        "Every object must set additionalProperties to false on both OpenAI and Anthropic.",
+        "On OpenAI, every field must be listed as required. An optional value is expressed as a field that may be null. The root must be an object, nesting is limited to 10 levels, and keywords such as allOf, not and if/then/else are rejected.",
+        "On Anthropic, numeric ranges and string length limits are not enforced by the API. The official SDKs move them into the field description and check them on your side after the response arrives.",
+        "Anthropic compiles each schema into a grammar. The first request with a new schema is slower, and the compiled grammar is cached for 24 hours after its last use. Very large schemas can be rejected as too complex."
+      ]
+    },
+    {
+      "heading": "The validation you still need",
+      "text": "We treat the schema as the first of three checks. The schema makes the reply parseable. The second check is business rules in ordinary code: the total equals the sum of the lines, the date is not in the future, the customer ID exists, the enum value is one this account is allowed to use. The third is a confidence path: when a rule fails, the case goes to a person with the source document beside it, and it does not get retried in a loop until something passes.\n\nDefine the schema once in a typed library such as Pydantic or Zod and generate the JSON Schema from it, so the same definition constrains the model and validates the response.",
+      "bullets": []
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "",
+      "bullets": [
+        "Parsing model text with regular expressions or \"repair\" libraries when a schema-constrained option exists for your model.",
+        "One large schema with dozens of optional fields. Split the task: classify first, then extract with a small schema for that document type.",
+        "Asking for long step-by-step reasoning inside a JSON field. It inflates cost and Anthropic's documentation says it can trigger a refusal. Ask for a short explanation field instead.",
+        "Dropping your own validation because the provider says the output is guaranteed. The guarantee covers shape, and your incident will be about content."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is JSON mode still worth using?",
+      "answer": "Only when the model you need does not support structured outputs. OpenAI recommends structured outputs over JSON mode where both are available. If you do use JSON mode, ask for JSON explicitly in the prompt and validate every response against your schema."
+    },
+    {
+      "question": "Do structured outputs stop hallucinations?",
+      "answer": "No. They stop malformed output. A field can have the right type and the wrong value. Catch that with business-rule checks, an eval set built from real cases, and human review where an error would be costly."
+    },
+    {
+      "question": "Should I use structured outputs or tool calling?",
+      "answer": "Use a response schema when you want the model's answer as data, for example an extraction or a classification. Use strict tool calling when the model is choosing an action and you need its arguments to match the tool. An agent often uses both in one request."
+    }
+  ],
+  "related": [
+    "product-development",
+    "ai-agents",
+    "llmops"
+  ],
+  "sources": [
+    {
+      "title": "OpenAI API Docs: Structured model outputs",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs"
+    },
+    {
+      "title": "Claude Platform Docs: Structured outputs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    }
+  ]
+}
