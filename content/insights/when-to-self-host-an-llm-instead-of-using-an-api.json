@@ -1,0 +1,88 @@
+{
+  "slug": "when-to-self-host-an-llm-instead-of-using-an-api",
+  "title": "When should you self-host an LLM instead of using an API?",
+  "metaTitle": "Self-Hosted LLM vs API: When to Switch",
+  "description": "Most teams should start on a provider API. The three situations where self-hosting an open-weights model is worth it, what you take on when you do, and how to compare the cost honestly.",
+  "category": "Guide",
+  "date": "2026-12-16",
+  "updated": "2026-12-16",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Use a provider API unless one of three things is true: your data is not allowed to leave an environment you control, you have steady high volume on a task a smaller model handles well, or you need to own and adapt the model itself. Self-hosting swaps a per-token bill for GPUs, capacity planning and model upgrades that your team now runs. There is also a middle option, open-weights models served as a managed service inside your cloud account, which covers many privacy concerns without the operations work.",
+  "sections": [
+    {
+      "heading": "The three options, not two",
+      "text": "There are three positions, and the middle one is often the right answer.",
+      "bullets": [
+        "Provider API. You call a model run by its maker, such as Anthropic or OpenAI, and pay per token. Nothing to operate.",
+        "Managed open-weights models in your cloud. Your cloud provider runs the model and you call it like any other service in your account. Amazon Bedrock, for example, announced 18 more fully managed open-weight models in December 2025 and said it then offered nearly 100 serverless models through one API.",
+        "Self-hosted. You download open weights and run them on GPUs you rent or own, with an inference server such as vLLM. You control everything and you operate everything."
+      ]
+    },
+    {
+      "heading": "When self-hosting makes sense",
+      "text": "Self-hosting earns its cost in a small number of situations.",
+      "bullets": [
+        "Data cannot leave your environment. A regulator, a customer contract or an internal policy rules out sending the data to a third-party model provider, and a managed service in your cloud account does not satisfy it either.",
+        "High, steady volume on a narrow task. Classification, extraction or routing that a small model does well, running all day. A GPU that stays busy can cost less than per-token pricing for the same work.",
+        "You need to own the model. You are fine-tuning on your own data, or you cannot accept a provider retiring or changing the model under a product you sell.",
+        "Connectivity constraints. The model has to run on a private network close to the data."
+      ]
+    },
+    {
+      "heading": "What you take on",
+      "text": "An API hides a lot of work. When you self-host, that work is yours.",
+      "bullets": [
+        "GPU capacity: choosing instance types, getting quota, and deciding how much idle capacity to pay for so that peak traffic does not queue.",
+        "Serving: an inference server, autoscaling, health checks, metrics and a rollout process for new model versions.",
+        "Model upgrades: new open models are released often. Someone has to test each candidate against your eval set and decide whether to switch.",
+        "Quality: a smaller open model may not match a frontier API model on hard reasoning. Confirm on your own cases that it is good enough.",
+        "Security: the endpoint, the weights and the logs are now inside your perimeter and your responsibility.",
+        "Licences: open weights are not all open for commercial use. The Hugging Face Hub lists licences that range from Apache 2.0 and MIT to model-specific terms such as the Llama and Gemma licences and non-commercial Creative Commons variants. Read the licence before you build on a model."
+      ]
+    },
+    {
+      "heading": "How to compare the cost honestly",
+      "text": "An API charges for tokens you use. A self-hosted model charges for GPU hours whether you use them or not. The comparison therefore turns on utilisation, not on the headline price of either.\n\nWork it out from your own numbers: tokens per day at real volume, the share of each day the GPU would be busy, and the engineering time to run it. Then compare with the API bill after the cheaper fixes have been applied, such as prompt caching, batching and routing easy requests to a smaller model. GPU and token prices both change often, so check the vendor's current pricing page on the day you do the sums.\n\nWe would not recommend self-hosting to save money at low or uneven volume. An idle GPU is the most expensive way to run a model.",
+      "bullets": []
+    },
+    {
+      "heading": "Keep the option open",
+      "text": "You do not have to decide forever on day one. Two habits make a later move cheap.\n\nFirst, keep the model behind one interface in your code. vLLM's server implements OpenAI-compatible endpoints such as chat completions and embeddings, and its documentation also lists an Anthropic-style messages endpoint, so an application written against those APIs can be pointed at a self-hosted model with little change. Expect differences at the edges: the vLLM documentation notes, for instance, that parallel tool calls depend on the model.\n\nSecond, keep an eval set. With a fixed set of real cases and expected answers, whether an open model is good enough becomes a test you run, not an argument. Start on an API, measure, and move a workload only when the numbers say it is worth it.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is a self-hosted LLM more private than an API?",
+      "answer": "It gives you more control, because prompts never leave your environment. Whether an API is private enough depends on the provider's data terms and your obligations, and a managed model inside your own cloud account is often an acceptable middle ground. Check the terms against your actual requirement."
+    },
+    {
+      "question": "Can we mix both?",
+      "answer": "Yes. A small self-hosted or managed open model handles high-volume simple steps, and a stronger API model handles the hard cases. Routing between them needs evals so you know each step is on the right model."
+    },
+    {
+      "question": "Do we need to buy GPUs?",
+      "answer": "No. You can rent GPU instances from a cloud provider. Buying hardware only makes sense at sustained scale or where data must stay on your own premises."
+    }
+  ],
+  "related": [
+    "llmops",
+    "cloud-devops",
+    "cybersecurity"
+  ],
+  "sources": [
+    {
+      "title": "AWS News Blog: Amazon Bedrock adds fully managed open weight models",
+      "url": "https://aws.amazon.com/blogs/aws/amazon-bedrock-adds-fully-managed-open-weight-models"
+    },
+    {
+      "title": "vLLM documentation: Online serving",
+      "url": "https://docs.vllm.ai/en/stable/serving/online_serving/"
+    },
+    {
+      "title": "Hugging Face Hub documentation: Licenses",
+      "url": "https://huggingface.co/docs/hub/repositories-licenses"
+    }
+  ]
+}
