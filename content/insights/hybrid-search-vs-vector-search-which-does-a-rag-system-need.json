@@ -1,0 +1,82 @@
+{
+  "slug": "hybrid-search-vs-vector-search-which-does-a-rag-system-need",
+  "title": "Hybrid search vs vector search: which does a RAG system need?",
+  "metaTitle": "Hybrid Search vs Vector Search for RAG",
+  "description": "Vector search finds passages by meaning and keyword search finds exact terms. How to tell which one a RAG system needs, how the two are combined, and when a reranker is worth adding.",
+  "category": "Comparison",
+  "date": "2026-12-16",
+  "updated": "2026-12-16",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Vector search alone is enough when people ask in everyday language about prose content. Add keyword search, which makes it hybrid search, when questions contain exact strings such as part numbers, error codes, product names, clause references or people's names. Most business knowledge bases contain both kinds of question, so hybrid is the safer starting point, but measure it on your own questions before you pay for the extra moving parts.",
+  "sections": [
+    {
+      "heading": "What each kind of search is good at",
+      "text": "Vector search turns the question and every passage into embeddings and returns the passages whose meaning is closest. It copes with paraphrase: a question about \"time off\" can find a policy that only says \"annual leave\".\n\nKeyword search, also called full-text search, matches the words themselves. It is the right tool when the exact string matters. Anthropic's write-up on retrieval gives the example of a query for a specific error code: an embedding model may return general material about error codes and miss the one passage that contains the code, which keyword matching finds directly.",
+      "bullets": [
+        "Vector search is strong on paraphrased questions, long descriptive questions and content written in a different vocabulary from the person asking.",
+        "Keyword search is strong on identifiers, SKUs, codes, names, acronyms and quoted phrases.",
+        "Keyword search fails when the question shares no words with the answer. Vector search can miss an exact string."
+      ]
+    },
+    {
+      "heading": "How hybrid search combines them",
+      "text": "Hybrid search runs both searches for the same question and merges the two result lists. The awkward part is the merge, because the two searches score on different scales. Qdrant's documentation warns that simply adding a dense score to a keyword score is unreliable without normalisation, since the scales differ and shift from query to query.\n\nThe usual answer is reciprocal rank fusion (RRF). It ignores the raw scores and uses each passage's position in each list, so a passage that ranks well in both lists rises to the top. Qdrant describes RRF as the safe default when you have no evaluation set, and suggests weighting one retriever over the other only when you have a held-out set to tune on.\n\nYou do not need a new database for this. In PostgreSQL, the Supabase guide builds it from a full-text column with a GIN index beside a pgvector embedding column, fused with RRF in one SQL function. Qdrant does it inside a single query.",
+      "bullets": []
+    },
+    {
+      "heading": "Where a reranker fits",
+      "text": "A reranker is a second model that reads the question together with each candidate passage and rescores them, so only the best few reach the LLM. It follows hybrid search and does not replace it: retrieval picks the candidates, reranking orders them.\n\nAnthropic published figures for its own contextual retrieval technique that show the pattern. On its test sets, contextual embeddings alone cut failed retrievals by 35%, adding keyword search raised that to 49%, and adding a reranker raised it to 67%. Those are one vendor's numbers on its own data, so treat them as a direction, not a forecast for your content. The same article notes that reranking adds some latency and cost because it is an extra step at query time.",
+      "bullets": []
+    },
+    {
+      "heading": "How to decide for your system",
+      "text": "Do not decide by argument. Collect real questions from the people who will use the system, mark which passage answers each one, and compare the options on that set.",
+      "bullets": [
+        "Read through 50 or so real questions. If a meaningful share contain codes, names or exact phrases, plan for hybrid.",
+        "Measure retrieval on its own, before the LLM writes anything: is the right passage in the top results?",
+        "Run vector only, then hybrid with default RRF, then hybrid plus a reranker, on the same question set.",
+        "Keep the simplest option that meets your target.",
+        "Check that access filters and tenant filters apply to both searches, not only the vector one."
+      ]
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "We would not add hybrid search or a reranker to fix bad answers before looking at the retrieved passages. Poor chunking, missing documents and stale data are common causes, and no fusion formula fixes them.\n\nWe would also not tune fusion weights by eye on a handful of queries. Without an evaluation set the default equal weighting is the honest choice. And if the whole knowledge base is small, retrieval may be unnecessary: Anthropic notes that a knowledge base under about 200,000 tokens can be placed in the prompt directly, provided your model's context window and budget allow it.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is hybrid search slower than vector search?",
+      "answer": "It runs two searches and a merge instead of one, so there is some extra work. A reranker, if you add one, is a further step at query time. Measure both on your own data."
+    },
+    {
+      "question": "Do we need a dedicated vector database for hybrid search?",
+      "answer": "No. PostgreSQL with pgvector and its built-in full-text search can do it in one query, and dedicated engines such as Qdrant support it natively. Choose on scale and operations, not on this feature alone."
+    },
+    {
+      "question": "What is reciprocal rank fusion?",
+      "answer": "A way to merge two ranked lists using positions instead of scores. Each passage gets credit for how high it appears in each list, and the credits are added, so passages that both searches rank well come first."
+    }
+  ],
+  "related": [
+    "rag-development",
+    "data-engineering",
+    "ai-agents"
+  ],
+  "sources": [
+    {
+      "title": "Qdrant documentation: Hybrid and Multi-Stage Queries",
+      "url": "https://qdrant.tech/documentation/search/hybrid-queries/"
+    },
+    {
+      "title": "Supabase Docs: Hybrid search",
+      "url": "https://supabase.com/docs/guides/ai/hybrid-search"
+    },
+    {
+      "title": "Anthropic: Introducing Contextual Retrieval",
+      "url": "https://www.anthropic.com/news/contextual-retrieval"
+    }
+  ]
+}
