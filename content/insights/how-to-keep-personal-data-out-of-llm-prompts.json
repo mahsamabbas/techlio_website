@@ -1,0 +1,78 @@
+{
+  "slug": "how-to-keep-personal-data-out-of-llm-prompts",
+  "title": "How to keep personal data out of LLM prompts: redaction, pseudonymisation and their limits",
+  "metaTitle": "How to Keep Personal Data Out of LLM Prompts",
+  "description": "Where to redact personal data in an AI system, when to mask it and when to swap it for reversible placeholders, and why automated detection is never the only control.",
+  "category": "Guide",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Put a redaction step between your systems and the model, and run it on everything that leaves: prompts, retrieved documents, tool results and logs. Mask the data the task does not need, and replace the data it does need with placeholders you can map back afterwards. Then assume the detector will miss some cases, because it will, and keep access controls, retention limits and a provider agreement behind it.",
+  "sections": [
+    {
+      "heading": "Start with what the model actually needs",
+      "text": "The cheapest personal data to protect is the data you never send. Before choosing a tool, list the fields each AI feature reads and ask whether the task works without them. A ticket classifier needs the complaint, not the customer's name and phone number.\n\nThis is ordinary data minimisation. Structured fields are easy: drop or tokenise the column before the prompt is built. The hard part is free text, where a name or an account number can appear anywhere.",
+      "bullets": []
+    },
+    {
+      "heading": "Four places personal data leaks into a prompt",
+      "text": "Redacting the user's message is the obvious step. It is rarely the only route in.",
+      "bullets": [
+        "Retrieved documents. A RAG system pulls whole chunks of contracts, emails and tickets into the prompt. Redact at ingestion, before the text is embedded and stored, so the index itself is clean.",
+        "Tool results. An agent that calls a CRM or database tool gets back full records. Return only the fields the tool's purpose requires.",
+        "Conversation history. A detail the user typed ten turns ago is resent on every later call.",
+        "Logs and traces. Prompt logs, eval sets built from production traffic and error reports often hold more personal data than the live system, with weaker access rules."
+      ]
+    },
+    {
+      "heading": "Mask, or replace with a reversible placeholder",
+      "text": "There are two different operations, and they suit different jobs.\n\nMasking removes the value for good: a name becomes a generic label. Use it when the task does not depend on who the person is, and always for logs and eval data.\n\nPseudonymisation swaps each value for a consistent placeholder and keeps the mapping in a store you control. The model sees a stable token in place of the name, treats it as one person across the document, and your code restores the real value in the output before the user sees it. Use it when the answer has to refer back to specific people or accounts. The mapping table is now the sensitive asset, so it needs encryption, tight access and a short lifetime.\n\nUnder GDPR these are not equivalent. The European Data Protection Board's pseudonymisation guidelines, adopted for consultation in January 2025, restate that data which can still be attributed to a person using additional information remains personal data. Pseudonymising reduces risk and supports security and data protection by design, but it does not take the processing outside the regulation. Check the EDPB site for the current version of the guidelines, and treat this as engineering guidance, not legal advice.",
+      "bullets": []
+    },
+    {
+      "heading": "What a detection tool can and cannot do",
+      "text": "We use Presidio, an open-source library for detecting and anonymising personal data, for this step. It ships with built-in recognizers and is designed to be extended with your own, which matters because every business has identifiers no generic tool knows about: policy numbers, patient references, internal account formats.\n\nIts own documentation is direct about the limit. Because detection is automated, there is, in its words, \"no guarantee that Presidio will find all sensitive information\", and it recommends additional protections alongside it. The same FAQ describes the trade-off you will tune: a loose recognizer flags any nine-digit number as a driving licence, a strict one lets real values through. It also notes that reversible pseudonymisation is provided as a sample to build on, not a finished feature, so plan to write and test that mapping layer yourself.\n\nSo measure it. Build a test set of real, labelled text from your own domain, score missed values and false alarms separately, and rerun it whenever you change a recognizer or a threshold.",
+      "bullets": []
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "Each of these looks like a saving and leaves a gap.",
+      "bullets": [
+        "Treating redaction as the whole privacy design. It is one layer. Provider data terms, retention limits and role-based access to prompts and logs still apply.",
+        "Asking the model to ignore or forget personal data in the prompt. An instruction is not a control. The data has already left your system.",
+        "Redacting so hard that the answer stops being useful. If quality drops, check on your eval set which masked entity caused it, and switch that entity to a placeholder.",
+        "Redacting only in the application and leaving raw text in the vector store, the trace tool and the eval files."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is pseudonymised data still personal data under GDPR?",
+      "answer": "Yes, where it can be linked back to a person using additional information, such as the mapping table you hold. The EDPB's guidelines say pseudonymisation lowers risk and helps with security obligations, but the data stays in scope."
+    },
+    {
+      "question": "Does redaction reduce answer quality?",
+      "answer": "It can. Masking removes context the model may need. Consistent placeholders keep most of that context, so use them for entities the task depends on and measure the effect on an eval set."
+    },
+    {
+      "question": "Can we rely on the model provider's zero data retention instead?",
+      "answer": "It answers a different question. Retention terms govern what the provider stores. Redaction controls what leaves your systems in the first place, and it also protects your own logs and indexes. Regulated teams usually need both."
+    }
+  ],
+  "related": [
+    "cybersecurity",
+    "ai-agents",
+    "rag-development"
+  ],
+  "sources": [
+    {
+      "title": "Presidio documentation: Frequently Asked Questions",
+      "url": "https://microsoft.github.io/presidio/faq/"
+    },
+    {
+      "title": "European Data Protection Board: EDPB adopts pseudonymisation guidelines (17 January 2025)",
+      "url": "https://edpb.europa.eu/news/news/2025/edpb-adopts-pseudonymisation-guidelines-and-paves-way-improve-cooperation_en"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "how-to-meter-and-limit-ai-usage-per-customer-in-a-saas-product",
+  "title": "How to meter and limit AI usage per customer in a SaaS product",
+  "metaTitle": "How to Meter and Limit AI Usage per SaaS Customer",
+  "description": "Model providers rate-limit your whole account, not your customers. How to record AI usage per tenant, enforce fair limits and stop one customer from slowing the product or running up the bill.",
+  "category": "Guide",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Record every model call against the tenant and user that caused it, using the token counts the provider returns. Enforce two limits in your own code before the call is made: a short-window rate limit to protect shared capacity, and a monthly budget tied to the customer's plan. The provider will not do this for you, because its limits apply to your account as a whole.",
+  "sections": [
+    {
+      "heading": "Why the provider's limits are not enough",
+      "text": "Provider rate limits are scoped to you, not to your customers. OpenAI's rate limit guide says model limits apply to organizations and projects. Anthropic enforces its limits at the organization level and lets you set lower ones per workspace. Neither knows which of your tenants sent a request.\n\nThe result is a shared pool. If one customer runs a bulk job, their requests consume the capacity, and the provider starts answering with HTTP 429 for everyone. The same is true of spend: both providers describe a monthly usage cap by account tier, and when it is reached requests are refused until it resets or is raised.\n\nOpenAI's guide says this directly: it suggests setting per-user limits over a day, week or month, with a hard cap or manual review for users who exceed them. That logic is yours to build.",
+      "bullets": []
+    },
+    {
+      "heading": "Meter first: one usage record per model call",
+      "text": "You cannot limit or bill what you have not measured. Route every model call through one internal gateway or wrapper, and have it write a usage event when the response returns.",
+      "bullets": [
+        "Tenant ID, user ID and the feature that made the call.",
+        "Model name, because cost per token differs by model.",
+        "Input, output and cached token counts as reported in the provider's response, not your own estimate.",
+        "Request ID, timestamp, latency and whether the call succeeded.",
+        "For agents, a run ID, so the calls inside one task roll up to a single action."
+      ]
+    },
+    {
+      "heading": "Two limits, enforced before the call",
+      "text": "A rate limit and a budget solve different problems, and a product needs both.\n\nThe rate limit protects shared capacity minute to minute. Give each tenant a share of your provider allowance, counted in tokens as well as requests. Anthropic's limiter uses a token bucket, where capacity refills continuously instead of resetting at fixed intervals, and the same design works well for per-tenant limits: it permits short bursts and still caps sustained load.\n\nThe budget protects margin month to month. Sum the usage events per tenant, compare the total with the plan allowance, and decide in advance what happens at the line. Check both limits before calling the model, because a refused request costs nothing and a completed one cannot be unspent.",
+      "bullets": []
+    },
+    {
+      "heading": "What the customer sees at the limit",
+      "text": "Design the behaviour at the limit as a product feature, not an error message.",
+      "bullets": [
+        "Show usage against allowance in the account settings, and warn before the limit, not at it.",
+        "Choose the response per plan: block with a clear message, fall back to a smaller model, queue the work for later, or allow paid overage.",
+        "Give account admins a way to cap individual users, so one person's experiment does not use the team's month.",
+        "Return a retry time with your own rate limit responses, as the providers do with a retry-after header, so client code can wait correctly.",
+        "Separate interactive requests from bulk and background jobs, and throttle the bulk queue first."
+      ]
+    },
+    {
+      "heading": "Details that go wrong",
+      "text": "Retries multiply. OpenAI's SDKs retry failed requests automatically with exponential backoff, and its guide advises turning that off if your own workers also retry, or each failure fans out into several attempts. Decide on one retry layer.\n\nOutput caps matter. The same guide notes that setting the maximum output tokens far above what a response needs can itself trigger rate limit errors. Set it close to the expected size per feature.\n\nCaching changes the arithmetic. At Anthropic, tokens read from the prompt cache do not count toward the input tokens per minute limit, so a well cached prompt raises your real throughput. Record cached tokens separately or your cost reports will be wrong.\n\nUse the headers. Both providers return remaining request and token allowance in response headers. Feed those into the gateway so it slows down before the 429 arrives.\n\nWhat we would not recommend is shipping an AI feature on a flat, unlimited plan with no metering at all, intending to add limits once costs become a problem. By then the usage data that would tell you where to set them does not exist. Tiers and thresholds change, so check each vendor's current limits page before sizing plans.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should we limit by requests or by tokens?",
+      "answer": "Both, with tokens as the main measure. Request counts are easy to explain to customers, but cost and provider capacity follow tokens, and request sizes vary widely."
+    },
+    {
+      "question": "Should customers see tokens or credits?",
+      "answer": "Most customers do not think in tokens. Meter in tokens internally and present a unit that matches the product, such as documents processed, agent runs or credits, with a published conversion you can keep stable when model prices move."
+    },
+    {
+      "question": "Can we give each customer their own provider API key instead?",
+      "answer": "You can separate large customers into their own project or workspace, which gives them isolated provider limits and clean reporting. It does not scale to hundreds of tenants, and you still need per-user limits inside each one."
+    }
+  ],
+  "related": [
+    "product-development",
+    "llmops",
+    "cloud-devops"
+  ],
+  "sources": [
+    {
+      "title": "OpenAI API docs: Rate limits",
+      "url": "https://developers.openai.com/api/docs/guides/rate-limits"
+    },
+    {
+      "title": "Claude Platform Docs: Rate limits",
+      "url": "https://platform.claude.com/docs/en/api/rate-limits"
+    }
+  ]
+}
