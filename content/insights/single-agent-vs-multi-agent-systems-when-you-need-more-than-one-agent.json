@@ -1,0 +1,90 @@
+{
+  "slug": "single-agent-vs-multi-agent-systems-when-you-need-more-than-one-agent",
+  "title": "Single agent vs multi-agent systems: when does an AI system need more than one agent?",
+  "metaTitle": "Single Agent vs Multi-Agent Systems: When to Use Each",
+  "description": "A single agent with good tools is the right default. This guide covers the three cases where splitting work across several agents pays off, what it costs in tokens and reliability, and how to draw the boundaries.",
+  "category": "Comparison",
+  "date": "2026-12-18",
+  "updated": "2026-12-18",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Start with one agent. Add more only when you can point to a specific limit: a subtask floods the main agent's context with material it does not need, the work splits into independent parts that can run in parallel, or one agent has so many tools and conflicting instructions that it picks the wrong ones. Multi-agent systems use several times more tokens and add handoffs where information gets lost, so the gain has to be measured on your own eval set, not assumed.",
+  "sections": [
+    {
+      "heading": "What the two terms mean",
+      "text": "A single agent is one model running in a loop: it reads the task, calls tools, reads the results and decides the next step, all inside one conversation context.\n\nA multi-agent system is several of those loops, each with its own context, coordinated by code. The usual shape is an orchestrator that splits a task, hands each part to a subagent and combines what comes back. Each subagent knows only what the orchestrator tells it.",
+      "bullets": []
+    },
+    {
+      "heading": "Why one agent is the default",
+      "text": "Anthropic's guidance on building agents is to find the simplest solution that works and add complexity only when it clearly improves results. Its January 2026 article on multi-agent systems adds that some teams spent months on elaborate multi-agent designs and then found that better prompting on one agent matched the result.\n\nThe costs are concrete:",
+      "bullets": [
+        "Tokens. Anthropic reports that multi-agent implementations typically use 3 to 10 times more tokens than a single agent for an equivalent task. Its own research system used about 15 times the tokens of a chat.",
+        "Lost context. Every handoff is a summary. Details that mattered to the first agent may never reach the second.",
+        "Compounding errors. A small mistake early in a chain becomes the input to every later step."
+      ]
+    },
+    {
+      "heading": "Three cases where more agents earn their cost",
+      "text": "Anthropic names three situations where several agents consistently do better than one.",
+      "bullets": [
+        "Context protection. A subtask pulls in material the main task does not need, such as a long order history or a set of search results. A subagent reads it in its own context and returns a short summary.",
+        "Parallel, independent work. Research across several sources, or checks across separate components, can run at the same time. The benefit is mostly coverage. Total compute goes up, so do not expect the bill to fall.",
+        "Specialisation. One agent has too many tools, or instructions that pull against each other. Anthropic notes that an agent with 20 or more tools starts to struggle to choose correctly. Try a tighter tool list or tool search first, because that is cheaper than a second agent."
+      ]
+    },
+    {
+      "heading": "How to draw the boundaries",
+      "text": "The common mistake is to copy a human team: planner, builder, tester, reviewer. That splits one piece of work into phases that each need the context of the one before. Anthropic describes an experiment with that structure where the subagents spent more tokens coordinating than working.\n\nSplit by context instead. Work that needs the same information stays with one agent. Good boundaries are independent research paths, separate components with a clean interface, and verification that needs only the finished output and a set of success criteria.\n\nA verifier is the multi-agent pattern we would reach for first. It does not need to know how the work was done, so little is lost in the handoff. Give it concrete checks to run, or it may approve after the first one passes.",
+      "bullets": []
+    },
+    {
+      "heading": "Where multi-agent systems fit poorly",
+      "text": "Anthropic's research system, built for broad questions with many independent directions, scored 90.2% higher than a single agent on its internal research eval. The same article says the approach fits poorly where every agent needs the same context or the parts depend heavily on each other.\n\nMost business processes we see, such as order handling, claims intake or support triage, are in that second group: one case, one shared set of facts, steps that depend on each other. One agent with well-defined tools is usually the better design there.",
+      "bullets": []
+    },
+    {
+      "heading": "How to decide for your project",
+      "text": "Treat it as an experiment with a pass mark.",
+      "bullets": [
+        "Build the single-agent version first and score it on your eval set.",
+        "Look at where it fails. Wrong tool choices, context running out or slow sequential research suggest a split may help. Bad retrieval or unclear instructions will not be fixed by more agents.",
+        "Add one subagent at the boundary with the least shared context, and score again on the same cases.",
+        "Compare quality, cost per task and latency. Keep the split only if the quality gain is worth the extra spend."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is a multi-agent system more accurate than a single agent?",
+      "answer": "Only on tasks that suit it: broad work that splits into independent parts, or work that overflows one context. On tightly connected tasks the handoffs lose information and accuracy can fall. Measure both on the same eval set before choosing."
+    },
+    {
+      "question": "How much more does a multi-agent system cost to run?",
+      "answer": "Anthropic puts typical token use at 3 to 10 times that of a single agent for an equivalent task. Your figure depends on how many subagents run and how much each one reads, so measure cost per task on real cases."
+    },
+    {
+      "question": "Does LangGraph or another framework mean we should use multiple agents?",
+      "answer": "No. Frameworks make multi-agent designs easy to draw, which is not the same as needing one. Decide from where your single agent fails on real cases."
+    }
+  ],
+  "related": [
+    "ai-agents",
+    "ai-architecture-sprint",
+    "llmops"
+  ],
+  "sources": [
+    {
+      "title": "Anthropic: Building multi-agent systems: when and how to use them",
+      "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them"
+    },
+    {
+      "title": "Anthropic Engineering: How we built our multi-agent research system",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    },
+    {
+      "title": "Anthropic Engineering: Building effective agents",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    }
+  ]
+}

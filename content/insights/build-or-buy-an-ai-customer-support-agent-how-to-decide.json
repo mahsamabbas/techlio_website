@@ -1,0 +1,85 @@
+{
+  "slug": "build-or-buy-an-ai-customer-support-agent-how-to-decide",
+  "title": "Build or buy an AI customer support agent: how to decide",
+  "metaTitle": "Build or Buy an AI Customer Support Agent?",
+  "description": "When the AI agent built into your helpdesk is enough, when a custom support agent is justified, and what to check in per-resolution pricing before you compare the two.",
+  "category": "Comparison",
+  "date": "2026-12-18",
+  "updated": "2026-12-18",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Buy the agent your helpdesk vendor sells if most of your tickets can be answered from help articles and a few simple lookups. Build when the answers depend on data and rules inside your own systems, when support happens inside your product instead of a helpdesk, or when per-resolution fees at your volume cost more than running your own. Many teams end up in the middle: a bought agent for conversations, and custom tools and data work behind it.",
+  "sections": [
+    {
+      "heading": "What you get when you buy",
+      "text": "The main helpdesk platforms now sell an AI agent that reads your help centre, answers customers in chat and email, and hands over to a person when it cannot help. It runs inside a tool your team already uses, with reporting, escalation rules and channels included.\n\nPricing is usually per outcome instead of per seat. On the day this was written, Intercom's help centre listed its Fin agent at $0.99 per outcome over chat and email. Zendesk bills its AI agents per automated resolution, with an allowance included in its plans. These terms change, so check the vendor's current pricing page before you model anything.\n\nFor a team whose tickets are mostly how-to questions, this is the right choice. We would not recommend building a custom agent to answer questions from a help centre. The vendors have already built that.",
+      "bullets": []
+    },
+    {
+      "heading": "Read the definition of a resolution before you compare prices",
+      "text": "A per-resolution price only means something once you know what counts. The definitions are public, and they differ.",
+      "bullets": [
+        "Assumed resolutions. Intercom counts a resolution when the customer confirms the answer helped, and also when the customer leaves without asking for more help. A customer who gave up looks the same as one who was satisfied.",
+        "Reversal window. Intercom removes the resolution if the customer comes back within 48 hours of the first answer asking for more help.",
+        "Who judges. Zendesk uses a model to check that a conversation was resolved without a human agent, and evaluates only conversations that were not escalated.",
+        "Your own measure. Sample conversations the vendor counted as resolved and have a support lead grade them. That rate, not the vendor's, belongs in your business case."
+      ]
+    },
+    {
+      "heading": "When building is justified",
+      "text": "A custom agent costs more to start and needs someone to own it afterwards. It makes sense when one or more of these is true.",
+      "bullets": [
+        "The answer lives in your systems. Where an order is, why an invoice changed or what a policy covers all need per-customer data with per-customer permissions, often from several systems.",
+        "The agent has to act under your rules. Refunds, plan changes and cancellations follow business rules that you want in code you control, with approval limits and an audit trail.",
+        "Support happens in your product. If the assistant sits inside your SaaS application and needs the user's account state, a helpdesk widget is the wrong shape.",
+        "You need to prove quality. A regulated business may need its own eval set, its own logs and control over when the underlying model changes.",
+        "Volume changes the sums. At high ticket volume a per-resolution fee can exceed what you would spend on model usage and hosting. Work this out with your real numbers."
+      ]
+    },
+    {
+      "heading": "The middle path most teams take",
+      "text": "Build and buy are not exclusive. Vendor agents generally offer some way to connect to your own systems, and you should confirm what yours supports. Where it does, the bought agent handles the conversation, the channels and the handoff to people, and your engineers build what sits behind it.\n\nThat layer is where the real work is: current help content and a small set of well-defined actions, such as look up an order or check a subscription, each with its own permission check and logging. If you later move to a custom agent, those tools and that content carry over.",
+      "bullets": []
+    },
+    {
+      "heading": "How to decide with data you already have",
+      "text": "You can settle most of this before committing budget.",
+      "bullets": [
+        "Export the last few months of tickets and sort them into categories.",
+        "Mark each category as answerable from documentation alone, needing account data, or needing an action.",
+        "Multiply the documentation-only volume by the vendor's price per resolution, and compare it with what those tickets cost you now.",
+        "Run the vendor agent on one channel for a short trial and grade a sample of its resolved conversations yourself.",
+        "Build custom only for the categories the trial shows the vendor agent cannot handle, and only if their volume justifies it."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is a custom AI support agent cheaper than a vendor's?",
+      "answer": "Not at the start. A custom agent has build cost, running cost and an owner. It can become cheaper per ticket at high volume, because you pay for model usage instead of a fee per resolution. Compare both with your own ticket numbers."
+    },
+    {
+      "question": "Can a bought support agent look up orders or issue refunds?",
+      "answer": "Often yes, if the product can connect to your systems, so check its integration options. You still have to build and secure those endpoints, decide which actions need a person's approval, and log what the agent did."
+    },
+    {
+      "question": "What should we fix before adding any AI support agent?",
+      "answer": "Your help content. Both bought and built agents answer from what you have written. Out-of-date or contradictory articles produce confident wrong answers, so review the articles behind your highest-volume ticket categories first."
+    }
+  ],
+  "related": [
+    "ai-agents",
+    "rag-development",
+    "ai-consulting"
+  ],
+  "sources": [
+    {
+      "title": "Intercom Help Center: Fin resolutions",
+      "url": "https://www.intercom.com/help/en/articles/8205718-fin-resolutions"
+    },
+    {
+      "title": "Zendesk Help: About automated resolutions for AI agents",
+      "url": "https://support.zendesk.com/hc/en-us/articles/5352026794010-About-automated-resolutions-for-AI-agents"
+    }
+  ]
+}
