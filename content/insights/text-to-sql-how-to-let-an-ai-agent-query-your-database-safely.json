@@ -1,0 +1,98 @@
+{
+  "slug": "text-to-sql-how-to-let-an-ai-agent-query-your-database-safely",
+  "title": "Text-to-SQL: how to let an AI agent query your company database safely",
+  "metaTitle": "Text-to-SQL: Safe Database Access for AI Agents",
+  "description": "How to let an AI agent answer questions from your database without risking the data: read-only roles, approved views, per-user access, query limits and checks on the SQL it writes.",
+  "category": "Guide",
+  "date": "2026-12-19",
+  "updated": "2026-12-19",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Yes, an AI agent can answer questions from your database, but the safety has to come from the database and not from the prompt. Connect it through a dedicated read-only role that sees only approved views, apply the asking user's own access rules, and cap query time and row counts. Treat the SQL the model writes as untrusted input and check it before it runs.",
+  "sections": [
+    {
+      "heading": "What text-to-SQL is and where it goes wrong",
+      "text": "In a text-to-SQL feature a person asks a question in plain language, a model that has been shown your schema writes a SQL query, your application runs it, and the model turns the rows into an answer.\n\nIt fails in two ways. The first is a wrong answer from a query that runs without error: the wrong join or the wrong date range. The second is an unsafe query. Researchers at INESC-ID and Instituto Superior Técnico in Lisbon tested database chatbots built on LangChain and showed what they call prompt-to-SQL injection. A crafted question led the model to write SQL that read data the user should not see, or changed and deleted records. Instructions hidden in a database row did the same when a later query read that row. Restrictions written into the prompt were bypassed.\n\nThe model cannot be the control. The database has to be.",
+      "bullets": []
+    },
+    {
+      "heading": "Put the limits in the database",
+      "text": "OWASP lists this under excessive agency. One of its examples is a tool that only needs to read data but connects with rights to update, insert and delete. Its advice is to enforce the limit with database permissions on the identity the tool uses. On PostgreSQL that looks like this.",
+      "bullets": [
+        "A dedicated role for the agent, granted SELECT on the objects it needs and nothing else.",
+        "Approved views instead of raw tables. A view gives clear column names and leaves out password hashes, tokens and personal data the feature does not need.",
+        "Per-user access. The Lisbon paper notes that a read-only role blocks writes but works at table level, so it does not stop one customer reading another's rows. That needs row-level security or equivalent filtering, with each query run in the context of the person asking.",
+        "Read-only transactions as a second layer. PostgreSQL can make transactions read-only by default, which disallows INSERT, UPDATE, DELETE and all CREATE, ALTER and DROP commands. The documentation calls this a high-level notion of read-only, so we use it in addition to grants, not in place of them.",
+        "A statement timeout. PostgreSQL's statement_timeout aborts any statement that runs longer than the limit. The documentation advises against setting it in the server-wide configuration because it then affects every session, so set it for the agent's role or session."
+      ]
+    },
+    {
+      "heading": "Check the query before it runs",
+      "text": "Database limits are the floor. A check in the application catches problems earlier and leaves a record.",
+      "bullets": [
+        "Parse the generated SQL with a real SQL parser, not a text search for forbidden words. Allow one SELECT statement and reject everything else.",
+        "Add or enforce a row limit, so a broad question cannot pull an entire table into the model's context.",
+        "Log the question, the user, the SQL and the row count for every request.",
+        "Treat returned rows as untrusted text.",
+        "Do not rely on a second model to approve queries. The paper describes a model-based guard as a partial mitigation, because it can be manipulated too."
+      ]
+    },
+    {
+      "heading": "Make the answers correct, not only safe",
+      "text": "A safe query that answers the wrong question is still a failure, and it is harder to spot because nothing errors.",
+      "bullets": [
+        "Give the model a small, documented surface: a handful of views with each column described, and business terms such as active customer defined once in a view. A schema with hundreds of tables produces guesses.",
+        "Build an eval set of real questions with known correct results, and compare result sets on every prompt or schema change.",
+        "Let the agent say it cannot answer.",
+        "For figures people act on, such as revenue or stock levels, prefer fixed, parameterised queries offered to the agent as tools. OWASP's guidance is to avoid open-ended tools where a narrow one will do."
+      ]
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "Shortcuts we would advise against:",
+      "bullets": [
+        "Pointing the agent at the production database with the credentials the application uses.",
+        "Relying on a prompt line such as never modify data as the only protection.",
+        "Free-form SQL in a customer-facing feature of a multi-tenant product before tenant isolation is enforced in the database.",
+        "Giving a text-to-SQL agent write access. If it has to change data, give it typed tools for specific actions, with a person approving anything hard to reverse."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is a read-only database user enough to make text-to-SQL safe?",
+      "answer": "It stops the agent changing data, which is the most damaging case. It does not stop it reading rows the asking user should not see, and it does not stop slow queries. You also need per-user row access, a statement timeout and a row limit."
+    },
+    {
+      "question": "Should the agent query the production database?",
+      "answer": "Prefer a read replica or a data warehouse. A heavy query from the agent then cannot slow the application your customers are using."
+    },
+    {
+      "question": "When should we use text-to-SQL and when RAG?",
+      "answer": "Use RAG when the answer is written in documents. Use text-to-SQL when the answer has to be calculated from rows, such as a count, a total or a comparison across months. Many internal assistants need both."
+    }
+  ],
+  "related": [
+    "data-engineering",
+    "ai-agents",
+    "cybersecurity"
+  ],
+  "sources": [
+    {
+      "title": "Pedro, Castro, Carreira and Santos: From Prompt Injections to SQL Injection Attacks (arXiv:2308.01990)",
+      "url": "https://arxiv.org/pdf/2308.01990"
+    },
+    {
+      "title": "OWASP Gen AI Security Project: LLM06:2025 Excessive Agency",
+      "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    },
+    {
+      "title": "PostgreSQL Documentation: SET TRANSACTION",
+      "url": "https://www.postgresql.org/docs/current/sql-set-transaction.html"
+    },
+    {
+      "title": "PostgreSQL Documentation: Client Connection Defaults",
+      "url": "https://www.postgresql.org/docs/current/runtime-config-client.html"
+    }
+  ]
+}

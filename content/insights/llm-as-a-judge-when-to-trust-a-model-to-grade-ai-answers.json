@@ -1,0 +1,97 @@
+{
+  "slug": "llm-as-a-judge-when-to-trust-a-model-to-grade-ai-answers",
+  "title": "LLM as a judge: when can you trust a model to grade your AI's answers?",
+  "metaTitle": "LLM as a Judge: When to Trust Model-Graded Evals",
+  "description": "An LLM judge can score open-ended AI answers at scale, but only after its verdicts have been checked against human labels. How to write one, calibrate it and know where not to use it.",
+  "category": "Explainer",
+  "date": "2026-12-19",
+  "updated": "2026-12-19",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "An LLM judge is a second model that scores your AI system's output against a written rubric. You can trust it for one specific criterion once you have compared its verdicts with people's labels on the same examples and the two agree closely. Until that comparison is done its scores are an unverified opinion, and it should not decide a release by itself.",
+  "sections": [
+    {
+      "heading": "What an LLM judge is for",
+      "text": "Some checks can be written as code: the output is valid JSON, the invoice total matches, the agent called the right tool. Use code for those.\n\nOther qualities need reading. Is the reply complete? Is every claim supported by the documents that were retrieved? Is the tone right for a complaint? People can judge that, but not on hundreds of cases every time a prompt changes.\n\nAnthropic's engineering guide on agent evals describes model-based graders as flexible, scalable and able to handle open-ended output. It lists the costs just as plainly: they are non-deterministic, they cost more than code checks, and they need calibration against human graders to be accurate.",
+      "bullets": []
+    },
+    {
+      "heading": "Where judges go wrong",
+      "text": "A survey of the research on LLM judges names several biases, and MLflow's calibration guide adds leniency.",
+      "bullets": [
+        "Position bias: in a side-by-side comparison, preferring an answer because of the slot it appears in.",
+        "Length bias: preferring the longer answer.",
+        "Self-enhancement bias: preferring output the judge model generated itself.",
+        "Style bias: rewarding a particular tone or format instead of the content.",
+        "Concreteness bias: preferring answers that contain citations, numbers or technical terms, whether or not they are right.",
+        "Leniency: passing too many outputs, which shows up as a high rate of false passes."
+      ]
+    },
+    {
+      "heading": "How to write a judge you can check",
+      "text": "A vague instruction such as rate this answer from 1 to 10 for quality cannot be verified, because two people would not agree on it either. These habits make a judge testable.",
+      "bullets": [
+        "One criterion per judge. Anthropic's guide recommends a clear rubric for each dimension, graded by its own isolated judge, instead of one judge scoring everything.",
+        "Define every outcome in the rubric. Our default is pass or fail with a written definition and a few borderline examples, because it is easier to compare with human labels than a wide numeric scale.",
+        "Give the judge a way out. The same guide advises letting it return Unknown when it lacks the information to decide.",
+        "Constrain and validate the output. Anthropic's documentation examples wrap the graded text in tags, ask for only the score, and reject anything that does not parse.",
+        "Use a different model from the one that produced the answer. Anthropic's documentation calls this generally best practice.",
+        "Pin the judge's model version and keep its prompt in version control."
+      ]
+    },
+    {
+      "heading": "Calibrate it against people before you rely on it",
+      "text": "Calibration means checking the judge against human labels and measuring how far apart they are. MLflow's guide sets out a sequence we would follow.",
+      "bullets": [
+        "Build a labelled set from real cases, including hard and ambiguous ones, labelled by people who know the domain. Keep part of it aside that you never tune the rubric on.",
+        "Measure agreement between two human labellers first. If they disagree, the rubric is the problem, and no judge will fix it.",
+        "Use a chance-corrected measure such as Cohen's kappa. Raw percentage agreement misleads when most answers pass. The guide suggests revisiting the rubric when kappa falls below about 0.61.",
+        "Look at which way the judge is wrong. False passes let bad answers through, and false fails block good changes.",
+        "Size the set to the decision. The guide gives no universal number: detecting a small difference needs more labels than detecting a large regression.",
+        "Repeat the check when the judge model, the judge prompt or the application changes."
+      ]
+    },
+    {
+      "heading": "When to use a judge, and when not to",
+      "text": "A calibrated judge is the right tool for a regression suite over open-ended answers, for scoring a sample of production traffic, and for comparing two prompt versions on the same cases.\n\nWe would not use one where code can make the check, or as the only gate on outputs that affect money, health or legal position. We would also not report a judge's score to customers as a measure of accuracy unless the calibration figures are reported with it.\n\nKeep reading transcripts. Anthropic's guide says you cannot know whether graders work without reading transcripts and grades from many runs, because that is how you find a judge rejecting a valid answer.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should the judge be the same model as the one being tested?",
+      "answer": "Preferably not. Anthropic's documentation describes grading with a different model from the one that generated the output as generally best practice, and research on LLM judges describes a bias towards a model's own output."
+    },
+    {
+      "question": "How many human-labelled examples does calibration need?",
+      "answer": "There is no universal number. It depends on how small a difference you need to detect and how subjective the criterion is. Start with real cases that include known failures and add labels where the judge and people disagree."
+    },
+    {
+      "question": "Does a calibrated judge replace human review?",
+      "answer": "No, it reduces it. Anthropic's guide says that once the judge is closely calibrated with human experts, occasional human review is enough. Someone still has to sample its verdicts and repeat the calibration after changes."
+    }
+  ],
+  "related": [
+    "llmops",
+    "ai-agents",
+    "ai-pilot-rescue"
+  ],
+  "sources": [
+    {
+      "title": "Anthropic Engineering: Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+    },
+    {
+      "title": "Claude Platform Docs: Define success criteria and build evaluations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    },
+    {
+      "title": "MLflow: LLM Judge Calibration: Measure, Correct and Report",
+      "url": "https://mlflow.org/articles/llm-judge-calibration/"
+    },
+    {
+      "title": "Gu, Jiang, Shi, Guo et al.: A Survey on LLM-as-a-Judge (arXiv:2411.15594)",
+      "url": "https://arxiv.org/pdf/2411.15594"
+    }
+  ]
+}
