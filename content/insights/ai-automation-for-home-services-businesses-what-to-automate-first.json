@@ -1,0 +1,69 @@
+{
+  "slug": "ai-automation-for-home-services-businesses-what-to-automate-first",
+  "title": "AI automation for a plumbing, HVAC or cleaning business: what to automate first",
+  "metaTitle": "AI Automation for Home Services: Where to Start",
+  "description": "Which jobs a plumbing, HVAC, electrical or cleaning company should automate first with n8n and AI, what to keep with people, and what to check in your job management software before you start.",
+  "category": "Guide",
+  "date": "2026-12-20",
+  "updated": "2026-12-20",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Start with the enquiry that arrives while everyone is on a job. The first automations worth building for a home services company are a fast reply to missed calls and web forms, follow-up on quotes that have had no answer, and appointment and on-the-way messages. They repeat many times a week and a mistake is easy to see and correct. Keep pricing decisions, emergencies and complaints with a person.",
+  "sections": [
+    {
+      "heading": "Why the enquiry comes first",
+      "text": "The rule we give any small business is to automate the task that happens most often and follows the same steps each time. In a trade business that is nearly always enquiry handling. The people who could answer the phone are under a sink or on a roof, and a customer with a leaking pipe may call the next company on the list instead of waiting.\n\nAn automation cannot fix the leak. It can make sure every caller gets an answer straight away and that the details reach the office in one place.",
+      "bullets": []
+    },
+    {
+      "heading": "The order we would build in",
+      "text": "One workflow at a time. Prove the first one saves time, then add the next.",
+      "bullets": [
+        "Missed-call and web-form reply. The customer gets a message asking what they need and where. An AI step reads the answer, pulls out the service, address and urgency, and puts a summary in one inbox or your job system.",
+        "Quote follow-up. Quotes with no reply get a polite follow-up after a set number of days, and the office gets a list of the ones still open.",
+        "Booking, reminders and on-the-way messages. A confirmation when the job is booked, a reminder the day before, and a message when the technician sets off.",
+        "After the job. The invoice goes out when the job is marked complete, a payment reminder follows if needed, and a review request goes out once the job is closed.",
+        "Seasonal and repeat work. Customers due an annual boiler or air-conditioning service, or a regular clean, get a prompt to book."
+      ]
+    },
+    {
+      "heading": "Separate emergencies from routine work",
+      "text": "This is what makes home services different from most small-business automation. A burst pipe, no heating in winter or a gas smell should never sit in a queue behind a request for a quote.\n\nBuild the urgent path first and keep it simple. If a message mentions flooding, gas, sparks, smoke or no heat, the automation does not try to hold a conversation. It tells the customer how to reach a person now and alerts whoever is on call by phone, not by email. For gas or fire, the reply should also tell the customer to contact the emergency services.\n\nThe same applies to the website. When we rebuilt the web presence for Carpet Tech, a home services and restoration company across Texas and New Mexico, the work included prominent 24/7 contact pathways for water and fire restoration customers.",
+      "bullets": []
+    },
+    {
+      "heading": "What to keep with people",
+      "text": "An automation should handle the routine and hand over the rest. We would not recommend letting an AI assistant do any of the following.",
+      "bullets": [
+        "Quote a price for work nobody has seen. It can share a published call-out fee or price list. It should not estimate a repair from a text description.",
+        "Diagnose a fault or give safety advice beyond telling the customer to contact a person or the emergency services.",
+        "Handle complaints, refunds or disputes about a finished job.",
+        "Reschedule a day's jobs in bulk without the dispatcher approving the change."
+      ]
+    },
+    {
+      "heading": "What to check before you start",
+      "text": "Three things decide how much is possible.\n\nFirst, your job management or field service software. Ask the vendor whether it offers an API or another supported way to create jobs, read the schedule and see job status. If it does, messages can be triggered by real events such as a job being marked complete. If not, automations can still work around a shared calendar, inbox and spreadsheet.\n\nSecond, your phone setup. A missed-call reply needs a phone system that can tell the automation a call was missed.\n\nThird, consent for messages. Rules for texts differ by country, and marketing messages such as seasonal offers and review requests are often treated differently from messages about a booking the customer made. Check the rules that apply to you. This is not legal advice.\n\nOn our n8n service page we say most first automations are live within two to three weeks. That holds here when the software you already use can be connected.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Should an AI assistant answer our phone?",
+      "answer": "It can, but we would start with a text reply to missed calls. It covers most of the same need, it is easier to test, and the customer can send a photo of the problem."
+    },
+    {
+      "question": "Can it book jobs straight into the schedule?",
+      "answer": "Yes, if your scheduling software lets other tools read free slots and create bookings. Begin with routine, fixed-length jobs such as a service visit, and leave anything that needs a judgement about duration to the dispatcher."
+    },
+    {
+      "question": "We already use field service software. Do we still need n8n?",
+      "answer": "Check what it already does first. Many packages include reminders and invoicing, and you should switch those on before paying for anything custom. n8n is useful for the gaps: joining the phone, website, messaging apps and accounts to that software, and reading free-text messages with AI."
+    }
+  ],
+  "related": [
+    "n8n-ai-automation",
+    "ai-workflow-automation"
+  ],
+  "sources": []
+}
