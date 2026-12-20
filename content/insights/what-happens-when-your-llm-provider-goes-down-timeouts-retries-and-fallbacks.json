@@ -1,0 +1,97 @@
+{
+  "slug": "what-happens-when-your-llm-provider-goes-down-timeouts-retries-and-fallbacks",
+  "title": "What happens when your LLM provider goes down? Timeouts, retries and fallback models",
+  "metaTitle": "LLM Provider Outages: Retries and Fallback Models",
+  "description": "How to keep an AI feature usable when the model API is overloaded, rate limited or down: which errors to retry, how to set timeouts, when a fallback model is worth it and what the user should see.",
+  "category": "Guide",
+  "date": "2026-12-20",
+  "updated": "2026-12-20",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Unless you planned for it, the feature fails with it. Model APIs return overload and rate-limit errors as a normal part of operation, so a production feature needs a timeout on every call, a small number of retries with growing delays, a tested second route to a model, and a defined behaviour for the user when all of that fails. Retrying harder is not a plan.",
+  "sections": [
+    {
+      "heading": "Sort failures into three kinds before writing any retry code",
+      "text": "Not every error means the same thing, and the providers document the difference.\n\nAnthropic's API reference lists a 529 overloaded error, which it says can occur when traffic is high across all users, alongside a 429 for rate limits and a 500 for internal errors. OpenAI's error guide lists a 503 for a model that is temporarily overloaded and advises retrying server errors after a brief wait.\n\nThe third kind is the one teams get wrong. OpenAI states that for billing and quota errors, retrying will not restore access. Anthropic notes that a 429 caused by a spend cap carries no retry-after header and keeps failing until access resumes.",
+      "bullets": [
+        "Overload or internal error: wait, then retry a limited number of times.",
+        "Rate limit: slow down, and honour the retry-after header when there is one.",
+        "Spend cap, billing, invalid key or malformed request: do not retry. Alert a person."
+      ]
+    },
+    {
+      "heading": "Timeouts and retries, with a budget",
+      "text": "Every model call needs a timeout that matches what the user will tolerate, not the library default. For long generations, Anthropic recommends streaming or its batch API, partly because some networks drop idle connections.\n\nRetries need a ceiling. Anthropic's SDKs retry a failed request twice by default, waiting as long as a retry-after header says or otherwise backing off exponentially. OpenAI's guidance for custom retry logic is exponential backoff with a small random delay, so workers do not all retry at once. It also warns that each unsuccessful request can count toward your per-minute limit, so aggressive retries dig the hole deeper.\n\nRetries also multiply through layers: if your queue retries a job three times and the SDK tries each call three times, one failure becomes nine calls. Decide which layer owns retries. And Anthropic's documentation says its SDK does not retry errors inside a stream, so a response that breaks halfway is yours to handle.",
+      "bullets": []
+    },
+    {
+      "heading": "A fallback route, tested before you need it",
+      "text": "When retries run out, the request can go somewhere else. There are three common routes, from least to most change.",
+      "bullets": [
+        "The same model in another region. Amazon Bedrock's cross-Region inference routes requests across AWS Regions, with geographic profiles that keep routing inside an area such as the EU. AWS documentation still tells you to add bounded retries and multi-Region or multi-model fallback in your own application to meet an availability target.",
+        "The same model through a second platform, for example the vendor's own API and a cloud provider that hosts it.",
+        "A different model from a different provider. This covers the widest failure and is the most work."
+      ]
+    },
+    {
+      "heading": "Why a second model is not a drop-in swap",
+      "text": "A prompt tuned for one model does not behave the same on another. Tool calling, JSON output and refusals all differ. A fallback that has never been run against your eval set is an untested release that goes live at the worst possible moment.\n\nTreat it as a second supported configuration: run the eval set against it on every prompt change, and send a small share of real traffic through it so you know it works.\n\nA second provider is also a second processor of your customers' data, which may need a data processing agreement.",
+      "bullets": []
+    },
+    {
+      "heading": "Decide what the user sees when everything fails",
+      "text": "Sometimes every route is down. The product needs a planned answer, chosen per feature.",
+      "bullets": [
+        "Background work such as summarising or extraction: queue the job and process it when the model is back. The user should not see an error.",
+        "Interactive features: say plainly that the assistant is unavailable and keep the rest of the screen working.",
+        "Agents part-way through a task: save the state so the run can resume, and make sure a retried step cannot repeat an action such as sending an email or issuing a refund."
+      ]
+    },
+    {
+      "heading": "What we would not do",
+      "text": "Shortcuts we would advise against.",
+      "bullets": [
+        "Retrying in a tight loop with no limit. It burns rate limit and delays recovery.",
+        "Adding a second provider for an internal tool a handful of staff use. A clear error and a queue are usually enough.",
+        "Relying on the provider's status page for detection. Alert on your own error rate and response time."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do we need a second LLM provider?",
+      "answer": "Only if the cost of the feature being unavailable justifies maintaining and testing two configurations. For a customer-facing product feature it often does. For back-office automation, queuing the work is usually the better trade."
+    },
+    {
+      "question": "Is an LLM gateway worth adding?",
+      "answer": "A gateway puts timeouts, retries, routing and logging in one place, which helps once several services call models. It is also one more component that can fail. For a single service, the provider SDK settings may be all you need."
+    },
+    {
+      "question": "How do we test this before a real outage?",
+      "answer": "Inject the failures yourself. In staging, make the model client return an overload error, a rate-limit error and a timeout, and check that each produces the behaviour you designed."
+    }
+  ],
+  "related": [
+    "llmops",
+    "cloud-devops",
+    "ai-agents"
+  ],
+  "sources": [
+    {
+      "title": "Anthropic: API errors",
+      "url": "https://platform.claude.com/docs/en/api/errors"
+    },
+    {
+      "title": "OpenAI: Error codes",
+      "url": "https://developers.openai.com/api/docs/guides/error-codes"
+    },
+    {
+      "title": "OpenAI: Rate limits",
+      "url": "https://developers.openai.com/api/docs/guides/rate-limits"
+    },
+    {
+      "title": "AWS: Increase throughput with cross-Region inference",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+    }
+  ]
+}
