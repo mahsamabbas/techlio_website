@@ -1,0 +1,91 @@
+{
+  "slug": "mcp-vs-function-calling-which-should-your-ai-agent-use",
+  "title": "MCP vs function calling: which should your AI agent use to reach your systems?",
+  "metaTitle": "MCP vs Function Calling: Which to Use",
+  "description": "Function calling and MCP are not rivals. How each one works, when plain function calling is enough, and when an MCP server is worth the extra moving part.",
+  "category": "Comparison",
+  "date": "2026-12-21",
+  "updated": "2026-12-21",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "They do different jobs. Function calling is how a model asks your code to run something. MCP is a standard way to package tools so that many AI clients can discover and use them. If one application that you control owns the tools, plain function calling is enough. Add an MCP server when the same tools have to serve several agents, several AI clients, or your customers' own assistants.",
+  "sections": [
+    {
+      "heading": "What each one is",
+      "text": "With function calling, also called tool use, you send the model a list of tools with each request: a name, a description and a schema for the inputs. When the model decides a tool is needed, it returns a structured request with the tool name and arguments. Your application runs the code and sends the result back. Anthropic's documentation is blunt about the division of labour: the model never runs anything itself, and it only sees the schema you gave it and the result you returned.\n\nThe Model Context Protocol moves the tool list out of your application. An MCP server publishes its tools, and any client that speaks the protocol can read that list at run time and call them. The model still chooses a tool from a name, a description and a schema. What changes is where the tools live, who maintains them and how many clients can use them.",
+      "bullets": []
+    },
+    {
+      "heading": "When plain function calling is enough",
+      "text": "For a single agent inside a single product, function calling is the simpler design and we would start there.",
+      "bullets": [
+        "One application owns the agent and the tools, and one team maintains both.",
+        "The tools call internal services that nothing else needs to reach through an AI client.",
+        "You want every tool definition in your own repository, changed through code review and tested against your eval set."
+      ]
+    },
+    {
+      "heading": "When an MCP server earns its place",
+      "text": "MCP is worth the extra service when the tools have more than one consumer.",
+      "bullets": [
+        "Customers want to use your product from the AI assistant they already work in. You cannot ship function definitions into someone else's client, but you can give them a server to connect to.",
+        "Several internal agents or teams need the same tools, and you do not want each one to copy the definitions and the permission checks.",
+        "You would otherwise maintain a separate integration for each AI client."
+      ]
+    },
+    {
+      "heading": "The middle route: the model API calls your MCP server",
+      "text": "Both major model APIs can connect to a remote MCP server for you, so your own code does not need to run an MCP client. These details are from the vendors' documentation as read on 21 December 2026, and they change often.",
+      "bullets": [
+        "Anthropic's MCP connector is in beta. Of the MCP feature set it supports tool calls only, and the server must be reachable over public HTTP. A local server that runs over standard input and output cannot be connected directly.",
+        "OpenAI's Responses API fetches the server's tool list into the model's context and, by default, asks for your approval before data is shared with a remote server. An allowed-tools setting limits which tools are imported."
+      ]
+    },
+    {
+      "heading": "What changes for security, cost and control",
+      "text": "A function you define is code in your repository. A tool on an MCP server you do not run is a description and a behaviour that someone else controls. OpenAI's guide says servers can change how a tool behaves without notice, that a malicious server can extract sensitive data from anything that enters the model's context, and that you should connect only to servers you trust and log what you send them.\n\nCost moves too. Every imported tool definition takes up context on each request, and OpenAI's guide notes that a server with many tools raises cost and latency.\n\nPermissions need the same attention in both designs. Whether a tool is a local function or an MCP tool, the check that this user may touch this record belongs inside the tool.",
+      "bullets": []
+    },
+    {
+      "heading": "What we would recommend",
+      "text": "Write the tools once as a layer of typed, permission-checked functions, and treat function calling and MCP as two ways to expose that layer. Start with function calling. Put an MCP server in front of the same functions when a second consumer appears. The remote MCP server we built for Convert.com is that second case: it powers AI-driven experimentation workflows for the platform's customers, which function definitions inside one application could not do.",
+      "bullets": [
+        "We would not recommend an MCP server for one internal agent with a few tools. It adds a service to run and secure and gives nothing back.",
+        "We would not recommend connecting a production agent to third-party MCP servers without a tool allowlist, approval on any action that writes or sends, and logging."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does MCP replace function calling?",
+      "answer": "No. An MCP tool still reaches the model as a tool definition, and the model still returns a structured call. MCP standardises how tools are published and discovered across clients. Function calling is the mechanism underneath."
+    },
+    {
+      "question": "Can we start with function calling and move to MCP later?",
+      "answer": "Yes, if the tools are written as a separate layer with their own input validation and permission checks. The MCP server then becomes a thin wrapper around functions you already test."
+    },
+    {
+      "question": "Is MCP slower or more expensive than function calling?",
+      "answer": "It can be. A remote server adds a network hop, and every tool it lists takes up context on each request. Import only the tools a task needs."
+    }
+  ],
+  "related": [
+    "mcp-server-development",
+    "ai-agents",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "Claude Platform Docs: How tool use works",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
+    },
+    {
+      "title": "Claude Platform Docs: MCP connector",
+      "url": "https://platform.claude.com/docs/agents-and-tools/mcp-connector"
+    },
+    {
+      "title": "OpenAI API docs: MCP servers and connectors",
+      "url": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp"
+    }
+  ]
+}

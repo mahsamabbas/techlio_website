@@ -1,0 +1,104 @@
+{
+  "slug": "does-your-chatbot-have-to-say-it-is-an-ai-eu-ai-act-article-50",
+  "title": "Does your chatbot have to say it is an AI? What Article 50 of the EU AI Act requires",
+  "metaTitle": "Must a Chatbot Say It Is an AI? EU AI Act Art. 50",
+  "description": "Since 2 August 2026 the EU AI Act requires chatbots and voice agents to tell people they are talking to an AI. What the notice must say and how to build it.",
+  "category": "Explainer",
+  "date": "2026-12-21",
+  "updated": "2026-12-21",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Yes, if people in the EU use it. Since 2 August 2026, Article 50 of the EU AI Act requires AI systems that interact directly with people to be designed so that users are told they are dealing with an AI, at the latest at the first interaction. There is an exception where this is obvious, but the Commission's guidelines read it narrowly, and a customer-facing helpdesk chatbot does not qualify.",
+  "sections": [
+    {
+      "heading": "What the rule is and who carries it",
+      "text": "The European Commission puts the duty on providers: they must design AI systems so that individuals are explicitly informed whenever they interact with an AI system directly. The Commission published guidelines on Article 50 on 20 July 2026. Law firm summaries note that the guidelines are not binding, but they are the best available view of how regulators will read the rule.\n\nAccording to those summaries, the rule covers an AI system meant for two-way, direct interaction with natural persons. Simple rule-based auto-replies are outside it, and so are recommender systems, because there is no conversation.\n\nIf you build a chatbot on a vendor's model and ship it under your own name, our reading is that you are the provider of that system, so the design duty is yours. If you buy a finished chatbot product, the duty sits with its vendor, but do not configure the notice away. Which role applies is a question for counsel. This is not legal advice.",
+      "bullets": []
+    },
+    {
+      "heading": "What counts as telling the user",
+      "text": "The notice has to arrive no later than the first interaction, and it has to be clear, distinguishable and accessible. It can be text, audio or visual, as long as it is specific and appears at the point of interaction.",
+      "bullets": [
+        "Not enough, according to the guidelines as summarised by DLA Piper: a line buried in terms and conditions, a machine-readable mark with nothing visible, a vague reference to an \"assistant\", or a generic site banner saying that services on the website use AI.",
+        "If a person asks whether they are talking to a machine, the system must answer honestly.",
+        "Higher-risk settings, such as AI companions or systems giving financial, legal or health guidance, may need reminders during the conversation."
+      ]
+    },
+    {
+      "heading": "The \"obvious\" exception is narrow",
+      "text": "The duty does not apply where it is obvious that the user is dealing with an AI. The guidelines set a high bar: almost no doubt should be left.",
+      "bullets": [
+        "May qualify: a coding assistant used by professional developers, or an internal assistant for trained staff.",
+        "Does not qualify: a consumer helpdesk chatbot, a lifelike robotic pet, or an immersive avatar that children, older people or people with disabilities might not recognise as an AI."
+      ]
+    },
+    {
+      "heading": "Voice agents and agents that act for someone",
+      "text": "The notice can be spoken, which is how a phone agent would give it. For AI agents, the guidelines go a step further: an agent that interacts with people should disclose that it is an AI and whom it is acting for. That matters for outbound use, such as an agent that calls or emails a supplier on your behalf.",
+      "bullets": []
+    },
+    {
+      "heading": "What is separate from the chat notice",
+      "text": "Article 50 contains other duties that are easy to confuse with this one.",
+      "bullets": [
+        "Providers of generative systems must mark output as AI-generated in a machine-readable way. Systems already on the market before 2 August 2026 had until 2 December 2026 to meet this, so that transition has ended.",
+        "Deployers must disclose deepfakes, AI-generated text on matters of public interest that had no human editorial review, and the use of emotion recognition or biometric categorisation.",
+        "A voluntary code of practice, published on 10 June 2026, covers marking and labelling of generated content. It does not cover the chat notice.",
+        "Law firm summaries put the fines for breaching the transparency duties at up to EUR 15 million or 3% of worldwide annual turnover, with lower amounts for small and medium-sized companies."
+      ]
+    },
+    {
+      "heading": "How we would build it",
+      "text": "Designed in, this is a small piece of work.",
+      "bullets": [
+        "Put the notice inside the chat itself, in the first message or the widget header. A footer link is not the point of interaction.",
+        "For voice, say it in the greeting, before the caller is asked for anything.",
+        "Make the honest answer a tested behaviour. Add \"are you a human?\" and its variants to the eval set, and fail the release if the agent claims to be a person.",
+        "Give outbound agents an opening line and an email signature that say they are an AI and name the company they act for.",
+        "Apply it to every user, not only those in the EU.",
+        "We would not recommend giving a bot a human name and photo with no label. It is the pattern the rule exists to stop."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does this apply to a company outside the EU?",
+      "answer": "Yes, if the system is used in the EU. Summaries of the guidelines say providers are covered when their system's output is used in the EU."
+    },
+    {
+      "question": "Is a sentence in our terms of service or privacy policy enough?",
+      "answer": "No. The guidelines say the notice must be specific and given at the point of interaction, and they name buried terms and generic site-wide banners as insufficient."
+    },
+    {
+      "question": "Does an internal assistant for staff need the notice?",
+      "answer": "Possibly not. The guidelines give an internal assistant for trained staff as an example where the AI nature may be obvious. We would add a label anyway."
+    }
+  ],
+  "related": [
+    "cybersecurity",
+    "ai-agents",
+    "ai-consulting"
+  ],
+  "sources": [
+    {
+      "title": "European Commission: Guidelines on transparency obligations for AI systems (Article 50)",
+      "url": "https://digital-strategy.ec.europa.eu/policies/guidelines-transparency-ai-generated-content"
+    },
+    {
+      "title": "European Commission press release IP/26/1653, 20 July 2026",
+      "url": "https://europa.eu/newsroom/ecpc-failover/pdf/ip-26-1653_en.pdf"
+    },
+    {
+      "title": "European Commission: Code of practice on transparency of AI-generated content (FAQ)",
+      "url": "https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content"
+    },
+    {
+      "title": "DLA Piper: The EU's new guidelines on AI transparency",
+      "url": "https://www.dlapiper.com/en-es/insights/publications/2026/08/the-eus-new-guidelines-on-ai-transparency"
+    },
+    {
+      "title": "Addleshaw Goddard: EU AI Act guidelines on transparency obligations",
+      "url": "https://www.addleshawgoddard.com/en/insights/insights-briefings/2026/technology/eu-ai-act-guidelines-on-transparency-obligations/"
+    }
+  ]
+}
