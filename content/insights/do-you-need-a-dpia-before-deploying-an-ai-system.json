@@ -1,0 +1,87 @@
+{
+  "slug": "do-you-need-a-dpia-before-deploying-an-ai-system",
+  "title": "Do you need a DPIA before deploying an AI system?",
+  "metaTitle": "Do You Need a DPIA Before Deploying AI?",
+  "description": "When GDPR and UK GDPR require a data protection impact assessment for an AI system, who has to write it, what it must contain and what your engineering team should supply.",
+  "category": "Explainer",
+  "date": "2026-12-22",
+  "updated": "2026-12-22",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "If the AI system processes personal data of people in the EU or UK, probably yes. GDPR requires a data protection impact assessment before any processing likely to result in a high risk to individuals, and the UK regulator says that in the vast majority of cases AI use falls into that category. The duty sits with the company deploying the system, not the vendor, and the assessment has to be done before go-live.",
+  "sections": [
+    {
+      "heading": "What the law requires",
+      "text": "Article 35 of the GDPR says a controller must carry out a data protection impact assessment (DPIA) before processing that is likely to result in a high risk to people's rights and freedoms, and it singles out new technologies. The UK GDPR carries the same article.\n\nIt names three cases where a DPIA is always required:",
+      "bullets": [
+        "Systematic and extensive evaluation of people based on automated processing, including profiling, where the results feed decisions with legal or similarly significant effects.",
+        "Large-scale processing of special category data, such as health data, or of criminal conviction data.",
+        "Large-scale systematic monitoring of publicly accessible areas."
+      ]
+    },
+    {
+      "heading": "Where AI systems usually land",
+      "text": "Most business AI systems are outside those three cases, so the question is whether the processing is otherwise likely to be high risk. National regulators publish their own lists, so check each country you operate in.\n\nThe UK Information Commissioner's Office (ICO) list includes innovative technology, with AI as an example, when it is combined with another risk factor from the European guidelines. Those guidelines set out nine factors, among them evaluation or scoring, automated decisions with significant effects, sensitive data, large scale and data about vulnerable people. The ICO's rule of thumb is that two factors together usually mean a DPIA is needed, though it is not a strict rule.\n\nAn AI system often meets two without trying: a support assistant reading customer accounts at scale already does. The ICO's AI guidance says that \"in the vast majority of cases\" AI use will involve processing likely to be high risk.\n\nA DPIA is about personal data, so a system that only handles source code or machine telemetry with no link to individuals is outside it. If personal data is involved but you conclude the risk is not high, the ICO says to document how you reached that conclusion. Where there is doubt, it recommends doing the DPIA.",
+      "bullets": []
+    },
+    {
+      "heading": "Who writes it and what goes in",
+      "text": "The controller carries it out. That is the organisation that decides why and how the personal data is used, normally the company deploying the AI system. A model provider or development agency acting on your instructions is usually a processor, although the ICO notes that roles depend on who actually makes the decisions, not on the contract label. If you have a data protection officer, you must seek their advice.\n\nArticle 35 sets the minimum contents:",
+      "bullets": [
+        "A systematic description of the processing and its purposes.",
+        "An assessment of whether the processing is necessary and proportionate to those purposes.",
+        "An assessment of the risks to the people whose data is processed.",
+        "The measures planned to address those risks, including safeguards and security measures."
+      ]
+    },
+    {
+      "heading": "What your engineering team should supply",
+      "text": "For AI, the ICO expects more than a generic form: the data flows, the stages where AI or automated decisions affect people, whether a person can overturn a decision, and error margins that could affect fairness. It also asks why a less intrusive approach would not work.\n\nMost of that is engineering information, so we treat the DPIA inputs as a build deliverable:",
+      "bullets": [
+        "A data flow diagram showing which personal data goes where, including every model provider that receives it.",
+        "What is stored, for how long, and what is redacted before it reaches the model.",
+        "Eval results: measured accuracy and known failure cases.",
+        "Where a person reviews or approves the output, and what the system may not do on its own.",
+        "Access controls and logging."
+      ]
+    },
+    {
+      "heading": "Timing, review and what we would not recommend",
+      "text": "The assessment has to be finished before processing starts. The ICO advises starting at the earliest project stage and treating it as a live document. Article 35 requires a review when the risk changes: swapping the model provider, adding a data source or moving from suggestions to automated actions are all reasons to reopen it. If the DPIA shows a high risk you cannot reduce, UK rules require you to consult the ICO before you start.\n\nWe would not recommend writing the DPIA after the build to get a launch signed off. By then the choices that matter, such as which data reaches the model, are expensive to change. We would also not treat a vendor's template as your assessment. This is engineering guidance, not legal advice, so have your DPO or counsel confirm the conclusion.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is a DPIA the same as an EU AI Act assessment?",
+      "answer": "No. A DPIA is a GDPR obligation about personal data. The EU AI Act sets its own, separate obligations. A system can fall under both."
+    },
+    {
+      "question": "Our AI vendor has done a DPIA. Is that enough?",
+      "answer": "Not by itself. The duty sits with the controller, which is usually you. A vendor's assessment is useful input, but yours has to cover your purpose, users and data."
+    },
+    {
+      "question": "Do we need a DPIA for an internal AI tool used only by staff?",
+      "answer": "Possibly. Employee data is personal data. If the tool evaluates staff, monitors behaviour or handles sensitive records, assess it the same way."
+    }
+  ],
+  "related": [
+    "cybersecurity",
+    "ai-consulting",
+    "ai-agents"
+  ],
+  "sources": [
+    {
+      "title": "Regulation (EU) 2016/679 (GDPR), Article 35: Data protection impact assessment",
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/35/adopted"
+    },
+    {
+      "title": "ICO: When do we need to do a DPIA?",
+      "url": "https://ico.org.uk/for-organisations/guide-to-the-general-data-protection-regulation-gdpr/data-protection-impact-assessments-dpias/when-do-we-need-to-do-a-dpia/"
+    },
+    {
+      "title": "ICO: What are the accountability and governance implications of AI?",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/"
+    }
+  ]
+}

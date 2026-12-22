@@ -1,0 +1,92 @@
+{
+  "slug": "n8n-queue-mode-when-a-self-hosted-instance-needs-workers",
+  "title": "n8n queue mode: when does a self-hosted n8n instance need workers?",
+  "metaTitle": "n8n Queue Mode: When You Need Workers",
+  "description": "What n8n queue mode changes, what it adds to run, the cheaper fix to try first, and the signs that a self-hosted n8n instance has outgrown a single process.",
+  "category": "Guide",
+  "date": "2026-12-22",
+  "updated": "2026-12-22",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Move to queue mode when one n8n process can no longer keep up: webhooks slow down while long workflows run, the editor freezes during busy periods, or a single heavy job delays everything else. Before that, set a concurrency limit on the single instance, which fixes many overload problems with one setting. Queue mode works well, but it turns one container into a main process, Redis, PostgreSQL and at least one worker that somebody has to run.",
+  "sections": [
+    {
+      "heading": "What a single n8n instance does under load",
+      "text": "A default self-hosted n8n install runs in regular mode: one process serves the editor, receives webhooks, fires schedules and runs every workflow. That is enough for most small businesses.\n\nThe weak point is bursts. n8n's documentation says production executions are not limited by default in regular mode, and that too many at once can overload the process.",
+      "bullets": []
+    },
+    {
+      "heading": "Try a concurrency limit first",
+      "text": "n8n has a setting for this that needs no new infrastructure. The environment variable N8N_CONCURRENCY_PRODUCTION_LIMIT caps how many production executions run at once. Anything over the cap waits and starts in arrival order as slots free up. It is off by default, and it covers executions started by a webhook or trigger node, not manual runs or sub-workflows.\n\nThis does not make n8n faster. It stops a burst from knocking the instance over, which is often the real problem. If workflows then wait too long in line, you need more capacity, and that is what queue mode gives you.",
+      "bullets": []
+    },
+    {
+      "heading": "What queue mode changes",
+      "text": "Queue mode splits the work across several processes. According to n8n's documentation:",
+      "bullets": [
+        "The main instance handles timers and webhook calls. It creates executions but does not run them.",
+        "Redis is the message broker. It holds the queue of pending executions and passes each one to the next free worker.",
+        "Workers run the executions: load the workflow from the database, run it and write the result back.",
+        "The database stores workflows and results. The main instance and every worker must reach both Redis and the database.",
+        "Optional webhook processors only receive webhook requests, so inbound traffic can be scaled separately behind a load balancer."
+      ]
+    },
+    {
+      "heading": "What you take on when you switch",
+      "text": "Capacity now grows by adding workers, and a long job on one worker no longer blocks the editor. The price is more moving parts, each with a rule attached.",
+      "bullets": [
+        "Database: n8n says queue mode with SQLite is not recommended and a distributed setup over SQLite is not supported. Move to PostgreSQL first.",
+        "Encryption key: every worker and webhook processor needs the same N8N_ENCRYPTION_KEY as the main instance, or it cannot read stored credentials.",
+        "Worker concurrency: each worker runs 10 jobs in parallel by default. n8n recommends 5 or higher, because many workers with low concurrency can exhaust the database connection pool.",
+        "Files: binary data stored on the filesystem needs the same shared volume mounted at the same path on the main instance and every worker. External storage such as S3 depends on your licence.",
+        "Monitoring: the in-app view of running workers is an Enterprise feature on self-hosted instances, so most teams watch worker health endpoints with their own tooling."
+      ]
+    },
+    {
+      "heading": "Signs you need it, and signs you do not",
+      "text": "Queue mode is worth it when the load pattern needs it, not because it sounds like the production-grade option.\n\nIt also does not give you a second main instance. Running several main instances for high availability is a separate multi-main setup, which n8n's docs list as self-hosted Enterprise only.",
+      "bullets": [
+        "You need it: webhook responses slow down or time out while other workflows are running.",
+        "You need it: long jobs such as large imports or document processing hold up short, urgent workflows.",
+        "You need it: a concurrency limit is in place and executions still wait longer than the business can accept.",
+        "You do not need it: one badly built workflow is the cause, for example one that loads a whole table into memory. Fix the workflow.",
+        "You do not need it: the server is simply too small. Resize it first.",
+        "You do not need it: nobody will own Redis, PostgreSQL and worker upgrades. n8n Cloud or a managed setup is safer."
+      ]
+    },
+    {
+      "heading": "What we would recommend",
+      "text": "Go in order. Find out why the instance is struggling: check execution times, memory and which workflows are running when it slows. Set a production concurrency limit. Give the server more memory if it is clearly short. Move to queue mode when work still queues after that.\n\nWhen we set it up, we move to PostgreSQL first as its own change, then start with one or two workers at the default concurrency and add alerting on worker health. We would not recommend queue mode as the starting point for a business running a handful of workflows. It adds operating work and solves a problem that business does not have yet.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does queue mode make individual workflows run faster?",
+      "answer": "No. A single workflow runs at about the same speed. Queue mode lets more workflows run at the same time and keeps the editor and webhooks responsive while they do."
+    },
+    {
+      "question": "Can I use queue mode with SQLite?",
+      "answer": "n8n's documentation says queue mode with SQLite is not recommended and that a distributed setup over SQLite is not supported. Move to PostgreSQL first."
+    },
+    {
+      "question": "How many workers should I start with?",
+      "answer": "Start with one or two at the default concurrency and measure. n8n recommends keeping worker concurrency at 5 or higher."
+    }
+  ],
+  "related": [
+    "n8n-ai-automation",
+    "ai-workflow-automation",
+    "cloud-devops"
+  ],
+  "sources": [
+    {
+      "title": "n8n Docs: Enable queue mode",
+      "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/scaling/enable-queue-mode"
+    },
+    {
+      "title": "n8n Docs: Control concurrency",
+      "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/scaling/control-concurrency"
+    }
+  ]
+}
