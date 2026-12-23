@@ -1,0 +1,93 @@
+{
+  "slug": "rag-vs-long-context-window-when-to-put-documents-in-the-prompt",
+  "title": "RAG or a long context window: when can you just put the documents in the prompt?",
+  "metaTitle": "RAG vs Long Context Window: Which to Use",
+  "description": "Models now accept around a million tokens, so small knowledge bases no longer need retrieval. How to tell when a long prompt is enough and when RAG is still the right design.",
+  "category": "Comparison",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "If your whole knowledge base fits comfortably in the model's context window and everyone who asks may see all of it, put it in the prompt, turn on prompt caching and skip retrieval. Build RAG when the content is larger than the window, changes often, has per-user access rules, or is queried so often that paying for the full prompt on every question costs too much. Most company knowledge systems land in the second group. Many internal tools and pilots sit in the first.",
+  "sections": [
+    {
+      "heading": "What changed: the window got big",
+      "text": "RAG became the default partly because early models could read only a few thousand tokens at a time. That limit has moved. Google's documentation says many Gemini models accept 1 million tokens or more, and Anthropic's says most Claude models have a 1 million token window.\n\nAnthropic's own guidance is direct: if a knowledge base is under about 200,000 tokens, which it puts at roughly 500 pages of material, you can include all of it in the prompt and need no retrieval. So the first design question is not which vector database to use. It is how big the content is.",
+      "bullets": []
+    },
+    {
+      "heading": "When the long prompt is enough",
+      "text": "This is the cheaper system to build and the easier one to debug, because there is no index to keep in sync and no retrieval step to get wrong. Prompt caching makes it practical: the provider stores the processed prompt, so repeat questions do not pay full price for the same documents. Anthropic reports that caching can cut latency by more than half and cost by up to 90%. Check each vendor's current pricing page for how cached tokens are billed and how long a cache lives.\n\nIt fits when:",
+      "bullets": [
+        "The content is small and stable: a product manual, a policy handbook, one set of contracts.",
+        "Everyone who can ask a question is allowed to read everything in it.",
+        "Questions need the whole document, such as summaries, comparisons across sections or finding contradictions. Retrieval that returns a handful of passages is weak at these.",
+        "Volume is low or moderate, so build time matters more than cost per question."
+      ]
+    },
+    {
+      "heading": "Where a long prompt breaks down",
+      "text": "A larger window is not the same as reliable reading. Anthropic's documentation says \"More context isn't automatically better\" and that accuracy and recall fall as the token count grows. A 2025 Chroma study tested 18 models and found performance degraded as inputs got longer, even on simple tasks. Answers from a focused prompt of a few hundred tokens were clearly better than answers to the same questions asked over a prompt of more than 100,000 tokens. Google's documentation makes a related point: its models find a single fact in a long prompt well, but accuracy drops when the answer depends on several separate pieces of information.\n\nThe practical limits:",
+      "bullets": [
+        "Size. Once the content outgrows the window there is no choice. For Ordaōs we built retrieval over 250,000 research and program documents, a corpus far beyond any context window.",
+        "Cost per question. Without a cache hit, you pay for every input token on every request.",
+        "Latency. Longer inputs generally take longer before the first word of the answer appears.",
+        "Access control. A prompt that holds everything cannot respect who may see what. Retrieval can filter by user before the model reads anything.",
+        "Freshness. Content that changes hourly invalidates a cached prompt each time. An index can update one document.",
+        "Citations and audit. Retrieval records which passages produced an answer, which makes checking and tracing simpler."
+      ]
+    },
+    {
+      "heading": "How to decide",
+      "text": "Count tokens before designing anything; the major providers offer a way to do it. Then answer the four questions below.\n\nIf the answers are yes, yes, rarely and modest, start with the long prompt. Otherwise plan retrieval. Where the choice is close, build a set of real questions with known good answers and run both designs against it. The score decides, not the architecture diagram.",
+      "bullets": [
+        "Does the content fit well inside the window, leaving room for the question, the conversation and the answer?",
+        "May every user see all of it?",
+        "How often does it change?",
+        "How many questions arrive per day, and what does the full prompt cost at that volume with and without caching?"
+      ]
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "We would not build a retrieval pipeline for a 60-page handbook. It adds moving parts, and letting the model read the whole document often gives better answers. We also would not treat a million-token window as a reason to skip retrieval for a growing document estate with access rules.\n\nThe two are not exclusive. A sound production design can retrieve a generous set of whole documents or long sections and give the model room to read them, instead of ten short fragments. Bigger windows make retrieval more forgiving. They do not remove the need to choose what the model reads.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does a 1 million token context window make RAG obsolete?",
+      "answer": "No. It removes the need for retrieval on small, stable content with a single audience. Larger or permissioned content, high query volume and fast-changing data still call for retrieval, and published tests show accuracy falling as prompts get longer."
+    },
+    {
+      "question": "How many pages fit in a context window?",
+      "answer": "Anthropic equates 200,000 tokens with about 500 pages of material. Real counts vary with language, formatting and tables, so measure your own documents with the provider's token counter instead of estimating from page counts."
+    },
+    {
+      "question": "Can we start with a long prompt and move to RAG later?",
+      "answer": "Yes, and it is often the sensible order. Keep the question set you tested the first version with. It becomes the test a retrieval system must pass before it replaces the long prompt."
+    }
+  ],
+  "related": [
+    "rag-development",
+    "ai-agents",
+    "llmops"
+  ],
+  "sources": [
+    {
+      "title": "Anthropic: Introducing Contextual Retrieval",
+      "url": "https://www.anthropic.com/news/contextual-retrieval"
+    },
+    {
+      "title": "Claude Platform Docs: Context windows",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+      "title": "Google AI for Developers: Long context (Gemini API)",
+      "url": "https://ai.google.dev/gemini-api/docs/long-context"
+    },
+    {
+      "title": "Chroma Research: Context Rot: How Increasing Input Tokens Impacts LLM Performance",
+      "url": "https://www.trychroma.com/research/context-rot"
+    }
+  ]
+}

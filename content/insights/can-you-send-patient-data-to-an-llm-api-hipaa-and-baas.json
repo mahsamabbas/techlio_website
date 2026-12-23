@@ -1,0 +1,99 @@
+{
+  "slug": "can-you-send-patient-data-to-an-llm-api-hipaa-and-baas",
+  "title": "Can you send patient data to an LLM API? HIPAA, BAAs and what to check first",
+  "metaTitle": "Patient Data and LLM APIs: HIPAA and BAAs",
+  "description": "When a US healthcare company or its software vendor may send protected health information to an LLM API, what a business associate agreement covers, and what it leaves to you.",
+  "category": "Explainer",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Yes, but only under a signed business associate agreement (BAA) with the model provider, on the products and features that agreement covers, and with your own HIPAA safeguards still in place. Without a BAA, the options are to send only data de-identified to the HIPAA standard or to keep protected health information out of the prompt. This is an engineering overview, not legal advice. Your compliance lead or counsel makes the final call.",
+  "sections": [
+    {
+      "heading": "Who this applies to",
+      "text": "HIPAA applies to covered entities (health plans, clearinghouses and healthcare providers that handle transactions such as claims electronically) and to business associates, the companies that handle protected health information (PHI) on their behalf. If you build software for a clinic, insurer or hospital and that software touches PHI, you are very likely a business associate.\n\nHHS says a business associate must have its own agreement with any subcontractor before passing PHI to it, and that the subcontractor becomes a business associate too. An LLM provider that receives prompts containing PHI is in that position. The chain runs from the provider or plan, to you, to the model vendor, and each link needs a contract.",
+      "bullets": []
+    },
+    {
+      "heading": "What the rules say about using a vendor without a BAA",
+      "text": "HHS guidance on cloud computing says a covered entity or business associate may use a cloud service to store or process electronic PHI only with a BAA in place, and that doing so without one is a violation of the HIPAA Rules. That guidance was written for cloud services in general, but model vendors apply the same reading: OpenAI's help page says an organization must sign a BAA before sending PHI to its API.",
+      "bullets": [
+        "The exception for conduits covers transmission-only services, not ones that store or process data. A model API that reads a prompt is hard to describe as transmission only.",
+        "A no-retention or no-training setting is a useful control. It is not a BAA.",
+        "HHS says the rules do not bar storing electronic PHI outside the United States when a BAA is in place, but the risks of the location belong in your security risk analysis."
+      ]
+    },
+    {
+      "heading": "What a vendor BAA covers, and what it leaves out",
+      "text": "Vendor BAAs are narrower than most teams expect. The details below are from the vendors' pages as we read them for this article. They change, so check the current page before you design around them.\n\nThe feature list matters most. A covered chat endpoint does not make an uncovered batch, file or tool feature acceptable for PHI. And OpenAI states plainly that accepting a BAA does not by itself make your application HIPAA compliant.",
+      "bullets": [
+        "OpenAI: an organization admin can accept a standard BAA for the API in the platform settings. An enterprise contract is not required, though self-serve acceptance depends on an established history of API use. The API route does not cover ChatGPT plans, and the page says ChatGPT Business has no BAA.",
+        "Anthropic: offers a BAA for its own API, for Enterprise plans once the HIPAA setting is enabled, and for Claude in Microsoft Foundry. Its page lists features outside the BAA, including the Batch and Files APIs and third-party connectors.",
+        "AWS: requires its own business associate agreement before any use involving PHI and publishes a list of HIPAA eligible services. Confirm the model service you plan to use is on it."
+      ]
+    },
+    {
+      "heading": "De-identification: the route without a BAA",
+      "text": "Data de-identified to the HIPAA standard is no longer PHI, and HHS says a cloud provider that receives only such data is not a business associate. There are two accepted methods. Safe Harbor removes 18 listed types of identifier and requires that you have no actual knowledge the remaining data could identify someone. Expert Determination has a qualified expert document that the risk of re-identification is very small.\n\nThe catch is free text. HHS makes no distinction between structured fields and narrative, so an identifier inside a clinical note has to go too. Automated redaction misses names, unusual details and contextual clues. We would not rely on a redaction step alone to take clinical notes outside a BAA. Use redaction as an extra layer inside a covered setup, or get an expert determination for the specific pipeline.",
+      "bullets": []
+    },
+    {
+      "heading": "What to check before the first prompt",
+      "text": "In these systems the model call is rarely the weakest point. The copies around it are: logs, traces, test data and tickets.",
+      "bullets": [
+        "A signed BAA with every vendor that sees PHI: model provider, cloud host, logging and tracing tools, vector database and any gateway in between.",
+        "The exact endpoints and features in scope, compared line by line with what your design uses.",
+        "Where prompts and outputs end up: application logs, traces, eval datasets, error reports and support tickets. OpenAI's page warns against putting PHI in support requests.",
+        "Data sent per request. Send the fields the task needs, not the whole chart.",
+        "Access control, audit logs and a risk analysis that includes the AI components.",
+        "Your own agreement with the customer, which has to permit this use of their data."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is ChatGPT HIPAA compliant?",
+      "answer": "No product is compliant on its own. It depends on the agreement in place and how the product is used. OpenAI's help page says ChatGPT Business has no BAA and that BAAs for ChatGPT Enterprise or Edu are arranged through its sales team. Staff pasting patient details into a consumer chat app is the case to prevent."
+    },
+    {
+      "question": "Does a BAA make our AI feature HIPAA compliant?",
+      "answer": "No. It is the contract HIPAA requires before that vendor may handle PHI for you. Your access controls, logging, risk analysis, breach procedures and agreements with your own customers remain your responsibility."
+    },
+    {
+      "question": "Does HIPAA require patient data to stay in the United States?",
+      "answer": "HHS guidance says the rules do not prohibit storing electronic PHI outside the US when a BAA is in place, but the risks of the location must be covered in your security risk analysis. Customer contracts may be stricter, so check them."
+    }
+  ],
+  "related": [
+    "cybersecurity",
+    "ai-agents",
+    "ai-consulting"
+  ],
+  "sources": [
+    {
+      "title": "HHS: Guidance on HIPAA and Cloud Computing",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html"
+    },
+    {
+      "title": "HHS: Business Associates",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html"
+    },
+    {
+      "title": "HHS: Guidance Regarding Methods for De-identification of Protected Health Information",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html"
+    },
+    {
+      "title": "OpenAI Help Center: Getting a Business Associate Agreement for the OpenAI API",
+      "url": "https://help.openai.com/en/articles/8660679-getting-a-business-associate-agreement-for-the-openai-api"
+    },
+    {
+      "title": "Anthropic Privacy Center: Business Associate Agreements (BAA) for Commercial Customers",
+      "url": "https://privacy.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers"
+    },
+    {
+      "title": "AWS: HIPAA Eligible Services Reference",
+      "url": "https://aws.amazon.com/compliance/hipaa-eligible-services-reference/"
+    }
+  ]
+}
