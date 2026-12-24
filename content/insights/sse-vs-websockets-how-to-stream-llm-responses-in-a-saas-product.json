@@ -1,0 +1,99 @@
+{
+  "slug": "sse-vs-websockets-how-to-stream-llm-responses-in-a-saas-product",
+  "title": "SSE vs WebSockets: how should a SaaS product stream LLM responses?",
+  "metaTitle": "SSE vs WebSockets for Streaming LLM Responses",
+  "description": "Server-sent events are the right default for streaming text from an LLM into a SaaS product. WebSockets earn their place for voice, live collaboration and server-pushed updates.",
+  "category": "Comparison",
+  "date": "2026-12-24",
+  "updated": "2026-12-24",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "For a chat or assistant feature that streams text, use server-sent events (SSE). It is what the main LLM APIs already send, it runs over ordinary HTTP, and it fits the shape of the job: one request up, a stream of tokens down. Choose WebSockets when the client also has to send data continuously while the model is responding, as in voice or shared editing sessions.",
+  "sections": [
+    {
+      "heading": "What each one is",
+      "text": "Server-sent events are a one-way stream over a normal HTTP response. The server replies with the content type text/event-stream and keeps writing small text events until it is done. MDN describes the connection as server to client only.\n\nA WebSocket starts as an HTTP request and then upgrades to a persistent connection where both sides can send messages at any time.\n\nStreaming a model's answer is a one-way job. The user sends a prompt once, then reads. That is why SSE fits.",
+      "bullets": []
+    },
+    {
+      "heading": "Why SSE is the default for text",
+      "text": "The model providers have already made this choice. Anthropic's documentation says that setting stream to true returns the response incrementally as server-sent events. OpenAI's streaming guide describes HTTP streaming over SSE for its Responses endpoint and treats WebSocket mode as a separate transport. Your backend consumes SSE either way, so passing a similar stream to the browser is the shortest path.",
+      "bullets": [
+        "It is plain HTTP. Your existing authentication, load balancer, rate limiting and logging apply without a second code path.",
+        "Each answer is one request with a start and an end, which makes it easy to attach to a user, a tenant and a cost record.",
+        "Servers stay stateless, so scaling and deploys work as they do for the rest of your API."
+      ]
+    },
+    {
+      "heading": "Where SSE goes wrong in production",
+      "text": "Most SSE problems are operational, and they are predictable.",
+      "bullets": [
+        "Buffering. A proxy, CDN or compression layer that collects the response before forwarding it turns a stream into one long wait. Test through the real production path.",
+        "Idle timeouts. If the model pauses to call a tool, an intermediary may close a quiet connection. MDN notes that a server can periodically send a comment line, which the client ignores, to keep the connection alive.",
+        "Connection limits. MDN warns that without HTTP/2, browsers allow 6 open SSE connections per browser and domain, shared across tabs. Over HTTP/2 the limit is the number of simultaneous streams negotiated, 100 by default. Serve streams over HTTP/2.",
+        "Errors after the stream starts. Anthropic notes that errors can arrive as events inside the stream. OpenAI says to treat streamed text as provisional until the completion event arrives. Your interface needs a state for a half-finished answer.",
+        "Sending the prompt. Most products send the prompt as a POST and read the streamed response with fetch, not the browser's EventSource client, so normal authorization headers work."
+      ]
+    },
+    {
+      "heading": "When a WebSocket is the better tool",
+      "text": "Use a WebSocket when traffic has to flow both ways during the same session.",
+      "bullets": [
+        "Voice. Audio goes up while audio comes down, and the user can interrupt. OpenAI's Realtime documentation recommends WebSocket for server-to-server connections and WebRTC for browser and mobile clients.",
+        "Shared sessions, where several people watch or edit the same document or agent run.",
+        "Products that already run a WebSocket layer for notifications or presence, where adding a token stream is simpler than running two mechanisms."
+      ]
+    },
+    {
+      "heading": "What WebSockets cost you",
+      "text": "A persistent connection is state. The server has to know which connections belong to which user, a shared message bus or sticky routing is usually needed beyond one instance, and every deploy drops connections that clients must re-establish. You also own heartbeats, reconnection and token expiry during long sessions.\n\nMDN adds a caution: the standard WebSocket interface has no backpressure, so a client that receives messages faster than it can process them can run out of memory or become unresponsive.\n\nNone of this is hard for an experienced team. It is still more moving parts than a streamed HTTP response, and we would not take it on only to show tokens appearing in a chat window.",
+      "bullets": []
+    },
+    {
+      "heading": "A sensible pattern for most SaaS products",
+      "text": "Stream answers over SSE from your own backend, never from the browser straight to the model provider, so the API key stays on the server and usage is recorded per customer. Save the final answer when the stream completes, so a dropped connection is recovered by reloading the conversation, not by regenerating it. Handle cancel as a separate request that aborts the upstream call.\n\nAdd a WebSocket or WebRTC path only for features that need two-way traffic. Vendor transports change, so check the provider's current streaming documentation before you fix the design.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is SSE slower than a WebSocket for streaming tokens?",
+      "answer": "Not in a way users notice for text. The wait is dominated by the model, not the transport. A proxy that buffers the response is the usual cause of a stream that feels slow."
+    },
+    {
+      "question": "Do we need streaming at all?",
+      "answer": "For anything a person reads as it is written, yes, because it shortens the perceived wait. For background jobs and structured output that code consumes, a normal response is simpler and easier to validate."
+    },
+    {
+      "question": "Can we moderate or validate a streamed answer?",
+      "answer": "Only partly while it streams. OpenAI's guide notes that partial output is harder to moderate. If an answer must pass a check before anyone sees it, generate it fully, check it, then display it."
+    }
+  ],
+  "related": [
+    "product-development",
+    "ai-agents",
+    "llmops"
+  ],
+  "sources": [
+    {
+      "title": "MDN: Using server-sent events",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+    },
+    {
+      "title": "MDN: The WebSocket API (WebSockets)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+    },
+    {
+      "title": "Claude Platform Docs: Streaming messages",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming"
+    },
+    {
+      "title": "OpenAI API docs: Streaming API responses",
+      "url": "https://developers.openai.com/api/docs/guides/streaming-responses"
+    },
+    {
+      "title": "OpenAI API docs: Realtime API with WebSocket",
+      "url": "https://developers.openai.com/api/docs/guides/realtime-websocket"
+    }
+  ]
+}
