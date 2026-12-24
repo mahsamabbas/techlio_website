@@ -1,0 +1,79 @@
+{
+  "slug": "how-to-connect-an-ai-agent-to-a-legacy-system-with-no-api",
+  "title": "How to connect an AI agent to a legacy system that has no API",
+  "metaTitle": "Connect an AI Agent to a Legacy System, No API",
+  "description": "Four ways to give an AI agent access to a legacy system that has no API, in the order we would try them: a read replica, a change stream, a thin service in front, and screen automation as a last resort.",
+  "category": "Guide",
+  "date": "2026-12-24",
+  "updated": "2026-12-24",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Split the problem into reading and writing. For reads, point the agent at a copy of the data, either a read replica or a store fed by a change stream, never at the live database. For writes, put a small service in front of the legacy system that exposes a few named, validated operations and reuses the system's own business logic. Screen automation is the last resort, for systems where you can reach neither the database nor the code.",
+  "sections": [
+    {
+      "heading": "Start with what the agent has to do",
+      "text": "\"Connect the agent to the old system\" hides two different jobs. Most first AI features only read: answer a question about an order, summarise an account history, find similar past cases. Reading is the safe half and can usually ship without touching the legacy code.\n\nWriting is the risky half. In an old system, the rules about what makes a record valid often live in application code, stored procedures and screens, not in the database schema. Anything that writes around those rules can create records the system itself would never have produced.\n\nSo list the specific lookups and actions the agent needs before choosing an option.",
+      "bullets": []
+    },
+    {
+      "heading": "Reads: a replica or a change stream",
+      "text": "If the database supports replication, a read replica is the quickest route. PostgreSQL's documentation, for example, describes hot standby as a server that accepts read-only queries while it follows the primary, and notes that its data is eventually consistent, so it can briefly return older results. A replica keeps agent queries away from production load, but it still exposes the legacy schema with its cryptic column names and status codes. Give the agent a small set of clearly named views or query functions, not the raw tables.\n\nThe second option is change data capture: a process reads the database's own log of changes and copies them into a separate store shaped for the AI feature, such as a clean reporting schema or a search index. It takes longer to set up, but the legacy application does not need to change.",
+      "bullets": [
+        "Choose a replica when the agent needs current rows and simple lookups.",
+        "Choose a change stream when you need search over documents and notes, a cleaner data model, or data from several systems."
+      ]
+    },
+    {
+      "heading": "Writes: a thin service in front",
+      "text": "Do not hand an agent database credentials with write access. Build a small service that offers a handful of operations, such as add a note to an account, create a draft order or update a delivery date, and nothing else.\n\nArchitects call this an anti-corruption layer. Microsoft's Azure Architecture Center describes it as a facade or adapter between systems that do not share the same semantics, translating requests so neither side has to adopt the other's design. The model sees clear, typed operations, and the service turns them into whatever the legacy system expects.\n\nWhere possible the service should call the legacy system's own code paths, such as an existing stored procedure or a queue it already reads, so the original validation still runs. Microsoft's guidance lists the costs too: the layer adds latency, it is one more component to run and monitor, and it can become a single point of failure.",
+      "bullets": [
+        "Validate every input in the service. Do not rely on the model to send sensible values.",
+        "Run each call with the permissions of the user the agent is acting for, and log what changed.",
+        "Route anything costly or hard to undo to a person for approval."
+      ]
+    },
+    {
+      "heading": "Screen automation as a last resort",
+      "text": "Some systems are closed: a vendor product with no database access, a terminal application, a desktop client. The only interface is the one a person uses, and the remaining option is to drive it with robotic process automation or a browser script.\n\nIt works, and the rules in the screens still apply, but it is slow and brittle. A changed field label or a new dialog breaks it, sometimes silently. We would use it only for low-volume tasks, wrap it behind the same kind of narrow service so the agent never controls the screen directly, and check after every run that the expected record exists.",
+      "bullets": []
+    },
+    {
+      "heading": "What we would not do",
+      "text": "A few shortcuts look attractive early on and cost more later. The service you build for the agent is also the first seam for modernising the system route by route, so it is worth doing properly.",
+      "bullets": [
+        "Letting the model write SQL against the production database. Even read-only, a heavy query can slow the system the business runs on.",
+        "Writing directly to legacy tables and skipping the application's rules.",
+        "Copying the whole database into a vector store. Structured data such as orders and balances should be queried, not embedded."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can an MCP server solve this?",
+      "answer": "MCP standardises how an AI client discovers and calls tools. It does not create access to the legacy system. You still need the replica, change stream or service described here, which an MCP server can then expose to the agent."
+    },
+    {
+      "question": "How current does the agent's data need to be?",
+      "answer": "It depends on the question. Account history tolerates minutes or hours of delay. Stock levels, balances and anything a customer is about to act on should come from a replica or a live call."
+    },
+    {
+      "question": "Do we have to modernise the system before adding AI?",
+      "answer": "No. A read-only feature on a replica or a change stream can ship while the legacy system stays as it is. Write actions need the thin service first."
+    }
+  ],
+  "related": [
+    "legacy-modernization",
+    "ai-agents",
+    "data-engineering"
+  ],
+  "sources": [
+    {
+      "title": "Microsoft Azure Architecture Center: Anti-corruption Layer pattern",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer"
+    },
+    {
+      "title": "PostgreSQL Documentation: Hot Standby",
+      "url": "https://www.postgresql.org/docs/16/hot-standby.html"
+    }
+  ]
+}
