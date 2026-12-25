@@ -1,0 +1,91 @@
+{
+  "slug": "ai-for-insurance-claims-intake-what-to-automate-and-where-a-person-decides",
+  "title": "AI for insurance claims intake: what to automate and where a person must decide",
+  "metaTitle": "AI for Insurance Claims Intake: What to Automate",
+  "description": "Which parts of claims intake an AI system can safely take over, which decisions should stay with an adjuster, and what US and EU regulators expect you to be able to show.",
+  "category": "Guide",
+  "date": "2026-12-25",
+  "updated": "2026-12-25",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Automate the reading and routing: capturing the first notice of loss, extracting fields from documents, checking the policy, flagging missing items and summarising the file for an adjuster. Keep coverage decisions, denials, settlement amounts and fraud referrals with a person. Regulators already expect insurers to govern AI used in claims, including systems bought from a vendor, so build the audit trail in from the first release.",
+  "sections": [
+    {
+      "heading": "Where AI helps at intake",
+      "text": "Claims intake is mostly unstructured input arriving through several channels: a phone call, an email with photos, a web form, a repair estimate as a PDF. The slow part is a person turning that into a structured claim record, which language models do well as long as rules check the result.",
+      "bullets": [
+        "First notice of loss. Take the report by form, email or chat and turn it into a structured record: who, what, when, where, policy number.",
+        "Document reading. Extract fields from estimates, invoices, police or medical reports and photos, and attach the source page to each field.",
+        "Policy lookup. Fetch the policy from the core system and show the adjuster the relevant terms next to the claim. Let ordinary code, not the model, check dates and limits.",
+        "Completeness. Detect what is missing and ask the claimant for it straight away.",
+        "File summary. Give the adjuster a one-page summary with links back to every source document."
+      ]
+    },
+    {
+      "heading": "What should stay with an adjuster",
+      "text": "We would not let a model make the decisions that affect what a claimant receives. It can prepare the file and propose a next step. A person should own the outcome.",
+      "bullets": [
+        "Coverage determinations and denials.",
+        "Settlement amounts and reserve setting.",
+        "Fraud referrals. A model can raise a flag with its reasons, but a flag is a reason to look, not a finding.",
+        "Straight-through payment, at first. If you add it later, limit it to small, simple claim types with clear rules."
+      ]
+    },
+    {
+      "heading": "What regulators expect: United States",
+      "text": "The National Association of Insurance Commissioners adopted a model bulletin on insurers' use of AI systems on 4 December 2023. It is guidance, not a model law. The NAIC's adoption map, dated 3 December 2026, lists 30 states and jurisdictions that have adopted it, and separately lists states with their own rules or guidance, including California, Colorado and New York.\n\nThe bulletin expects an insurer to keep a written programme for its AI systems, proportionate to the risk, covering governance, risk management and internal controls. Its scope names claim administration and payment and fraud detection alongside underwriting and pricing. It applies whether the system was built in-house or bought. It also says contracts with AI vendors should, where appropriate, give the insurer audit rights and require the vendor to cooperate with regulatory inquiries, and it lists documents a state insurance department may ask for in an examination, such as model inventories, validation results and vendor due diligence.\n\nIn practice, whoever builds the system has to hand over enough documentation for the insurer to answer those requests.",
+      "bullets": []
+    },
+    {
+      "heading": "What regulators expect: European Union",
+      "text": "Annex III of the EU AI Act lists the high-risk uses. For insurance it names AI used for risk assessment and pricing of natural persons in life and health insurance. Claims handling is not named in that entry, but classification depends on what the system does, so confirm it with your legal advisers. The European Commission's timeline, updated for the Digital Omnibus on AI, gives 2 December 2027 as the date the Annex III high-risk rules apply.\n\nData protection law applies regardless of the AI Act class. Claims files hold health, financial and sometimes criminal data, so decide early which fields reach a model and how long anything is kept.",
+      "bullets": []
+    },
+    {
+      "heading": "Build the audit trail first",
+      "text": "Every regulator question above comes down to whether you can show what the system did on a given claim and who approved the outcome. Record the source document for each extracted field, the model and prompt version, the suggestion made, and the person's decision with a timestamp.\n\nThis is the same principle we applied on Fund My Deductible, a three-sided deductible funding platform, where automated agreements and full audit trails are part of the product. It is not a claims system, but it needs the same thing: records that stand up to a later review.\n\nStart with one line of business and one channel, and measure extraction accuracy against a set of real, already-settled claims before any adjuster relies on it. We build to the rules you and your compliance team define. We do not give legal or regulatory advice.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can an AI system approve or deny a claim on its own?",
+      "answer": "Technically yes, but we would not start there and we would not automate denials. Keep a person on any decision that reduces or refuses a payment. If you later automate approval of small, simple claims, do it under written rules with sampling."
+    },
+    {
+      "question": "Does the NAIC bulletin apply if we buy the AI from a vendor?",
+      "answer": "Yes. The bulletin covers AI systems whether the insurer built them or acquired them, and it expects due diligence on third parties and, where appropriate, contract terms for audit rights and cooperation with regulators."
+    },
+    {
+      "question": "Is a claims intake assistant high-risk under the EU AI Act?",
+      "answer": "Not by name. The Annex III insurance entry covers risk assessment and pricing in life and health insurance. A system that only reads and routes claims is outside that wording, but get a legal view on your specific design."
+    }
+  ],
+  "related": [
+    "ai-workflow-automation",
+    "ai-agents",
+    "cybersecurity"
+  ],
+  "sources": [
+    {
+      "title": "NAIC: Members approve model bulletin on use of AI by insurers",
+      "url": "https://content.naic.org/article/naic-members-approve-model-bulletin-use-ai-insurers"
+    },
+    {
+      "title": "NAIC Model Bulletin: Use of Artificial Intelligence Systems by Insurers (adopted 4 December 2023)",
+      "url": "https://content.naic.org/sites/default/files/2023-12-4%252520Model%252520Bulletin_Adopted_0.pdf"
+    },
+    {
+      "title": "NAIC: Implementation of the AI model bulletin, state adoption map",
+      "url": "https://content.naic.org/sites/default/files/legal-adoption-map-ai-model-bulletin.pdf"
+    },
+    {
+      "title": "European Commission AI Act Service Desk: Annex III",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3"
+    },
+    {
+      "title": "European Commission AI Act Service Desk: EU AI Act implementation timeline",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/eu-ai-act-implementation-timeline"
+    }
+  ]
+}

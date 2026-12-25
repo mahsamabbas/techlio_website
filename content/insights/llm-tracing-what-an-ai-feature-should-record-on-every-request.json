@@ -1,0 +1,97 @@
+{
+  "slug": "llm-tracing-what-an-ai-feature-should-record-on-every-request",
+  "title": "LLM tracing: what should an AI feature record on every request?",
+  "metaTitle": "LLM Tracing: What to Record on Every Request",
+  "description": "What to capture in a trace for every LLM call, tool call and agent run, how the OpenTelemetry GenAI conventions name it, and why prompt content should stay off by default.",
+  "category": "Guide",
+  "date": "2026-12-25",
+  "updated": "2026-12-25",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Record one trace per user request, with a span for every model call, retrieval and tool call inside it. Each model span should carry the provider, the model requested and the model that answered, token counts, the finish reason, latency and any error, plus your own feature and tenant labels. Keep prompt and answer text out of traces by default and store it separately, with redaction and a retention limit, only where you need it.",
+  "sections": [
+    {
+      "heading": "Why request logs are not enough",
+      "text": "An ordinary request log tells you an endpoint returned a response in a certain time. An AI feature usually does several things inside that one request: it retrieves documents, calls a model, runs a tool, then calls the model again. When an answer is wrong, slow or expensive, a single log line cannot say which step caused it.\n\nA trace can. It ties every step of one request together as spans under one ID, so you can open a bad answer and see what was retrieved, which model replied and where the time and tokens went.",
+      "bullets": []
+    },
+    {
+      "heading": "What each span should carry",
+      "text": "This is the minimum we would want on a model call. None of it includes the user's text.",
+      "bullets": [
+        "The operation and the provider: a chat call, an embedding call or a tool execution, and who served it.",
+        "The model you asked for and the model that answered. They can differ when a provider routes an alias, which is how answers change without a deployment on your side.",
+        "Input and output token counts, including cached and reasoning tokens where the provider reports them. Cost per feature is built from these.",
+        "The finish reason. A response cut off at the token limit looks like a quality problem until you see this field.",
+        "Duration, and time to first token for streamed responses.",
+        "The error type when a call fails, so timeouts, rate limits and refused requests can be counted separately.",
+        "Your own labels: feature name, tenant or customer ID, prompt version and a conversation ID. The conventions cannot know these, and they are what make a trace searchable by the people who own the feature."
+      ]
+    },
+    {
+      "heading": "Use the OpenTelemetry names, and expect them to change",
+      "text": "OpenTelemetry publishes semantic conventions for generative AI: agreed span and attribute names so that traces from different libraries look the same in any backend. They cover model inference, embeddings, retrieval, tool execution and agent invocation, with attributes such as gen_ai.operation.name, gen_ai.provider.name, gen_ai.request.model, gen_ai.response.model, gen_ai.usage.input_tokens and gen_ai.response.finish_reasons. Agent spans add gen_ai.agent.name and gen_ai.conversation.id.\n\nTwo cautions. First, the conventions are still marked Development, so names can change between versions. Second, in 2026 they moved out of the main OpenTelemetry semantic conventions into their own repository, and the old documentation pages now only point there. Check the repository on the day you instrument, and pin the version of whichever instrumentation library you use.\n\nWe would still follow them over inventing names, because standard names keep you free to change backend later.",
+      "bullets": []
+    },
+    {
+      "heading": "Prompt and answer text: off by default",
+      "text": "The conventions treat message content as opt-in. Input messages, output messages, system instructions, tool arguments and tool results are not recorded unless you switch content capture on, and the specification warns that these fields are likely to contain sensitive and personal data. That default is right, and we would keep it in production.\n\nYou still need some content to debug a wrong answer and to grow an eval set. The specification's own recommendation for production is to upload content to separate storage and leave only a reference on the span. That allows tighter access control, redaction before storage and a retention period you can enforce.",
+      "bullets": [
+        "Capture full content in development and staging, where the data is synthetic or your own.",
+        "In production, store content outside the trace backend, redacted, with a short retention period.",
+        "Sample. Keep content for a small share of traffic plus every request a user flagged or a guardrail blocked.",
+        "Never put content in span names or in labels used for metrics."
+      ]
+    },
+    {
+      "heading": "What we would not do",
+      "text": "These are the shortcuts we would avoid.",
+      "bullets": [
+        "Trace only the model call. Without the retrieval and tool spans you cannot tell a bad answer from a bad search result.",
+        "Rely on the provider's usage dashboard for cost. It shows spend per API key, not per feature or customer.",
+        "Treat traces as quality measurement. A trace shows what happened. Whether the answer was right still needs an eval set and a person reviewing a sample."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do we need a dedicated LLM observability tool?",
+      "answer": "Not to start. If you already run an OpenTelemetry-compatible backend, GenAI spans can go there alongside the rest of your traces. A dedicated tool adds prompt views and eval workflows, which help once you have an eval set."
+    },
+    {
+      "question": "Does tracing slow the feature down?",
+      "answer": "Span export normally happens in the background in batches, so the overhead is small next to a model call that takes seconds. The larger risk is volume and storage cost if you record full prompt content on every request, which is one more reason to sample it."
+    },
+    {
+      "question": "What is the difference between tracing and evals?",
+      "answer": "Tracing records what the system did on a real request. Evals score whether outputs are correct against known cases. You need both: traces find the failing step, and evals tell you whether a fix made answers better."
+    }
+  ],
+  "related": [
+    "llmops",
+    "cloud-devops",
+    "ai-pilot-rescue"
+  ],
+  "sources": [
+    {
+      "title": "OpenTelemetry: Semantic conventions for generative AI spans (moved notice)",
+      "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/"
+    },
+    {
+      "title": "OpenTelemetry GenAI semantic conventions repository",
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai"
+    },
+    {
+      "title": "OpenTelemetry GenAI semantic conventions: client spans and content capture",
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md"
+    },
+    {
+      "title": "OpenTelemetry GenAI semantic conventions: agent and framework spans",
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md"
+    },
+    {
+      "title": "Dash0: OpenTelemetry GenAI semantic conventions explained",
+      "url": "https://www.dash0.com/knowledge/opentelemetry-genai-semantic-conventions-explained"
+    }
+  ]
+}
