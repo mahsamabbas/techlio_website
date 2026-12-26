@@ -1,0 +1,73 @@
+{
+  "slug": "ai-proof-of-concept-vs-pilot-vs-mvp-which-to-commission-first",
+  "title": "Proof of concept, pilot or MVP: which should you commission first for an AI project?",
+  "metaTitle": "AI Proof of Concept vs Pilot vs MVP: Which First?",
+  "description": "A proof of concept, a pilot and an MVP answer three different questions. How to tell which one your AI project needs first, and what each should deliver.",
+  "category": "Comparison",
+  "date": "2026-12-26",
+  "updated": "2026-12-26",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Commission the one that answers your biggest open question. A proof of concept answers whether the AI can do the task on your data. A pilot answers whether it holds up with real users inside real systems. An MVP answers whether people will adopt or pay for it. Most AI projects should start with a short proof of concept that includes an eval set, because feasibility is usually the cheapest risk to remove.",
+  "sections": [
+    {
+      "heading": "Three words, three different questions",
+      "text": "Vendors and buyers use these terms loosely, which is how a company ends up paying for an MVP when it needed a short feasibility test. Define each by the question it answers and by what would make you stop.",
+      "bullets": [
+        "Proof of concept: can the model do this task well enough on our own data? It is built for the project team, not users. The output is evidence: measured quality on real cases, and a view of cost and latency.",
+        "Pilot: does it work in live conditions? A small group of real users, real systems, real permissions, for a fixed period. The output is operating evidence: how often people accept the result, where it fails, what it costs to run.",
+        "MVP: will people adopt it or pay for it? The smallest product that can be released and supported. The output is a product in production, with the monitoring, security and ownership that implies."
+      ]
+    },
+    {
+      "heading": "How to choose where to start",
+      "text": "List what you do not yet know, then pick the stage that removes the largest unknown for the least money.\n\nStart with a proof of concept when nobody has shown the task works on your data. This is the usual case for document extraction, retrieval over company knowledge and agents that act in internal systems.\n\nGo straight to a pilot when feasibility is not in doubt. If the task is a well-understood pattern, or you already have a prototype with measured quality, a second proof of concept only delays the real question, which is integration and adoption.\n\nGo to an MVP when the risk is commercial. A funded startup building an AI product often already knows the model can do the job. What it does not know is whether customers will use it. In that case the proof of concept can be a few days inside the MVP build instead of a separate project.",
+      "bullets": []
+    },
+    {
+      "heading": "What each stage should deliver",
+      "text": "Write the deliverables into the agreement. A stage that ends with a demo and no decision has not done its job.",
+      "bullets": [
+        "Proof of concept: a working prototype on your data, an eval set built from real cases with baseline scores, the known failure types, a running-cost estimate and a written recommendation to build, change course or stop.",
+        "Pilot: integration with the real systems, access controls, logging, a human review path, success measures agreed before it starts, an end date, and a go or no-go decision at that date.",
+        "MVP: production deployment, monitoring and alerting, evals running on every change, security review passed, a named owner and a plan for model upgrades."
+      ]
+    },
+    {
+      "heading": "The mistakes we would steer you away from",
+      "text": "Most wasted spend comes from running the right stage badly or the wrong stage well.",
+      "bullets": [
+        "A proof of concept on clean sample data. It proves nothing about your real data. Insist on real, messy records from the start.",
+        "A proof of concept with no eval set. Without measured quality, the result is an opinion, and the next stage starts from zero.",
+        "A pilot with no end date or exit criteria. It drifts until the budget or the sponsor goes.",
+        "An MVP commissioned before feasibility is known. You pay for production engineering around a model that may not reach the quality bar.",
+        "Throwaway work between stages. Code may be rewritten, but the eval set, data access and architecture decisions should carry forward."
+      ]
+    },
+    {
+      "heading": "How this maps to how we work",
+      "text": "We would not recommend a long discovery phase with no working software at the end. Our 14-Day AI & Architecture Sprint is a fixed-scope proof of concept in the sense above: one use case, a working prototype on your data, an eval set with baseline scores, an architecture decision record and a production build estimate, with a written recommendation to build, change course or stop.\n\nIf you already have a pilot that impressed in the demo and then stalled, a new proof of concept is the wrong purchase. The gap is usually evals, integration with real systems, guardrails and ownership, and that is what a pilot-to-production rescue addresses.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is a prototype the same as a proof of concept?",
+      "answer": "Nearly. A prototype is the thing you build; a proof of concept is the test you run with it. A prototype with no measured result against real cases is a demo, not a proof of concept."
+    },
+    {
+      "question": "Can we skip the pilot and go from proof of concept to production?",
+      "answer": "For low-risk internal tools, sometimes, if you release to a small group first and watch quality and cost. For anything customer-facing, or that touches money or personal data, a limited release with a person reviewing the risky cases is the safer path."
+    },
+    {
+      "question": "Who should own the code and the eval set after a proof of concept?",
+      "answer": "You should. Ask for the source code in your own repository and the eval set and scores as deliverables, so you can continue with the same vendor, another one or your own team."
+    }
+  ],
+  "related": [
+    "ai-architecture-sprint",
+    "ai-consulting",
+    "ai-pilot-rescue"
+  ],
+  "sources": []
+}

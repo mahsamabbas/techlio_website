@@ -1,0 +1,90 @@
+{
+  "slug": "iso-42001-what-it-is-and-when-an-ai-company-needs-certification",
+  "title": "ISO 42001: what is it, and does your AI company need to be certified?",
+  "metaTitle": "ISO 42001: What It Is and Who Needs It",
+  "description": "What ISO/IEC 42001 covers, how certification works, how it relates to the EU AI Act's new EN 18286 standard, and when a company selling AI should pursue it.",
+  "category": "Explainer",
+  "date": "2026-12-26",
+  "updated": "2026-12-26",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "ISO/IEC 42001 is the international standard for an AI management system: the policies, roles and processes an organisation uses to develop, provide or use AI responsibly. Nobody is legally required to hold it. It is worth pursuing when enterprise or public-sector buyers ask for it in procurement, and it is not a substitute for EU AI Act compliance, which now has its own harmonised standard for quality management.",
+  "sections": [
+    {
+      "heading": "What ISO 42001 actually is",
+      "text": "ISO/IEC 42001 was published in December 2023. According to ISO, it sets requirements for establishing, implementing, maintaining and continually improving an AI management system, and it applies to any organisation that develops, provides or uses AI products or services, in any sector.\n\nThe important words are management system. Like ISO/IEC 27001 for information security, it certifies how an organisation runs something, not the thing itself. It follows the same plan, do, check, act cycle, and ISO sells the two as a bundle.\n\nIt does not certify that a model is accurate, fair or safe. A company can hold the certificate and still ship a weak AI feature. What the certificate says is that the company has a defined, audited way of deciding what AI it builds or uses, assessing the risks and keeping records.",
+      "bullets": []
+    },
+    {
+      "heading": "What working to it involves",
+      "text": "The full requirements are in the paid standard, so read the text before you plan. ISO's own summary stresses managing risks and opportunities, transparency, reliability, traceability and governance that supports legal compliance. In engineering terms, that usually turns into work like this:",
+      "bullets": [
+        "An inventory of every AI system you build or use, with an owner for each.",
+        "A written AI policy and named roles, including who can approve a new AI use.",
+        "A risk assessment for each system, with the decisions and their reasons recorded.",
+        "Evidence from the systems themselves: evaluation results, logs of what the AI did, and the points where a person reviews or approves.",
+        "A process for incidents, supplier and model changes, and regular internal review."
+      ]
+    },
+    {
+      "heading": "How certification works",
+      "text": "You implement the management system, then an independent certification body audits it. Certification is not a one-off: the certificate is kept through recurring audits, so ask the certification body for its cycle before you commit.\n\nCheck that the certification body is accredited for ISO 42001 specifically. In July 2025 ISO published ISO/IEC 42006, which sets the requirements for bodies that audit and certify AI management systems. National accreditation bodies assess certifiers against it. UKAS in the UK, for example, has finished its pilot programme and now accredits certification bodies for ISO 42001 and lists them publicly. A certificate from a body with no accreditation carries much less weight with a buyer's procurement team.\n\nCost and duration depend on how many AI systems are in scope and how much evidence already exists, so get quotes from accredited bodies instead of relying on a typical figure.",
+      "bullets": []
+    },
+    {
+      "heading": "ISO 42001 and the EU AI Act are not the same thing",
+      "text": "This is the point most often misread. ISO 42001 is voluntary and international. The EU AI Act is law, and its route to a presumption of conformity runs through European harmonised standards, not ISO certificates.\n\nOn 14 October 2026 the European Commission published the reference to EN 18286:2026 in the Official Journal. It is the first harmonised standard under the AI Act and covers the quality management system that providers of high-risk AI systems need under Article 17. Using it is voluntary, and the presumption of conformity only reaches the requirements it covers.\n\nEN 18286 shares the high-level management-system structure of ISO 42001 and ISO 9001 and is designed to sit on top of them. But legal commentary on the decision is clear that holding ISO 42001 or ISO 9001 alone does not give the presumption of conformity. The Commission has requested standards in ten areas in total, and the rest are still in development.\n\nFor a provider of a high-risk system in the EU, ISO 42001 is a foundation and not the finish line. This is general information, not legal advice.",
+      "bullets": []
+    },
+    {
+      "heading": "When to pursue it, and when not to",
+      "text": "Treat certification as a sales and governance decision, not a technical one.",
+      "bullets": [
+        "Pursue it when enterprise, financial-services, healthcare or public-sector buyers name it in security questionnaires or tenders, or when you already run ISO 27001 and can extend the same system.",
+        "Wait when you are an early-stage startup with one AI feature and no buyer asking. Do the underlying work (inventory, risk assessment, evals, logs, human review) and certify later. That work is what buyers question you on anyway.",
+        "Do not pursue it to fix a product problem. A certificate will not make an unreliable AI feature reliable."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is ISO 42001 certification mandatory?",
+      "answer": "No. It is a voluntary standard. It becomes a practical requirement only when a customer or tender demands it, in the same way ISO 27001 and SOC 2 did for security."
+    },
+    {
+      "question": "Does ISO 42001 make us compliant with the EU AI Act?",
+      "answer": "No. It helps you build the management system, but the presumption of conformity under the AI Act comes from harmonised European standards such as EN 18286:2026, and only for the requirements each one covers."
+    },
+    {
+      "question": "Can Techlio certify us?",
+      "answer": "No. We are an engineering firm, not a certification body. We build the engineering side that an auditor looks for: the AI inventory, risk classification, documentation, human oversight points, evals and audit trails."
+    }
+  ],
+  "related": [
+    "cybersecurity",
+    "ai-consulting",
+    "llmops"
+  ],
+  "sources": [
+    {
+      "title": "ISO: ISO/IEC 42001:2023 AI management systems",
+      "url": "https://www.iso.org/standard/42001"
+    },
+    {
+      "title": "ISO: ISO/IEC 42006:2025 Requirements for bodies providing audit and certification of AI management systems",
+      "url": "https://www.iso.org/standard/42006"
+    },
+    {
+      "title": "UKAS: Accreditation for AI management systems (ISO/IEC 42001)",
+      "url": "https://www.ukas.com/accreditation/about/developing-new-programmes/development-programmes/aims/"
+    },
+    {
+      "title": "European Commission: Standardisation of the AI Act",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation"
+    },
+    {
+      "title": "Orrick: First Harmonised Technical Standard Published Under the EU AI Act",
+      "url": "https://www.orrick.com/en/Insights/2026/10/First-Harmonised-Technical-Standard-Published-Under-the-EU-AI-Act"
+    }
+  ]
+}
