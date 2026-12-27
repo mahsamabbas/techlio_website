@@ -1,0 +1,86 @@
+{
+  "slug": "graphrag-vs-vector-rag-when-is-a-knowledge-graph-worth-the-cost",
+  "title": "GraphRAG vs vector RAG: when is a knowledge graph worth the cost?",
+  "metaTitle": "GraphRAG vs Vector RAG: When a Graph Is Worth It",
+  "description": "Vector RAG finds passages; GraphRAG answers questions about a whole document collection. What each does, what the graph costs and how to decide.",
+  "category": "Comparison",
+  "date": "2026-12-27",
+  "updated": "2026-12-27",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Vector RAG is the right default. It finds the passages most similar to a question and is cheap to index. GraphRAG earns its cost only when users ask about the collection as a whole, such as themes, patterns or how things connect across many documents, which passage search cannot answer. Building the graph means running a model over every document, so check that you really have those questions before you pay for it.",
+  "sections": [
+    {
+      "heading": "What each one does",
+      "text": "Vector RAG splits documents into chunks, turns each chunk into an embedding, and at question time retrieves the few chunks most similar to the question. The model answers from those chunks.\n\nGraphRAG adds work before any question is asked. In Microsoft's GraphRAG, the best-known implementation, a language model reads the documents and extracts the entities in them and the relationships between them into a graph. The graph is then divided into communities of closely connected entities, from broad themes at the top to narrow topics below, and a model writes a summary of each community.",
+      "bullets": []
+    },
+    {
+      "heading": "The questions vector search cannot answer",
+      "text": "Microsoft Research separates two kinds of question. A local question has an answer that sits in specific passages: who, what, when, where. A global question is about the whole dataset, for example what its main themes are.\n\nVector search handles local questions well. It fails on global ones for a structural reason: it returns the top few chunks that resemble the question, and no single chunk contains the answer. The answer is spread across everything. GraphRAG's global search handles this by working through the community summaries in batches, answering the question against each batch and then combining those partial answers into one. Its local search combines graph facts about a named entity with source text, which helps with questions about how things are connected.",
+      "bullets": [
+        "Passage question: what is the notice period in a named supplier's contract? Vector or hybrid search answers this.",
+        "Whole-collection question: what are the recurring complaints across this year's support tickets? Passage search cannot.",
+        "Connection question: which people, companies and projects in these case files are linked, and how? A graph helps."
+      ]
+    },
+    {
+      "heading": "What the graph costs",
+      "text": "The cost is mostly at indexing time. A model has to read every document to extract entities and relationships, then write the community summaries. The GraphRAG README says plainly that indexing can be expensive and tells readers to start small. It also strongly recommends tuning the extraction prompts to your data.\n\nQueries cost more too. Microsoft's documentation describes global search as resource-intensive. Microsoft Research's November 2024 LazyGraphRAG post says the up-front summarisation cost may be prohibitive for some users, and describes a variant that defers that work, with indexing cost equal to vector RAG and 0.1% of full GraphRAG. Those are Microsoft's own figures.\n\nTwo further costs do not show on an invoice. When documents change, the graph and summaries need updating, not just one chunk. And access control gets harder: a permission filter is simple to apply to a chunk, but a community summary blends many documents, some of which a user may not be allowed to see.",
+      "bullets": []
+    },
+    {
+      "heading": "How to decide",
+      "text": "Treat it as a question about your users, not about the technology.",
+      "bullets": [
+        "Collect real questions and sort them into passage questions and whole-collection questions. If the second pile is small, stay with vector or hybrid search.",
+        "Check whether the connections already exist as structured data. If they are in a database, query the database instead of extracting a graph from prose.",
+        "For a small collection, try answering whole-collection questions from per-document summaries placed in a long prompt before building anything.",
+        "If you still need a graph, pilot on a small subset. Measure the indexing bill and compare against a vector baseline on the same test questions. GraphRAG includes a basic vector search mode for that comparison.",
+        "Keep both. Route passage questions to vector search and whole-collection questions to the graph."
+      ]
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "We would not add a graph to fix poor answers to ordinary questions. Those usually come from weak chunking, missing documents, stale data or the lack of keyword search alongside vectors, and a graph fixes none of them.\n\nWe would also not start with GraphRAG on a collection that changes hourly or needs strict per-user permissions until the update process and permission model are designed. And check the status of any research codebase: the README we read describes Microsoft's GraphRAG code as a demonstration, not an officially supported Microsoft offering, and says the project is in maintenance mode.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is GraphRAG the same as using a graph database?",
+      "answer": "No. GraphRAG is a retrieval method in which a model builds a graph and summaries from text. A graph database is a place to store connected data. Buying one does not give you GraphRAG, and a curated graph you already hold may serve you better than one extracted from documents."
+    },
+    {
+      "question": "Does GraphRAG replace vector search?",
+      "answer": "No. GraphRAG's own local search still uses text chunks alongside the graph, and passage questions are answered at lower cost by vector or hybrid search. The graph is an addition for one class of question."
+    },
+    {
+      "question": "How do we know whether GraphRAG improved anything?",
+      "answer": "Write a test set with both passage and whole-collection questions and expert-agreed answers. Run the vector baseline and the graph approach on it and compare quality, cost per question and response time."
+    }
+  ],
+  "related": [
+    "rag-development",
+    "data-engineering",
+    "ai-agents"
+  ],
+  "sources": [
+    {
+      "title": "Microsoft Research: GraphRAG, new tool for complex data discovery now on GitHub",
+      "url": "https://www.microsoft.com/en-us/research/?p=1051977"
+    },
+    {
+      "title": "Microsoft Research: LazyGraphRAG, setting a new standard for quality and cost",
+      "url": "https://microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost"
+    },
+    {
+      "title": "GraphRAG documentation: Query engine overview",
+      "url": "https://microsoft.github.io/graphrag/query/overview"
+    },
+    {
+      "title": "microsoft/graphrag README",
+      "url": "https://raw.githubusercontent.com/microsoft/graphrag/HEAD/README.md"
+    }
+  ]
+}

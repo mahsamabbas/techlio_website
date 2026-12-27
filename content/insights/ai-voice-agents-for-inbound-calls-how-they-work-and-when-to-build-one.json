@@ -1,0 +1,83 @@
+{
+  "slug": "ai-voice-agents-for-inbound-calls-how-they-work-and-when-to-build-one",
+  "title": "AI voice agents for inbound calls: how they work and when one is worth building",
+  "metaTitle": "AI Voice Agents for Inbound Calls: How They Work",
+  "description": "How an AI voice agent answers a phone call, the two ways to build one, why voice is harder than chat, and when one is not worth building.",
+  "category": "Guide",
+  "date": "2026-12-27",
+  "updated": "2026-12-27",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "An AI voice agent answers a phone call, listens, uses tools such as your booking or order system, and speaks the reply. It is worth building when you receive many calls that follow a few predictable paths and missed calls cost you money. It is not worth it for low call volumes, for sensitive conversations, or where a web form or text message would do the same job.",
+  "sections": [
+    {
+      "heading": "How a call reaches a model",
+      "text": "You hold a phone number with a telephony provider. The provider forwards each call over a SIP trunk to the voice AI service. As OpenAI documents it, your backend then receives a webhook saying a call has arrived and decides whether to accept or reject it, and with what instructions and voice. During the call your server stays connected on a side channel to receive transcripts and run tools. It can also transfer the caller to another number or hang up.\n\nOther providers differ in the details. The point to hold on to is that your own backend controls the call and every action the agent takes.",
+      "bullets": []
+    },
+    {
+      "heading": "Two ways to build the voice part",
+      "text": "OpenAI's voice agent guide describes two main designs. In speech-to-speech, one model takes in audio, reasons, calls tools and responds in speech within a single session. In a chained pipeline, your application runs three stages: speech to text, a text agent, then text to speech.\n\nThe chained design lets you inspect or change the text between stages and replace each component separately. The guide's example is running policy checks before the agent responds and generating speech only once an answer is approved. The price is that every stage adds delay, and on a phone line delay is felt at once.\n\nWe would choose the chained design where every reply needs a check and a record, or where a tested text agent already exists, and speech-to-speech where natural conversation matters most and the actions are low risk.",
+      "bullets": []
+    },
+    {
+      "heading": "Why voice is harder than a chatbot",
+      "text": "Voice is not a chat agent with audio on each end.",
+      "bullets": [
+        "Delay. A pause that is fine in chat sounds like a dropped line. Slow tool calls need a spoken holding phrase.",
+        "Interruptions and noise. Callers talk over the agent and call from the street.",
+        "Exact details. Names, addresses and reference numbers are the hardest things to capture by ear. Read them back, or send a text with a link.",
+        "No screen. The agent cannot show five options. Replies must be short, with one question at a time.",
+        "Untrusted input. OpenAI's guide says to treat the call's SIP headers as untrusted. Do not release account information on the strength of a caller's number alone.",
+        "Testing. Typed test cases miss voice failures. Test with recorded calls and listen to live ones in the first weeks."
+      ]
+    },
+    {
+      "heading": "Where a person must take over",
+      "text": "Design the handover before the greeting: which number the agent transfers to, what summary the person receives, and what happens out of hours. Transfer when the caller asks for a person, when safety is involved, on complaints and payment disputes, and when the agent has failed to understand twice.\n\nLimit the tools as you would for any agent: it may book and reschedule, but a refund goes to a person. Tell callers at the start that they are speaking to an automated assistant and whether the call is recorded.\n\nOutbound calling is a different matter. In the US, the FCC confirmed in February 2024 that AI-generated voices count as artificial voices under the Telephone Consumer Protection Act. Orrick's summary says this is not a ban, but such calls need the called party's prior consent and carry identification and opt-out duties. Take legal advice before any outbound campaign; this article is not legal advice.",
+      "bullets": []
+    },
+    {
+      "heading": "When it is worth building, and when it is not",
+      "text": "A voice agent pays off when calls are frequent, fall into a few types such as booking, order status and routing, and your systems have APIs it can act on. An agent that can only take a message is an expensive voicemail.\n\nWe would not recommend a custom build for a business with a handful of calls a day. An answering service, or voicemail transcription with a prompt callback, costs less and fails more gently. We would not put an agent on calls where people are distressed.\n\nRunning cost is driven by minutes of audio, charged by the model provider, plus the telephony provider's charges. Estimate it from monthly call count and average call length, and check each vendor's current pricing page. Start with one call type and measure how many calls finish without a person.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can a voice agent reuse the logic of our existing chatbot?",
+      "answer": "Largely, if you use the chained design: the text agent in the middle can keep the same tools, permissions and guardrails. The prompts need rewriting for speech: shorter replies, one question at a time, details read back."
+    },
+    {
+      "question": "Do we have to tell callers they are talking to an AI?",
+      "answer": "We recommend it in every case, at the start of the call. Disclosure and call recording rules vary by country and by US state, so confirm what applies where your callers are."
+    },
+    {
+      "question": "Should we build a voice agent or buy a packaged product?",
+      "answer": "Buy first if the need is standard, such as bookings for a small business, and a packaged product or your phone system covers it. Build when the agent must act inside your own systems under your own rules, or when voice is part of the product you sell."
+    }
+  ],
+  "related": [
+    "ai-agents",
+    "ai-workflow-automation",
+    "product-development"
+  ],
+  "sources": [
+    {
+      "title": "OpenAI API docs: Voice agents",
+      "url": "https://developers.openai.com/api/docs/guides/voice-agents"
+    },
+    {
+      "title": "OpenAI API docs: Telephony and SIP",
+      "url": "https://developers.openai.com/api/docs/guides/voice-sip"
+    },
+    {
+      "title": "FCC: FCC makes AI-generated voices in robocalls illegal",
+      "url": "https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal"
+    },
+    {
+      "title": "Orrick: Did the FCC really ban AI-generated voice calls? No, but restrictions apply",
+      "url": "https://www.orrick.com/it-IT/Insights/2024/02/Did-the-FCC-Really-Ban-AI-Generated-Voice-Calls-No-But-Restrictions-Apply"
+    }
+  ]
+}
