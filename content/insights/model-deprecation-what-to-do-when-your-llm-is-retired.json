@@ -1,0 +1,90 @@
+{
+  "slug": "model-deprecation-what-to-do-when-your-llm-is-retired",
+  "title": "Model deprecation: what to do when the LLM your product runs on is retired",
+  "metaTitle": "LLM Model Deprecation: How to Plan for Retirement",
+  "description": "How much notice OpenAI and Anthropic give before retiring a model, what breaks on the retirement date, and how to make a model change a planned release instead of an outage.",
+  "category": "Guide",
+  "date": "2026-12-28",
+  "updated": "2026-12-28",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Every hosted model has an end date, and after it requests to that model simply fail. Providers publish the date in advance: Anthropic commits to at least 60 days' notice for publicly released models, and OpenAI to at least 6 months for generally available ones. Treat a model change as a release you rehearse: know which model IDs you call, keep an eval set, and test the replacement before the date forces you to.",
+  "sections": [
+    {
+      "heading": "What retirement actually means",
+      "text": "Providers use slightly different words for the same lifecycle. Anthropic's documentation describes four states: active, legacy (no more updates), deprecated (still working, with a replacement named and a retirement date set) and retired. OpenAI's uses three: active, deprecated and shutdown.\n\nThe last state is the one that matters. Anthropic states that requests to a retired model fail, and that its Messages API returns a 404 not_found_error. OpenAI states that a shut-down model no longer accepts requests through the standard API. There is no degraded mode and no automatic move to a newer model. If your code still names the old model on that day, the feature stops.",
+      "bullets": []
+    },
+    {
+      "heading": "How much notice you get",
+      "text": "These are the commitments on each provider's deprecations page on the day we wrote this. They change, so read the page yourself before you plan around them.",
+      "bullets": [
+        "Anthropic: at least 60 days' notice before a publicly released model is retired.",
+        "OpenAI, generally available models: at least 6 months.",
+        "OpenAI, specialised variants and image generation models: at least 3 months.",
+        "OpenAI, preview models: the page warns these can be retired with much shorter notice and gives 2 weeks as an example.",
+        "OpenAI adds that safety or compliance reasons can shorten any of these."
+      ]
+    },
+    {
+      "heading": "Why 60 days is less time than it sounds",
+      "text": "A current example from Anthropic's page: Claude Opus 4.5 was deprecated on 23 November 2026 with a retirement date of 22 January 2027. That window runs straight through the year-end holidays.\n\nThe work is also more than changing one string. A newer model can format output differently, call tools differently, refuse different things and cost a different amount per request. Without an eval set you cannot tell whether answers got better or worse, so the change becomes a guess made under a deadline.\n\nTwo more details catch teams out. Both providers email customers who are actively using the model, and those emails can land with whoever created the account, not the person who owns the feature. And dates differ by platform. Anthropic's page notes that Claude Sonnet 4.5 was retired on Anthropic-operated platforms on 30 November 2026 while remaining available as a deprecated model on Amazon Bedrock, and it tells cloud platform customers to check which dates apply to them.",
+      "bullets": []
+    },
+    {
+      "heading": "What to have in place before the notice arrives",
+      "text": "None of this is expensive if it is done before a deadline exists.",
+      "bullets": [
+        "An inventory of every model ID you call, by feature. Include embeddings, batch jobs, workflow nodes and anything a contractor built. Anthropic's page suggests exporting usage from its console, which breaks it down by API key and model.",
+        "Model names in configuration, not scattered through code, so a change is one reviewed edit.",
+        "A deliberate choice between dated model IDs and aliases. A dated ID keeps behaviour fixed until retirement. An alias can move to a newer model without a deployment on your side. We prefer dated IDs in production, because we want model changes to pass through testing.",
+        "An eval set of real cases with expected results, so the replacement model can be scored against the current one.",
+        "A named owner who reads the deprecations pages and receives the provider emails.",
+        "Extra care with preview models. Given the short notice OpenAI describes, we would not put one behind a production feature without a tested alternative ready."
+      ]
+    },
+    {
+      "heading": "How to run the migration",
+      "text": "Start when the model is marked deprecated, not when the date is close. Run the eval set against the recommended replacement and compare quality, latency and cost per request. Adjust prompts and tool definitions where results drop. Then release it like any other change: staging first, a small share of live traffic next, and a way to switch back while the old model still exists.\n\nEmbedding models need a separate plan. Vectors from different embedding models are generally not comparable, so retiring one usually means re-embedding the whole index. That needs the longest lead.\n\nOpenAI's page also notes that fine-tuned models follow the shutdown date of their base model, so a fine-tune has to be retrained and re-evaluated on a newer base.",
+      "bullets": []
+    },
+    {
+      "heading": "What we would not do",
+      "text": "A few shortcuts make the next retirement harder.",
+      "bullets": [
+        "Point production at a floating alias and assume the provider's upgrade will be harmless. It may be, but you will learn that from users.",
+        "Swap the model name on the retirement date and call it done. That is an untested release.",
+        "Leave the question to the agency that built the feature unless ongoing model upgrades are written into the support agreement."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can we keep using a model after it is retired?",
+      "answer": "Not through the standard API. OpenAI's page says dedicated capacity for continued access may be available through its sales team, and cloud platforms can run on different dates. Open-weight models you host yourself are the only case where you fully control the end date."
+    },
+    {
+      "question": "How often does this happen?",
+      "answer": "Regularly. Anthropic's deprecation history shows three Claude models deprecated between June and November 2026 alone. If a feature is expected to live for several years, plan for a model change at least once a year."
+    },
+    {
+      "question": "Does a newer model always cost less or work better?",
+      "answer": "No. Newer models are often stronger overall, but your task is specific. Price, speed and behaviour on your own cases can move in either direction, which is why the comparison has to be run on your eval set and not read from a launch announcement."
+    }
+  ],
+  "related": [
+    "llmops",
+    "product-development",
+    "ai-pilot-rescue"
+  ],
+  "sources": [
+    {
+      "title": "Anthropic: Model deprecations",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "title": "OpenAI API: Deprecations",
+      "url": "https://developers.openai.com/api/docs/deprecations"
+    }
+  ]
+}

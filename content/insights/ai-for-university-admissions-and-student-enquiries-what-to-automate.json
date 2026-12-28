@@ -1,0 +1,93 @@
+{
+  "slug": "ai-for-university-admissions-and-student-enquiries-what-to-automate",
+  "title": "AI for university admissions and student enquiries: what to automate and what to leave with staff",
+  "metaTitle": "AI for University Admissions: What to Automate",
+  "description": "Which admissions and student-services tasks are safe to automate with AI, which decisions should stay with staff, and what FERPA and the EU AI Act mean for the build.",
+  "category": "Guide",
+  "date": "2026-12-28",
+  "updated": "2026-12-28",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Automate the work around the decision, not the decision. Answering enquiries from published information, checking that an application file is complete, routing it to the right office and sending reminders are all good candidates. Ranking applicants, deciding admission, grading and exam monitoring are the uses the EU AI Act lists as high-risk, and we would keep them with staff.",
+  "sections": [
+    {
+      "heading": "Start with questions that already have a published answer",
+      "text": "Most enquiries to an admissions or registry office are about deadlines, entry requirements, fees, document formats and what happens next. The answers already exist in the prospectus, the website and policy documents. They are just hard to find at eleven at night.\n\nThat makes them a good first project: an assistant that answers from those documents, shows the page it took the answer from, and passes the conversation to a person when the documents do not cover the question. It needs no access to student records at all, which keeps the first release simple.",
+      "bullets": []
+    },
+    {
+      "heading": "Then automate the administration around an application",
+      "text": "The second group of tasks touches applicant data but leaves judgement with staff.",
+      "bullets": [
+        "Completeness checks: read uploaded transcripts, certificates and identity documents, and tell the applicant what is missing.",
+        "Data entry: extract names, dates, institutions and grades into the student system, with a person confirming anything the model was unsure of.",
+        "Routing: send each file to the right programme office or adviser based on fixed rules.",
+        "Status updates and reminders to applicants, triggered by events in the system.",
+        "Summaries for reviewers that pull the file into one view, without a score or a recommendation."
+      ]
+    },
+    {
+      "heading": "What we would leave with staff",
+      "text": "We would not build a system that scores, ranks or rejects applicants, or one that sets final grades, however much time it appears to save. The reasons are practical. An applicant who is turned down will ask why, and \"the model ranked you lower\" is not an answer an institution can defend. Models also reproduce patterns in past decisions, including the ones you would not choose to repeat.\n\nThe same goes for anything that reads a student's situation and decides on it: financial hardship, academic misconduct, disability accommodations. AI can prepare the file. A person decides.",
+      "bullets": []
+    },
+    {
+      "heading": "Where the EU AI Act draws the line",
+      "text": "If you recruit or teach in the EU, the law makes a similar distinction. The European Commission's AI Act Service Desk gives examples on each side. It treats automated admissions evaluation, scholarship eligibility decisions and grading that feeds summative assessment as high-risk. It lists an admissions information chatbot that does not influence decisions as out of scope, and gives indexing and organising application files as an example of a narrow procedural task. It also notes that this exemption does not apply to systems that profile people.\n\nThese are illustrations, not rulings on your system, and the pages we read do not state when the high-risk obligations start to apply. Check the current timeline and take legal advice before building anything near the line.\n\nAnnex III of the AI Act lists four education uses as high-risk:",
+      "bullets": [
+        "Deciding access or admission, or assigning people to institutions.",
+        "Evaluating learning outcomes, including where the result steers a student's progress.",
+        "Assessing the level of education a person should receive or can access.",
+        "Monitoring and detecting prohibited behaviour during tests."
+      ]
+    },
+    {
+      "heading": "Student records, FERPA and the AI vendor",
+      "text": "In the US, once the system touches education records, FERPA governs how an outside company may handle them. For an AI project that turns into design choices. Check the model provider's terms on data retention and training before any record is sent. Give the assistant access by role, so it can only read what the signed-in person could read. Log every record it touches. Keep student data out of prompts where a task does not need it.\n\nThe test itself comes from the US Department of Education, which explains that a school may treat a contractor as a school official only if four conditions hold:",
+      "bullets": [
+        "The contractor performs a service the school would otherwise use its own employees for.",
+        "The school directly controls how the contractor uses and maintains the records.",
+        "The contractor uses the information only for the purpose it was disclosed for, and does not pass it on outside the rules on redisclosure.",
+        "The contractor meets the criteria in the school's annual FERPA notice for a school official with a legitimate educational interest."
+      ]
+    },
+    {
+      "heading": "How to sequence the work",
+      "text": "We would do it in this order: the enquiry assistant on public content first, then completeness checks and reminders, then extraction into the student system with human confirmation. Each step is useful alone and each one shows whether the data is clean enough for the next.\n\nMuch of this is ordinary workflow automation with a model in one or two steps. The platform we built for Park University, for example, automates routine steps such as enrolment confirmations, reminders, approvals and report generation, with access by role for students, faculty and administrators.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can an AI chatbot answer questions about an individual student's application?",
+      "answer": "Yes, if the student is signed in and the assistant reads only that student's record through the same permissions the portal applies. Do not rely on the model to decide who may see what. The access check belongs in the system behind it."
+    },
+    {
+      "question": "Is a general-purpose chatbot enough for student enquiries?",
+      "answer": "Not without your own content behind it. A general model does not know this year's deadlines or fees and will sometimes invent them. The assistant has to answer from your current documents and say so when they do not cover the question."
+    },
+    {
+      "question": "Do we have to replace our student information system first?",
+      "answer": "Usually not. The enquiry assistant needs only published content, and the later steps can work alongside the existing system through its API or exports. We would review the current setup before recommending either route."
+    }
+  ],
+  "related": [
+    "ai-workflow-automation",
+    "ai-agents",
+    "cybersecurity"
+  ],
+  "sources": [
+    {
+      "title": "EU AI Act Service Desk: Annex III, high-risk AI systems",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3"
+    },
+    {
+      "title": "EU AI Act Service Desk: Education and vocational training",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/education-and-vocational-training"
+    },
+    {
+      "title": "US Department of Education: Who is a \"school official\" under FERPA?",
+      "url": "https://studentprivacy.ed.gov/faq/who-school-official-under-ferpa"
+    }
+  ]
+}
