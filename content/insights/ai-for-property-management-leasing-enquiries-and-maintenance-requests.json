@@ -1,0 +1,83 @@
+{
+  "slug": "ai-for-property-management-leasing-enquiries-and-maintenance-requests",
+  "title": "AI for property management: what to automate in leasing enquiries and maintenance requests",
+  "metaTitle": "AI for Property Management: What to Automate First",
+  "description": "Which parts of leasing enquiries and maintenance requests an AI system can take over for a property manager, and why screening, rent and access decisions should stay with people.",
+  "category": "Guide",
+  "date": "2026-12-29",
+  "updated": "2026-12-29",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Start with the two highest-volume jobs: answering leasing enquiries and booking viewings, and taking in maintenance requests and routing them to the right trade. Keep tenant screening decisions, rent setting and anything that grants or refuses access with a person. Fair housing law applies to automated tools as it does to staff, so give every enquirer the same answers and keep a record of what the system said.",
+  "sections": [
+    {
+      "heading": "Leasing enquiries: the repeatable part",
+      "text": "Most leasing enquiries ask the same things: availability, price, pet policy, parking, how to view. They arrive by web form, email, text and listing sites, often outside office hours. An assistant connected to your property management system can answer from live data instead of a static FAQ.",
+      "bullets": [
+        "Answer availability and policy questions from the system of record, not from the model's memory.",
+        "Collect the basics: move-in date, unit size, contact details.",
+        "Book a viewing or a self-guided tour into the real calendar.",
+        "Hand over to a leasing agent with the full conversation when a question falls outside the script."
+      ]
+    },
+    {
+      "heading": "Maintenance requests: intake and triage",
+      "text": "Maintenance intake is a classification problem with a safety edge. A resident describes a problem in their own words, sometimes with a photo, and someone has to decide what it is, how urgent it is and who should attend.\n\nA model is good at the first step: turning a message into a structured ticket with category, location, access instructions and a summary. Urgency should not rest on the model alone. Write explicit rules for emergencies such as gas smells, flooding, no heat in winter or a door that will not lock, and route those to a person or an on-call line immediately.",
+      "bullets": [
+        "Ask follow-up questions that save a wasted visit: which room, since when, is water still running.",
+        "Create the work order in the maintenance system and tell the resident what happens next.",
+        "Send status updates so residents do not need to call the office.",
+        "Keep contractor selection and spend approval under your existing rules."
+      ]
+    },
+    {
+      "heading": "What should stay with a person",
+      "text": "We would not automate decisions that determine whether someone gets a home or what they pay for it.\n\nA July 2025 report from the US Government Accountability Office reviewed four kinds of property technology: advertising, tenant screening, rent setting and facial recognition for building access. It describes risks that include renters being unable to understand a screening decision, facial recognition misidentifying people from some demographic groups, and surveillance data being used without consent. It also notes federal enforcement against screening companies that relied on inaccurate or outdated data, and action over misleading and discriminatory rental advertising.",
+      "bullets": [
+        "Accepting or rejecting an applicant.",
+        "Setting or changing rent.",
+        "Granting, refusing or revoking building access.",
+        "Notices, arrears and anything that starts a legal process."
+      ]
+    },
+    {
+      "heading": "Fair housing and the enquiry assistant",
+      "text": "In May 2024 the US Department of Housing and Urban Development published guidance on tenant screening and on housing advertising through digital platforms. Its announcement said screening done by third parties or with AI must comply with the Fair Housing Act. HUD's page for that announcement is now marked as archived in February 2025, and we could not confirm the guidance's current status, so ask your counsel which documents are in force. The Act itself is the baseline either way.\n\nFor a leasing assistant the practical rules follow from that. Do not let the system steer people toward or away from units, vary answers by who seems to be asking, or infer anything about a person from their name or writing. Keep prices and availability coming from data. Log every conversation.\n\nIn the UK and EU, data protection law applies to enquiry and resident data, so decide what the assistant stores and for how long before launch. We build to the rules you and your advisers set. We do not give legal advice.",
+      "bullets": []
+    },
+    {
+      "heading": "Where to start",
+      "text": "Pick one channel and one property. Measure how many enquiries the assistant resolves without a hand-off and how many maintenance tickets were categorised correctly, checked against a sample staff review by hand.\n\nIntegration is usually the real work: the assistant is only as good as its connection to units, calendars and work orders. On OneQuext, a platform for multifamily communities that we engineered, the automated leasing module covers self-guided touring and visitor management alongside access control and smart devices, and the case study reports more than 163 staff hours saved per property per year through automation. That result came from joining systems together, not from a chatbot added on top.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can an AI assistant screen tenants?",
+      "answer": "It can collect an application and check that documents are complete. We would not let it accept or reject an applicant. Screening decisions carry fair housing and consumer protection risk, and a person should own them and be able to explain them."
+    },
+    {
+      "question": "Does this work for a small landlord or only large portfolios?",
+      "answer": "The enquiry and maintenance intake parts work at small scale if your listings and calendar are in a system the assistant can read. With a handful of units, a shared inbox and simple workflow automation may be enough."
+    },
+    {
+      "question": "How should emergencies be handled?",
+      "answer": "With fixed rules, not model judgement. Define the conditions that count as an emergency, detect them with keywords and direct questions, and route them straight to a person or an on-call number."
+    }
+  ],
+  "related": [
+    "ai-agents",
+    "ai-workflow-automation",
+    "product-development"
+  ],
+  "sources": [
+    {
+      "title": "US Government Accountability Office: Rental Housing, Use and Federal Oversight of Property Technology (GAO-25-107196)",
+      "url": "https://www.gao.gov/products/gao-25-107196"
+    },
+    {
+      "title": "HUD Archives: HUD No. 24-098, guidance on tenant screening and digital advertising (2 May 2024)",
+      "url": "https://archives.hud.gov/news/2024/pr24-098.cfm"
+    }
+  ]
+}

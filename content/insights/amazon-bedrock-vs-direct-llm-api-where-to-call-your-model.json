@@ -1,0 +1,94 @@
+{
+  "slug": "amazon-bedrock-vs-direct-llm-api-where-to-call-your-model",
+  "title": "Amazon Bedrock or the model provider's own API: where should your product call its LLM?",
+  "metaTitle": "Amazon Bedrock vs Direct LLM API: How to Choose",
+  "description": "How calling a model through Amazon Bedrock differs from calling the provider's own API on data handling, compliance cover, feature timing and lock-in, and which to pick.",
+  "category": "Comparison",
+  "date": "2026-12-29",
+  "updated": "2026-12-29",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Use Amazon Bedrock when your system already runs on AWS and you need AWS to be the only party processing prompts, with access controlled by IAM and covered by AWS compliance reports. Call the provider's own API when you need its newest features on release day or depend on tools Bedrock does not expose. The model is the same either way; the operator, the contract and the feature set are what change.",
+  "sections": [
+    {
+      "heading": "What actually differs",
+      "text": "The same model family can be reached by more than one route, and the answer quality is not what separates them. Four other things are.",
+      "bullets": [
+        "Who operates the service and processes your data.",
+        "Which compliance reports and contract terms cover it.",
+        "Which API features exist, and how soon after the provider releases them.",
+        "How access, billing and quotas are managed."
+      ]
+    },
+    {
+      "heading": "What you get from Bedrock",
+      "text": "AWS states that content sent to Bedrock is not used to improve the base models and is not shared with model providers. Its data protection page explains the mechanism: each provider's model is copied into a deployment account owned and run by the Bedrock team, and the provider has no access to that account, its logs, or customer prompts and completions.\n\nThe Bedrock FAQ lists the service as HIPAA eligible and included in AWS SOC and ISO reports, and says PrivateLink can connect a VPC to Bedrock without sending traffic over the public internet. For a company whose security review already covers AWS, this is the main attraction: no new vendor to assess, and permissions handled by the IAM roles the rest of the system uses.\n\nBedrock also offers models from several providers, including Anthropic, OpenAI, Meta and Mistral AI. AWS describes its Converse API as a consistent interface for every Bedrock model that supports messages, so the same code can call different models.",
+      "bullets": []
+    },
+    {
+      "heading": "What you give up",
+      "text": "Feature timing is the main cost. AWS's own comparison table says feature availability on Bedrock depends on the AWS integration timeline, and beta features need AWS support. Anthropic's documentation for its Bedrock runtime integration lists features that are not supported there, among them server-side tools such as web search and code execution, the Files API, the Message Batches endpoint and the MCP connector. If your design depends on one of these, check the current list before choosing.\n\nThe unified API has edges too. Model-specific parameters go in a separate field, and AWS notes that Converse drops most model-native response fields unless you ask for them. If you do not set a maximum token count, Bedrock applies a default that for many models is below what the model allows.\n\nSo Converse reduces the work of switching models but does not remove it. Prompts, tool definitions and evals still need retesting per model.",
+      "bullets": []
+    },
+    {
+      "heading": "Data residency and routing",
+      "text": "Bedrock's cross-Region inference comes in two forms. A geographic profile keeps processing inside a geography such as the US or the EU. A global profile can route a request to any supported commercial Region, and AWS lists it at roughly 10% lower cost. AWS recommends the geographic option where data residency rules apply.\n\nTwo details are easy to miss. AWS says cross-Region inference can route to Regions that are not enabled in your account, so check this against any policy that restricts Regions. And if you configure Bedrock's gateway to route or fail over to a third-party endpoint, AWS states that the prompt and response leave AWS and the other provider's terms and retention apply.",
+      "bullets": []
+    },
+    {
+      "heading": "The third option for Claude",
+      "text": "AWS now documents a separate offering, Claude Platform on AWS. Anthropic operates it, it uses Anthropic's Messages API, and the AWS table lists feature availability as same-day with the Claude API. The trade is stated plainly: Anthropic and AWS are both data processors, and AWS says the offering is not covered by standard AWS compliance programmes such as SOC, ISO or HIPAA eligibility. Treat it as buying from Anthropic through AWS, and run vendor due diligence on that basis.",
+      "bullets": []
+    },
+    {
+      "heading": "How we would choose",
+      "text": "Most of the systems we run are on AWS, inside the client's own account, so Bedrock is usually where we start for regulated or security-reviewed workloads. We would not pick it by default for a product that leans on a provider's newest tools, or for a small team with no other AWS footprint, where a direct API key is simpler to run.\n\nWhichever you choose, keep model calls behind one internal interface so the route can change later, and check the vendor's current pricing page for both before comparing cost.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is the model on Bedrock the same as the one on the provider's API?",
+      "answer": "It is the provider's model, hosted by AWS. What differs is the surrounding API: some features arrive later on Bedrock or are not offered, so compare the feature lists for the model you plan to use."
+    },
+    {
+      "question": "Does using Bedrock mean our prompts are never seen by the model provider?",
+      "answer": "AWS states that model providers have no access to the Bedrock deployment accounts or to customer prompts and completions. That changes if you route requests to a third-party endpoint through Bedrock's gateway, or use Claude Platform on AWS, where Anthropic is also a processor."
+    },
+    {
+      "question": "Can we start on a direct API and move to Bedrock later?",
+      "answer": "Yes, if model calls sit behind one internal interface. Expect to change authentication, model identifiers and any provider-only features, and rerun your evals after the move."
+    }
+  ],
+  "related": [
+    "cloud-devops",
+    "llmops",
+    "cybersecurity"
+  ],
+  "sources": [
+    {
+      "title": "AWS: Amazon Bedrock FAQs",
+      "url": "https://aws.amazon.com/bedrock/faqs/"
+    },
+    {
+      "title": "AWS documentation: Data protection in Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+    },
+    {
+      "title": "AWS documentation: Inference using the Converse API",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+    },
+    {
+      "title": "AWS documentation: Cross-Region inference in Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+    },
+    {
+      "title": "AWS documentation: Claude Platform on AWS compared with Amazon Bedrock",
+      "url": "https://docs.aws.amazon.com/claude-platform/latest/userguide/cpa-vs-bedrock.html"
+    },
+    {
+      "title": "Anthropic documentation: Claude on Amazon Bedrock (bedrock-runtime)",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy"
+    }
+  ]
+}
