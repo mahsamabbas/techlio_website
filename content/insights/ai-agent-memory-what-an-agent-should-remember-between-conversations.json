@@ -1,0 +1,86 @@
+{
+  "slug": "ai-agent-memory-what-an-agent-should-remember-between-conversations",
+  "title": "AI agent memory: what should an agent remember between conversations?",
+  "metaTitle": "AI Agent Memory: What Should an Agent Remember?",
+  "description": "The difference between conversation memory and long-term memory in an AI agent, what is worth storing, where it should live, and the failures to design against.",
+  "category": "Guide",
+  "date": "2026-12-30",
+  "updated": "2026-12-30",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Every agent needs short-term memory, which is the state of the current conversation or task. Long-term memory that carries across conversations is optional, and most business agents need far less of it than buyers expect: a few stable facts and preferences per user or account, stored in your own database. Facts your systems already hold, such as orders or account status, should be looked up live through a tool, not remembered.",
+  "sections": [
+    {
+      "heading": "Two kinds of memory, and only one is required",
+      "text": "Short-term memory is the running state of one conversation: the messages so far, tool results and where the task has got to. LangChain's documentation describes it as scoped to a single thread and saved through checkpoints, so a conversation can be resumed later. Every agent needs this.\n\nLong-term memory persists across conversations. The same documentation describes it as data kept in a store under a namespace, often built from a user or organisation ID, that any later conversation can read. This part is a design decision, with cost and risk attached.",
+      "bullets": []
+    },
+    {
+      "heading": "What is worth remembering",
+      "text": "LangChain's documentation uses three categories: semantic memory is facts, episodic memory is past experiences, and procedural memory is the rules for doing a task, which for an agent mostly means its prompt. In business agents, the split between what to remember and what to look up matters more than the category.",
+      "bullets": [
+        "Remember: stable preferences a person has stated, such as preferred contact channel, language or report format.",
+        "Remember: decisions and context from earlier work that no other system records, such as why an exception was agreed.",
+        "Remember: corrections. What a user told the agent it got wrong is the most valuable thing to keep.",
+        "Look up instead: anything a system of record holds. Order status, balances, appointment times and prices change, and a remembered copy goes stale.",
+        "Do not store: passwords, payment details, health details or anything else you would not put in a CRM note field."
+      ]
+    },
+    {
+      "heading": "How memories get written",
+      "text": "LangChain's documentation sets out two points at which an agent can write a memory. Writing during the reply makes the memory available immediately and lets you tell the user it was saved, but it adds latency and gives the agent a second job while it is answering. Writing in a background task after the conversation avoids the delay and keeps memory logic separate, but other conversations may not see the new fact straight away.\n\nThe shape matters too. One profile document per user is easy to read and to show to the user, but updating it gets error-prone as it grows. A collection of small separate memories is easier to add to, and harder to update, deduplicate and search. For most business agents a small, structured profile with named fields is the safer start.",
+      "bullets": []
+    },
+    {
+      "heading": "Where memory lives and who controls it",
+      "text": "Memory is data about your customers, so it belongs in storage you control, next to the rest of your application data, with the same backups and access rules.\n\nAnthropic's memory tool for Claude is client-side: the model requests file operations, and your application runs them against storage you choose, such as a per-user directory or database keys.\n\nThe rule that matters is scoping. Every read and write must be tied to the authenticated user or tenant by your code, not by the model. A memory system that can return one customer's notes in another customer's conversation is a data breach, not a quality bug.",
+      "bullets": []
+    },
+    {
+      "heading": "What goes wrong",
+      "text": "Long-term memory adds failure modes a stateless agent does not have.",
+      "bullets": [
+        "Stale facts: the agent keeps acting on something that was true six months ago. Timestamp each memory and expire old ones. Anthropic's guidance suggests periodically deleting memory files that have not been accessed for a long time.",
+        "Wrong facts saved confidently: the model misreads a message and stores the misreading. Let users see and edit what is held about them.",
+        "Poisoned memory: text from an email or web page that the agent reads gets saved as if it were an instruction, and then shapes every later conversation. Treat memory writes as untrusted input and restrict what kinds of content can be stored.",
+        "Sensitive data: Anthropic's documentation says Claude usually refuses to write sensitive information to memory, and recommends your own validation that strips it before the file is written if you need a stronger guarantee.",
+        "Unbounded growth: cap the size of memory files and how much is loaded into each request, or cost and latency climb quietly.",
+        "No deletion path: remembered facts about a person are usually personal data. Decide how a user's memory is exported and deleted before launch."
+      ]
+    },
+    {
+      "heading": "What we would recommend",
+      "text": "Start without long-term memory. Build the agent with solid conversation state and good tools for looking up live data, and release it. Then look at real conversations for the places where users had to repeat themselves. Those are your memory requirements.\n\nWhen we add memory, we store it in the client's own database, scoped by user or tenant in code, with a written list of what the agent is allowed to remember, a timestamp on every entry, and a screen where the user can see and delete it. We add eval cases that check the agent uses a stored preference correctly and ignores an outdated one.\n\nWe would not recommend an agent that saves whatever it judges interesting from every conversation. In production it becomes a store of unreviewed personal data that nobody can audit.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is agent memory the same as RAG?",
+      "answer": "No. RAG retrieves from documents your company wrote or approved. Memory is what the agent itself recorded from past conversations. They can share a database, but memory needs stricter scoping per user and a way to correct and delete entries."
+    },
+    {
+      "question": "Does a larger context window remove the need for memory?",
+      "answer": "It helps within one conversation. It does not carry anything into the next one, and replaying every past conversation into the prompt costs more and makes answers less focused than loading a short, curated profile."
+    },
+    {
+      "question": "Can users see what the agent remembers about them?",
+      "answer": "They should be able to. If memory is stored as structured fields in your own database, showing it on a settings page and letting the user edit or delete it is straightforward, and it catches wrong memories early."
+    }
+  ],
+  "related": [
+    "ai-agents",
+    "cybersecurity",
+    "llmops"
+  ],
+  "sources": [
+    {
+      "title": "LangChain Docs: Memory overview",
+      "url": "https://docs.langchain.com/oss/python/concepts/memory"
+    },
+    {
+      "title": "Claude Platform Docs: Memory tool",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"
+    }
+  ]
+}

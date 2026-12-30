@@ -1,0 +1,103 @@
+{
+  "slug": "n8n-staging-and-production-how-to-test-workflows-before-they-go-live",
+  "title": "n8n staging and production: how do you test a workflow before it goes live?",
+  "metaTitle": "n8n Staging and Production Environments",
+  "description": "How n8n's Git-based environments work, what moves between instances and what does not, the pull behaviour that catches teams out, and what to do on a plan without the feature.",
+  "category": "Guide",
+  "date": "2026-12-30",
+  "updated": "2026-12-30",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Run two n8n instances, one for development and one for production, and move workflows in one direction only: from development to production. On plans that include n8n's environments feature, each instance connects to a Git branch and you push from one and pull into the other. On other plans, export the workflow as JSON and import it. In both cases credentials are set up separately on each instance, so the development copy can point at test accounts.",
+  "sections": [
+    {
+      "heading": "Why editing the live workflow is the problem",
+      "text": "On a single n8n instance, the workflow that takes real orders is also the one you open to try a change. A test run can send a real email, write to the real CRM or charge a real card, and a half-finished edit can be published by accident.\n\nThat is acceptable for a business with three low-risk workflows. It stops being acceptable when a workflow touches money, customer messages or records that other systems depend on. n8n's documentation recommends separate development and production environments so that changes can be made without breaking production.",
+      "bullets": []
+    },
+    {
+      "heading": "How n8n's environments feature works",
+      "text": "n8n's built-in answer is Git-based source control. Each environment is a separate n8n instance connected to a branch in a Git repository. You build on the development instance and push to Git, then pull into the production instance. The documentation describes two patterns: every instance on one branch, or one branch per instance with a pull request in your Git provider to move work between them.\n\nAt the time of writing, the documentation lists this feature, now labelled Environments (Classic), on n8n Cloud Enterprise and on self-hosted Business or Enterprise plans, with a newer Environments feature in Preview on Enterprise. Plans change, so check n8n's current documentation and pricing page before you design around it.\n\nInstance owners and admins set it up and can push and pull. Project admins can push but not pull.",
+      "bullets": []
+    },
+    {
+      "heading": "What moves between instances and what does not",
+      "text": "According to n8n's documentation, a push sends a defined set of things to Git and deliberately leaves the secrets behind.",
+      "bullets": [
+        "Sent: the workflows you select, with their tags.",
+        "Sent: credential stubs, meaning the ID, name and type, without the secret values.",
+        "Sent: variable stubs. n8n does not push variable values.",
+        "Sent: data table schemas, meaning table and column definitions, without the rows.",
+        "Sent: projects and folders.",
+        "Not sent: credential secrets, variable values and data table rows. You set these on each instance by hand."
+      ]
+    },
+    {
+      "heading": "Pull behaviour that catches teams out",
+      "text": "This is not full Git inside n8n, and the differences matter on the production side.",
+      "bullets": [
+        "No conflict detection for workflows. On pull, Git wins and local changes can be overwritten. On push, your local version overwrites Git. A quick fix made directly on production disappears at the next pull.",
+        "Push sends the saved version of a workflow, not the published one.",
+        "Pulled changes are not live by default. The auto-publish setting starts at Off, so someone publishes on production unless you change it. If you turn auto-publish on, n8n warns that a republished workflow can be down for a few seconds during the pull.",
+        "Data tables: if a column was removed in Git, pulling deletes that column and its data on the target, and n8n says this cannot be undone.",
+        "Automated pulls are possible through n8n's API. The docs warn that with the single-branch pattern a mistaken push then goes straight to production.",
+        "Marking production as a protected instance stops users editing workflows there."
+      ]
+    },
+    {
+      "heading": "If your plan does not include environments",
+      "text": "The same discipline works without the feature, with more manual steps. Run a second, small n8n instance for development. When a workflow is ready, export it as JSON, keep that file in your own Git repository, and import it on production.\n\nThree details from n8n's documentation are worth knowing. Exported JSON contains credential names and IDs, and an HTTP Request node built from a cURL command may carry authentication headers, so review files before they go into a repository. Importing with the server command line overwrites existing workflows that have the same IDs and deactivates imported workflows by default. And n8n now recommends its newer CLI, which bundles workflows into portable packages and is in Preview, and plans to deprecate the older server commands.\n\nIf a second instance is too much, the minimum is a duplicate of the workflow wired to test credentials and a test spreadsheet or inbox. It is weaker, because the copy drifts from the original, but it keeps experiments away from customers.",
+      "bullets": []
+    },
+    {
+      "heading": "What we would recommend",
+      "text": "Match the setup to what a mistake costs. For a handful of internal workflows, a duplicate with test credentials and a habit of exporting JSON to Git before each change is enough. Once workflows handle payments, customer messages or regulated data, run separate development and production instances and move work in one direction.\n\nWhen we set up n8n's environments, we use one branch per instance with a pull request between them, mark production as protected, leave auto-publish off at first, and keep test credentials on development under the same credential names so workflows run unchanged on both sides.\n\nWe would not recommend automated pulls into production on a single shared branch, and we would not recommend pushing from production. Both remove the review step, which is the reason for having two environments.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do I need n8n Enterprise to have a staging environment?",
+      "answer": "No. The built-in Git-based environments feature is limited to certain plans, but any two n8n instances can act as development and production if you move workflows between them by exporting and importing JSON."
+    },
+    {
+      "question": "Are credentials copied between environments?",
+      "answer": "No. n8n's documentation says only credential stubs with the ID, name and type go to Git. The secret values are entered on each instance, which is what lets development use test accounts."
+    },
+    {
+      "question": "Can I fix a workflow directly on production in an emergency?",
+      "answer": "You can if the instance is not protected, but the next pull can overwrite the fix because n8n does not detect workflow conflicts. Make the same change on development and push it straight away."
+    }
+  ],
+  "related": [
+    "n8n-ai-automation",
+    "ai-workflow-automation",
+    "cloud-devops"
+  ],
+  "sources": [
+    {
+      "title": "n8n Docs: Use source control and environments",
+      "url": "https://docs.n8n.io/administer/use-source-control-and-environments"
+    },
+    {
+      "title": "n8n Docs: Push and pull changes",
+      "url": "https://docs.n8n.io/administer/use-source-control-and-environments/push-and-pull-changes"
+    },
+    {
+      "title": "n8n Docs: Work with environments",
+      "url": "https://docs.n8n.io/administer/use-source-control-and-environments/work-with-environments/"
+    },
+    {
+      "title": "n8n Docs: Tutorial, create environments with source control",
+      "url": "https://docs.n8n.io/administer/use-source-control-and-environments/tutorial-create-environments-with-source-control.md"
+    },
+    {
+      "title": "n8n Docs: Use the command line",
+      "url": "https://docs.n8n.io/deploy/host-n8n/configure-n8n/use-the-command-line"
+    },
+    {
+      "title": "n8n Docs: Export and import workflows",
+      "url": "https://docs.n8n.io/build/manage-workflows/export-and-import"
+    }
+  ]
+}
