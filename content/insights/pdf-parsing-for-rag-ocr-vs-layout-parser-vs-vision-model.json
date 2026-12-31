@@ -1,0 +1,88 @@
+{
+  "slug": "pdf-parsing-for-rag-ocr-vs-layout-parser-vs-vision-model",
+  "title": "PDFs and scanned documents for RAG: OCR, a layout parser or a vision model?",
+  "metaTitle": "PDF Parsing for RAG: OCR, Layout Parser or Vision LLM",
+  "description": "How to turn PDFs and scans into text an AI system can use: when plain extraction is enough, when you need a layout parser or OCR service, and when to send page images to a model.",
+  "category": "Comparison",
+  "date": "2026-12-31",
+  "updated": "2026-12-31",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "It depends on what is in the documents. Digital PDFs with simple pages need only text extraction. Documents with tables, columns or scans need a layout-aware parser or an OCR service, or the table rows and reading order are lost. Sending page images to a vision model handles the hardest pages but usually costs the most per page. Most pipelines should route each document to the cheapest method that passes a test on your own files.",
+  "sections": [
+    {
+      "heading": "Why parsing decides answer quality",
+      "text": "A retrieval system can only find what the parser kept. A PDF stores characters at positions on a page, not paragraphs, headings or tables. A naive extractor reads across two columns as if they were one line, drops a table into a run of numbers with no headers, and repeats the page footer in every chunk.\n\nWhen a RAG system gives a wrong figure from a document that clearly contains the right one, the cause is very often here, before any embedding or model was involved.",
+      "bullets": []
+    },
+    {
+      "heading": "The four options",
+      "text": "They can be mixed in one pipeline.",
+      "bullets": [
+        "Plain text extraction. A library reads the text layer of a digital PDF. Fast and cheap. It returns nothing useful for scans and loses tables and reading order on complex pages.",
+        "A layout-aware parser. Open-source tools such as Docling add a layout model that finds headings, lists, figures and tables, a table-structure model, and OCR for scanned pages. Docling's authors describe it as running entirely locally and exporting Markdown or JSON, which suits sensitive documents.",
+        "A managed OCR or document service. Amazon Textract, for example, extracts printed text, handwriting, forms, tables and layout from images and scans. You send documents to the provider and there are no models to run.",
+        "A vision-capable language model. You send the page and ask for Markdown or structured fields. Anthropic's documentation says each PDF page is given to Claude as both extracted text and an image, so it can read charts and diagrams as well as words."
+      ]
+    },
+    {
+      "heading": "What a vision model costs and where it stops",
+      "text": "The model route is the most flexible and the easiest to start with, so it is worth knowing its limits. Anthropic's PDF documentation puts a typical page at 1,500 to 3,000 text tokens, plus the page image, at normal token prices with no separate PDF fee. A request can hold up to 600 pages, or 100 on models with a context window under one million tokens, and dense documents can fill the context before that.\n\nAcross a few hundred documents that is fine. Across a large archive it becomes the main cost of the project, and it repeats every time you re-index. A model can also make a quiet mistake, such as a misread digit in a table, that no error message reports. Check the current vendor documentation and pricing page for your model before you size this.",
+      "bullets": []
+    },
+    {
+      "heading": "How to choose",
+      "text": "Sort the documents by type before choosing a tool.",
+      "bullets": [
+        "Digital PDFs with flowing text, such as policies and contracts: plain extraction, with a layout parser if headings matter for chunking.",
+        "Reports and manuals with tables and columns: a layout-aware parser that outputs Markdown tables.",
+        "Scans, photos and faxes: an OCR step, either inside the parser or from a managed service.",
+        "Forms and handwriting: a managed document service or a vision model, with a person reviewing low-confidence fields.",
+        "Pages where the meaning is in a chart or diagram: a vision model, used only on those pages."
+      ]
+    },
+    {
+      "heading": "Test it on your own documents",
+      "text": "Pick 30 to 50 pages that represent the hard cases: the worst scan, the widest table, the two-column layout. Write down what correct output looks like for each, run every candidate parser, and compare.\n\nCheck three things: whether each table kept its rows and headers, whether text comes out in reading order, and whether numbers match the source exactly. Then run your retrieval test questions against each version of the index. The parser that gives the best answers is the one to keep.",
+      "bullets": []
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "We would not send every page of a large archive through a vision model because it was the quickest thing to prototype. Route pages instead: cheap extraction first, and escalate only the pages that fail a simple check, such as very little text returned or a table detected.\n\nWe would also not throw away the link to the source. Keep the file name and page number with every chunk so an answer can cite the page.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do we still need OCR if the model can read images?",
+      "answer": "For small volumes, often not. For large archives, poor scans or documents that cannot leave your network, a dedicated OCR step or a local parser is usually cheaper and easier to control."
+    },
+    {
+      "question": "What format should parsed documents be stored in?",
+      "answer": "Markdown works well for retrieval because headings and tables survive as text a model can read. Keep a structured version too, with page numbers and element types, so chunks can be traced back to their source."
+    },
+    {
+      "question": "How do we handle tables that span several pages?",
+      "answer": "Check that the parser repeats or carries the header row, and keep a table together as one chunk where its size allows. If it is too large, split by rows and attach the header to each part so every chunk still makes sense alone."
+    }
+  ],
+  "related": [
+    "rag-development",
+    "data-engineering",
+    "ai-workflow-automation"
+  ],
+  "sources": [
+    {
+      "title": "Claude Platform Docs: PDF support",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+    },
+    {
+      "title": "Docling: An Efficient Open-Source Toolkit for AI-driven Document Conversion (arXiv)",
+      "url": "https://arxiv.org/html/2501.17887v1"
+    },
+    {
+      "title": "AWS: What is Amazon Textract?",
+      "url": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+    }
+  ]
+}

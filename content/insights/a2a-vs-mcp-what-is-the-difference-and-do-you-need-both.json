@@ -1,0 +1,94 @@
+{
+  "slug": "a2a-vs-mcp-what-is-the-difference-and-do-you-need-both",
+  "title": "A2A vs MCP: what is the difference, and does your agent system need both?",
+  "metaTitle": "A2A vs MCP: The Difference and When You Need Both",
+  "description": "MCP connects one agent to tools and data. A2A lets one agent hand work to another agent it does not control. Here is how to tell which your system needs.",
+  "category": "Comparison",
+  "date": "2026-12-31",
+  "updated": "2026-12-31",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "They solve different problems. MCP is the standard way for an agent to reach tools and data. A2A is a standard way for one agent to delegate a piece of work to another agent, usually one built by a different team or company, without seeing how that agent works inside. Most products need MCP or plain function calling first. A2A earns its place only when agents you do not own have to work together.",
+  "sections": [
+    {
+      "heading": "What each protocol is",
+      "text": "The Model Context Protocol describes itself as an open protocol for connecting LLM applications to external data sources and tools. A server offers tools, resources and prompts, and a client inside the AI application calls them.\n\nAgent2Agent (A2A) sits one level up. According to the Agentic AI Foundation's guide, Google published it in April 2025, gave it to the Linux Foundation that June, and the project moved into the Agentic AI Foundation in August 2026, where MCP also lives. The specification lists 1.0.0 as the latest released version. A2A's own documentation puts the split simply: MCP links an agent to tools and resources, and A2A links agents to each other across team and company boundaries.",
+      "bullets": []
+    },
+    {
+      "heading": "How an A2A exchange works",
+      "text": "A2A standardises a small set of objects, and the remote agent is treated as a black box. The caller sees what the agent says it can do and the state of the work, not its prompts, memory or tools.",
+      "bullets": [
+        "Agent Card: a JSON document that describes the agent, its skills, its endpoints and the authentication it requires. In version 1.0 it is published at /.well-known/agent-card.json on the agent's domain.",
+        "Task: the unit of work. It moves through states such as submitted, working, input required, auth required, completed, failed, canceled and rejected.",
+        "Message and Artifact: messages carry the conversation between the two agents, and artifacts are the outputs the task produces.",
+        "Transports: the specification defines JSON-RPC, gRPC and HTTP with JSON bindings. Long tasks can stream updates or post them to a webhook the client registers."
+      ]
+    },
+    {
+      "heading": "The real difference: who is in control",
+      "text": "With a tool, your agent is in control. It sends typed arguments, gets a result, and the tool has no opinion. With a remote agent, you hand over a goal and the other side decides how to reach it. It may take minutes or hours, come back with a question, ask for extra authorisation, or refuse the task.\n\nThat is why A2A has a task lifecycle and MCP's core does not need one. The trust question changes too. A tool call can be checked against a schema. An agent's answer is the output of someone else's model, so it has to be validated like any other untrusted input before your system acts on it.",
+      "bullets": []
+    },
+    {
+      "heading": "When MCP or function calling is enough",
+      "text": "If one team owns every agent in the system, you rarely need a protocol between them. Sub-agents inside one codebase can be ordinary function calls or nodes in an orchestration graph. Wrapping them in A2A adds network hops, authentication and versioning for no gain.",
+      "bullets": [
+        "A single agent that reads from and writes to your own systems: function calling, or MCP if several AI clients must share the tools.",
+        "A multi-agent workflow where you wrote every agent: orchestrate it in code.",
+        "A long-running operation behind a tool: MCP now has an optional Tasks extension for asynchronous work, so slow is not a reason to switch protocol."
+      ]
+    },
+    {
+      "heading": "When A2A earns its place",
+      "text": "A2A makes sense when the thing on the other side is an agent in its own right and you cannot, or should not, see inside it.",
+      "bullets": [
+        "A vendor or partner exposes an agent, such as a carrier's booking agent or a supplier's quoting agent, and your agent needs to hand work to it.",
+        "Your own product should be callable by your customers' agents as a specialist, not as a list of low-level tools.",
+        "The work involves back and forth: the remote agent may need to ask for missing details before it can finish."
+      ]
+    },
+    {
+      "heading": "What we would recommend",
+      "text": "Start with the smallest thing that works. Give one agent well-designed tools, measure it with an eval set, and add MCP when those tools need to serve more than one client. Look at A2A when a real counterpart exists: a named partner agent to call, or customers asking to call yours.\n\nWe would not recommend adopting A2A because an architecture diagram looks tidier with it. Details such as the card location and how transports are declared have changed between versions, so check which version each counterpart supports before you commit.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does A2A replace MCP?",
+      "answer": "No. They cover different links in the chain. MCP is how an agent reaches tools and data. A2A is how one agent passes work to another agent. A2A's documentation calls them complementary."
+    },
+    {
+      "question": "Can I just expose my agent as an MCP tool instead?",
+      "answer": "Yes, and for a simple request and response that is often easier. It gets awkward when the agent needs to ask follow-up questions, run for a long time or report progress, which is the case A2A was designed for."
+    },
+    {
+      "question": "Is it safe to let an outside agent work with ours?",
+      "answer": "Only with the same controls you would put on any external integration. Authenticate every request, validate what it returns, log each task, and keep a person in the approval path for actions that move money or change records."
+    }
+  ],
+  "related": [
+    "ai-agents",
+    "mcp-server-development",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "A2A Protocol: Specification",
+      "url": "https://a2a-protocol.org/latest/specification/"
+    },
+    {
+      "title": "A2A Protocol: What is A2A?",
+      "url": "https://a2a-protocol.org/latest/topics/what-is-a2a/"
+    },
+    {
+      "title": "Agentic AI Foundation: A2A v1.0, a builder's guide, part 1",
+      "url": "https://aaif.io/blog/a2a-v1-0-a-builder-s-guide-part-1-discovery-tasks-and-clients"
+    },
+    {
+      "title": "Model Context Protocol: Specification",
+      "url": "https://modelcontextprotocol.io/specification/latest"
+    }
+  ]
+}
