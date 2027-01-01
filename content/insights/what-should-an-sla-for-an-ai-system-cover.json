@@ -1,0 +1,77 @@
+{
+  "slug": "what-should-an-sla-for-an-ai-system-cover",
+  "title": "Can a vendor guarantee AI accuracy? What an SLA for an AI system should cover",
+  "metaTitle": "What an SLA for an AI System Should Cover",
+  "description": "No vendor can promise an AI system is always right. Here is what a service level agreement for an AI agent or RAG system can commit to, and how to set the numbers.",
+  "category": "Guide",
+  "date": "2027-01-01",
+  "updated": "2027-01-01",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "No honest vendor can guarantee that an AI system's answers will always be right, because the output varies and depends on your data. A contract can still hold the vendor to things that are measurable: a quality score on an agreed test set at acceptance and after every change, availability and response time for the parts the vendor runs, how fast problems are fixed, and how model changes are handled. Treat an accuracy percentage with no test set behind it as marketing.",
+  "sections": [
+    {
+      "heading": "Why accuracy cannot be promised the way uptime can",
+      "text": "Uptime is a property of servers that the vendor controls. Answer quality is a property of the model, the prompts, the retrieval and your data together, and your data and your users' questions change after launch. A system that scored well on last quarter's questions can score worse on this quarter's without a line of code changing.\n\nSo a sentence such as \"the agent will be 95% accurate\" means nothing until it says accurate on which cases, judged by whom, and measured how often.",
+      "bullets": []
+    },
+    {
+      "heading": "SLI, SLO and SLA: three terms worth separating",
+      "text": "Google's Site Reliability Engineering book gives definitions that carry over well to AI systems. A service level indicator is a carefully defined measurement of some aspect of the service. A service level objective is a target value for that measurement. A service level agreement is a contract that attaches consequences to meeting or missing the objectives.\n\nThe book offers a simple test for telling the last two apart: ask what happens if the target is missed. If nothing explicit happens, you have an objective, not an agreement. Many documents called an SLA in AI proposals are objectives.",
+      "bullets": []
+    },
+    {
+      "heading": "What a vendor can reasonably commit to",
+      "text": "Each of these is an indicator that both parties can measure, which is the condition for putting it in a contract.",
+      "bullets": [
+        "Quality on an agreed eval set: a fixed collection of real cases with known good answers, approved by you, with a pass threshold. The vendor runs it before every release and reports the score.",
+        "Quality in production: a sample of live conversations reviewed on a schedule, by a person or by a checked automated grader, with the result reported to you.",
+        "Availability of the components the vendor operates, with the model provider named as a dependency and a stated fallback if that provider is down.",
+        "Response time, expressed as a percentile and not as an average.",
+        "Handoff: cases the system is unsure about reach a person, and that route is tested.",
+        "Incident response: how quickly the vendor acknowledges and fixes a problem at each severity level, including a wrong answer that reached a customer.",
+        "Model changes: notice before a model version is swapped, and a rerun of the eval set before the swap goes live."
+      ]
+    },
+    {
+      "heading": "What to leave out",
+      "text": "Some clauses look protective and make the system worse.",
+      "bullets": [
+        "A 100% target for anything. The SRE book argues that perfect reliability is both unrealistic and undesirable, because it pushes a team towards slow and overly cautious designs. For an AI agent the result is a system that refuses or escalates almost everything.",
+        "An accuracy figure with no dataset, no grader and no schedule.",
+        "Penalties for events the vendor does not control, such as an outage at the model provider. Require a fallback design instead, and check what the provider's own terms commit to.",
+        "A threshold copied from a demo. The SRE book warns against choosing targets from current performance alone."
+      ]
+    },
+    {
+      "heading": "How to set the numbers",
+      "text": "Measure first. During the pilot, run the eval set and record the score, the response times and the share of cases that go to a person. Where you can, score your current manual process on the same cases, so the target is set against what people achieve today and not against perfection.\n\nWe would run the targets as objectives with monthly reporting for the first few months of live use, and turn them into an agreement with consequences once there is enough production data to know what normal looks like. The SRE book also suggests keeping the internal target tighter than the published one, which leaves room to fix a drift before it becomes a breach.\n\nWhat we would not recommend is signing an accuracy SLA before a baseline exists. Either the vendor has padded the price to cover the risk, or the number was never going to be measured.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What accuracy target is reasonable for an AI agent?",
+      "answer": "There is no general figure. Set it per task, from the cost of a wrong answer and from how your current process scores on the same test cases. A higher-stakes action needs a higher threshold or a human approval step."
+    },
+    {
+      "question": "Who should own the eval set?",
+      "answer": "You should approve it, because it defines what correct means for your business. The vendor can build and maintain it, but changes to the cases or the pass threshold should need your sign-off, and the set should grow as new failure cases appear."
+    },
+    {
+      "question": "Should an AI SLA include financial penalties?",
+      "answer": "It can, once the indicators have been measured in production for a while. Service credits tied to availability and fix times are easier to agree than penalties tied to answer quality. For quality, a right to require a fix within a set time is often more useful than money."
+    }
+  ],
+  "related": [
+    "llmops",
+    "ai-agents",
+    "ai-consulting"
+  ],
+  "sources": [
+    {
+      "title": "Google Site Reliability Engineering: Chapter 4, Service Level Objectives",
+      "url": "https://sre.google/sre-book/service-level-objectives/"
+    }
+  ]
+}

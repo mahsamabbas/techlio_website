@@ -1,0 +1,95 @@
+{
+  "slug": "n8n-licence-can-you-use-n8n-for-client-work-or-inside-your-saas",
+  "title": "n8n licence: can you use n8n for client work or inside your own SaaS product?",
+  "metaTitle": "n8n Licence: Client Work and SaaS Use Explained",
+  "description": "What n8n's Sustainable Use License allows for agencies, consultants and SaaS teams, where a commercial agreement is needed, and the test n8n applies to decide.",
+  "category": "Explainer",
+  "date": "2027-01-01",
+  "updated": "2027-01-01",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Yes for most client work, no for reselling n8n itself. n8n's Sustainable Use License lets you run self-hosted n8n for your own business, and lets consultants charge for building and maintaining workflows. It does not let you offer a product or hosted service in which your customers build or edit their own workflows on n8n. That needs a commercial agreement with n8n. The test n8n applies is who controls the workflow logic.",
+  "sections": [
+    {
+      "heading": "n8n is source-available, not open source",
+      "text": "n8n's documentation says most of its code is released under the Sustainable Use License, and files with .ee. in their names fall under the n8n Enterprise License. n8n calls this model fair-code: the source is public, but commercial use is restricted. It does not describe itself as open source, because the Open Source Initiative does not accept licences that limit how software is used.\n\nPublic source code does not mean unrestricted use. Everything below is about self-hosted n8n. n8n's licence FAQ says n8n Cloud is a paid subscription with its own terms.\n\nThis is an engineering summary of n8n's published pages, not legal advice. Read the licence text before you build a business on it.",
+      "bullets": []
+    },
+    {
+      "heading": "What the licence allows",
+      "text": "According to n8n's licence page and FAQ, these uses need no separate agreement:",
+      "bullets": [
+        "Running n8n to operate your own business, and personal or non-commercial use.",
+        "Offering consulting or support services, including building n8n workflows for clients, and charging for setup, maintenance and training.",
+        "Building and running automations for clients on your own instance, provided the clients cannot create or edit workflows there.",
+        "Using n8n behind the scenes in your product, where your users trigger automations that you built.",
+        "Letting those users connect their own accounts to automations you built."
+      ]
+    },
+    {
+      "heading": "What it does not allow",
+      "text": "The same pages list the uses that need a commercial agreement, or are not permitted at all:",
+      "bullets": [
+        "Hosting n8n as a service in which clients build their own workflows.",
+        "Letting external users build or configure workflows through your product. The FAQ says this holds whether they do it through a custom interface, the API, MCP or an AI agent acting for them.",
+        "White-labelling: removing n8n's branding and offering it as your own tool.",
+        "Forking the code to launch your own automation product.",
+        "Using enterprise features that need a licence key without an Enterprise licence.",
+        "Removing or hiding licence and copyright notices."
+      ]
+    },
+    {
+      "heading": "The test: who controls the workflow logic",
+      "text": "The FAQ frames the deciding question as who controls the workflow logic, not whose credentials are used. If your team writes and changes the workflows and your customers only receive the results, you are using n8n internally. If your customers can design or alter the logic, you are selling n8n.\n\nFor a SaaS team this splits two architectures that look alike from outside. n8n as a backend engine, where only your backend talks to it and users never configure anything, is allowed. An automation builder inside your product, where customers assemble their own flows, is not, even if they never see the n8n interface. n8n sells a separate product for that case, n8n Embed, which its product page describes as a white-label way to let your users create workflows inside your software. That page does not publish a price, so ask n8n.",
+      "bullets": []
+    },
+    {
+      "heading": "What this means for agency and client work",
+      "text": "Most client projects fit one of three set-ups.",
+      "bullets": [
+        "The client has its own self-hosted instance or its own n8n Cloud account, and the agency builds on it. This is the simplest case, and the client keeps the account and the workflows if the relationship ends.",
+        "The agency runs its own instance and the clients receive only the outputs. The FAQ allows this and sets no limit on the number of clients.",
+        "The client wants to log in to the agency's instance and edit workflows. This is where the line is. Move that client to its own instance or to n8n Cloud.",
+        "If you manage n8n across many client environments, the FAQ asks you to contact n8n. It mentions a partner programme that was still in development when we read it."
+      ]
+    },
+    {
+      "heading": "What we would not recommend",
+      "text": "We would not build a product whose main feature is customer-built automation on the free self-hosted edition and hope nobody asks. We would also not settle a licensing question from forum threads or from an article like this one. The FAQ itself describes some architectures as grey areas and tells readers to confirm with license@n8n.io before launch. Send n8n a one-page description of who can do what in your system, and keep the written answer with your contracts.",
+      "bullets": []
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is n8n free for commercial use?",
+      "answer": "Self-hosted n8n is free to run for your own business, and consultants can charge for building workflows. It is not free to resell. Offering n8n itself to customers, so that they build workflows on it, needs a commercial agreement with n8n."
+    },
+    {
+      "question": "Can my customers connect their own accounts to workflows in my product?",
+      "answer": "n8n's FAQ says yes, provided they cannot build or change the workflows. What counts is who controls the logic, not whose credentials the workflow uses."
+    },
+    {
+      "question": "Does the Sustainable Use License apply to n8n Cloud?",
+      "answer": "No. The FAQ covers self-hosted n8n and says n8n Cloud is a paid subscription with its own terms. Check those terms separately if you run client work on a Cloud account."
+    }
+  ],
+  "related": [
+    "n8n-ai-automation",
+    "ai-workflow-automation",
+    "product-development"
+  ],
+  "sources": [
+    {
+      "title": "n8n Docs: n8n Community License",
+      "url": "https://docs.n8n.io/n8n-community-license/community-license"
+    },
+    {
+      "title": "n8n Docs: License FAQ",
+      "url": "https://docs.n8n.io/n8n-community-license/community-license/license-faq"
+    },
+    {
+      "title": "n8n: Embed",
+      "url": "https://n8n.io/embed"
+    }
+  ]
+}
