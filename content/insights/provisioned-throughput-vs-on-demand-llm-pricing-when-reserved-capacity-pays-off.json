@@ -1,0 +1,86 @@
+{
+  "slug": "provisioned-throughput-vs-on-demand-llm-pricing-when-reserved-capacity-pays-off",
+  "title": "Provisioned throughput vs on-demand LLM pricing: when does reserved capacity pay off?",
+  "metaTitle": "Provisioned Throughput vs On-Demand LLM Pricing",
+  "description": "How reserved LLM capacity on Amazon Bedrock, Azure and the Claude API differs from paying per token, and the traffic pattern that has to exist before a commitment is worth signing.",
+  "category": "Comparison",
+  "date": "2027-01-02",
+  "updated": "2027-01-02",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Reserved capacity pays off when your traffic is steady, high and measured, and when slow or rejected requests cost you more than idle capacity does. On-demand, per-token pricing is the right default for anything new, small or spiky. Most products should run on demand until they have a few months of real usage data, then reserve only the steady base of that load.",
+  "sections": [
+    {
+      "heading": "What you are actually buying",
+      "text": "On demand, you pay for each token and share the provider's capacity with every other customer. Microsoft's documentation says plainly that standard deployments share capacity, so throughput can vary with demand. Anthropic describes its standard tier as best-effort availability.\n\nProvisioned throughput turns that around. You rent a fixed amount of model capacity for a period and pay for it whether you use it or not. What you get in return is predictable throughput and steadier response times. Whether it is also cheaper depends on how full you keep it.",
+      "bullets": []
+    },
+    {
+      "heading": "How the main providers package it",
+      "text": "The idea is the same everywhere, but the terms differ, and they change. Read the current documentation and pricing page before you plan around any of this.",
+      "bullets": [
+        "Amazon Bedrock sells Provisioned Throughput in model units. Each unit gives a set number of input and output tokens per minute for one model. It is billed hourly until you delete it, with no commitment, a one-month term or a six-month term. Longer terms have a lower hourly price, and a committed term cannot be deleted before it ends. A customised model on Bedrock can only be used through Provisioned Throughput.",
+        "Azure sells provisioned throughput units (PTUs), billed per unit per hour regardless of tokens consumed. A one-month or one-year reservation lowers the rate. Microsoft notes that a reservation is a billing discount and does not guarantee capacity, so it tells you to create the deployment first and buy the reservation second.",
+        "Anthropic's Priority Tier was a commitment of input and output tokens per minute on a specific model version for 1, 3, 6 or 12 months, with a 99.5 percent uptime target. Its documentation now marks the tier as legacy: existing commitments run to their end date, new ones are not sold, and customers who need guaranteed capacity are told to contact sales."
+      ]
+    },
+    {
+      "heading": "When reserved capacity pays off",
+      "text": "Microsoft's guidance lists the workloads that fit: predictable traffic, latency-sensitive use, production-scale volume and interactive products such as chat and agents. We would put it as three conditions that all have to hold.",
+      "bullets": [
+        "You can measure the load. You know requests per minute, average input tokens and average output tokens from production logs, not from a forecast.",
+        "The load is steady. Capacity you have reserved is paid for at 3am and at weekends.",
+        "Slowness has a cost. A support agent that answers late or a checkout step that gets a rate-limit error loses money. A nightly report that runs ten minutes longer does not."
+      ]
+    },
+    {
+      "heading": "When to stay on demand",
+      "text": "Stay on per-token pricing while you are still building, while volume is low, or while traffic is hard to predict.\n\nWe would not recommend a commitment for a product that has not launched. Your prompts, model choice and caching will all change in the first months. A six-month or one-year term on one model also ties you to that model while newer ones are released.\n\nWe would also not use reserved capacity as an autoscaler. Microsoft advises against scaling provisioned deployments up and down with traffic, because the capacity you release may not be there when you ask for it again.\n\nIf the real problem is cost on work that can wait, look at batch processing and prompt caching first.",
+      "bullets": []
+    },
+    {
+      "heading": "How to size a commitment",
+      "text": "Sizing starts from measured traffic. Azure's method is a fair model for any provider: take requests per minute, average prompt size and average response size, allow for the fact that output tokens use more capacity than input tokens, account for how much of the input is served from the prompt cache, and convert the result into units using the provider's per-model figures.",
+      "bullets": [
+        "Reserve the base, not the peak. Cover the load that is there all day and let the peaks overflow to on-demand capacity.",
+        "Plan the overflow path. On Azure a full provisioned deployment returns a 429 error unless you enable spillover, which sends the extra requests to a standard deployment. On Anthropic's Priority Tier, requests beyond the commitment fell back to the standard tier.",
+        "Test before you commit. Bedrock's no-commitment option and Azure's hourly billing exist for this. Run real traffic and check utilisation and response times.",
+        "Check that capacity exists. On Azure, quota is permission to deploy and is not the same as available capacity in a region.",
+        "Set a review date before the term ends, so renewal is a decision and not a default."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is provisioned throughput cheaper than paying per token?",
+      "answer": "Only if you keep it busy. You pay for the capacity every hour, so the cost per token falls as utilisation rises and climbs when the capacity sits idle. Work out your break-even from the vendor's current pricing page and your own measured traffic."
+    },
+    {
+      "question": "Does reserved capacity remove rate-limit errors?",
+      "answer": "It removes the ones caused by shared capacity, up to the amount you bought. Go over it and you are either rejected or sent to on-demand capacity, depending on the provider and how you configured the overflow."
+    },
+    {
+      "question": "Can we cancel a commitment early?",
+      "answer": "Usually not. On Amazon Bedrock a one-month or six-month Provisioned Throughput cannot be deleted until the term is over. Read the cancellation terms before you sign."
+    }
+  ],
+  "related": [
+    "llmops",
+    "cloud-devops",
+    "ai-architecture-sprint"
+  ],
+  "sources": [
+    {
+      "title": "Amazon Bedrock User Guide: Increase model invocation capacity with Provisioned Throughput",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+    },
+    {
+      "title": "Microsoft Learn: What is provisioned throughput? (Microsoft Foundry)",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/provisioned-throughput"
+    },
+    {
+      "title": "Claude Platform Docs: Service tiers",
+      "url": "https://platform.claude.com/docs/en/api/service-tiers"
+    }
+  ]
+}

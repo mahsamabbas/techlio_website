@@ -1,0 +1,88 @@
+{
+  "slug": "eu-ai-act-ai-literacy-what-article-4-requires-from-your-company",
+  "title": "AI literacy under the EU AI Act: what does Article 4 require from your company?",
+  "metaTitle": "EU AI Act Article 4: AI Literacy Requirements",
+  "description": "What the amended Article 4 of the EU AI Act asks providers and deployers to do about staff AI literacy, who it covers, what evidence to keep and who enforces it.",
+  "category": "Explainer",
+  "date": "2027-01-02",
+  "updated": "2027-01-02",
+  "author": "Mahsam Abbas",
+  "authorRole": "Founder, Techlio",
+  "answer": "Article 4 requires companies that provide or deploy AI systems to take measures that support AI literacy among their staff and others who use AI on their behalf. Since the 2026 Digital Omnibus amendment it does not require you to guarantee any particular level of knowledge, and it does not require a certificate or a set course. In practice you need role-appropriate guidance or training, and an internal record that it happened.",
+  "sections": [
+    {
+      "heading": "What Article 4 says now",
+      "text": "Article 4 was amended by the Digital Omnibus on AI, which the European Commission says entered into force in mid-July 2026.\n\nThe amended text says providers and deployers must \"take measures to support the development of AI literacy\" of their staff and of other people who operate or use AI systems on their behalf. The Commission's AI Act Service Desk adds that this does not oblige a company to guarantee a specific level of AI literacy in any individual.\n\nTwo further paragraphs put duties on the authorities, not on you. The Commission and Member States are to support companies, small and mid-size ones in particular, and the Commission is to publish practical examples of compliance. The AI Board is to adopt recommendations on promoting AI literacy.",
+      "bullets": []
+    },
+    {
+      "heading": "Who is covered",
+      "text": "The duty falls on providers, who build AI systems or put them on the market, and on deployers, who use them in their own business.\n\nThe Commission's question-and-answer page reads the people in scope widely.",
+      "bullets": [
+        "Staff means anyone in the organisation who deals directly with an AI system.",
+        "Other persons are people who are not employees but act under the organisation's remit, such as contractors and service providers. The Commission says clients can be relevant too, depending on the risk."
+      ]
+    },
+    {
+      "heading": "What counts as taking measures",
+      "text": "There is no single required format. The Commission says there is no one-size-fits-all approach and no single competence framework. It does set out what a programme should cover at a minimum.",
+      "bullets": [
+        "A general understanding of AI in the organisation: what it is, how it works, which AI systems are in use, and their opportunities and risks.",
+        "The organisation's role under the Act: provider or deployer.",
+        "The risks of the specific systems provided or deployed, and what staff need to know to reduce them.",
+        "Measures matched to each group's existing knowledge and experience, and to the context and sector in which the system is used."
+      ]
+    },
+    {
+      "heading": "What is not enough, and what is not required",
+      "text": "Handing staff the vendor's instructions for use and asking them to read them is usually not enough. The Commission says that approach might be ineffective.\n\nOn the other side, the Commission's guidance does not require a certificate, an external course or a test of each employee's knowledge. An internal record of the training or other initiatives you ran is what it describes.\n\nOne caution for high-risk systems. Deployers of high-risk AI systems have a separate duty to make sure the people assigned to human oversight are trained for it. The lighter wording of Article 4 does not remove that.",
+      "bullets": []
+    },
+    {
+      "heading": "Who enforces it, and from when",
+      "text": "Article 4 has applied since 2 February 2025. According to the Commission, supervision and enforcement apply from 2 August 2026, so that date has passed.\n\nEnforcement sits with national market surveillance authorities, not with the AI Office. Penalties come from national law and must be proportionate, taking into account factors such as gravity, intent and negligence. The Commission also notes that a person who is harmed may bring a claim under national law.",
+      "bullets": []
+    },
+    {
+      "heading": "A proportionate way to comply",
+      "text": "For a small or mid-size company this does not need to be a large programme. This is the order we would suggest. It is engineering practice, not legal advice, and your counsel should confirm how it applies to you.",
+      "bullets": [
+        "List the AI systems in use, including the ones staff adopted themselves, and note for each whether you are the provider or the deployer.",
+        "Group people by what they do with AI: general users, people who act on AI output in decisions about customers or employees, and people who build or configure the systems.",
+        "Give each group guidance that fits: what the tool is for, what data must not go into it, how it fails, and when to check its output or pass a case to a person.",
+        "Include contractors who use your systems.",
+        "Keep a dated record of what was delivered and to whom, and repeat it when a new system is introduced or a role changes.",
+        "We would not buy a generic AI awareness course and stop there. It does not cover your systems or your risks, which is the part the Commission's guidance asks for."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do employees need an AI literacy certificate?",
+      "answer": "No. The Commission says no certificate is needed. Organisations can keep an internal record of training or other initiatives instead."
+    },
+    {
+      "question": "Does Article 4 apply if we only use tools such as a chat assistant?",
+      "answer": "If your business uses an AI system under its own authority, you are a deployer and the article applies to you. The measures can be light for low-risk use, because the Commission ties them to context and risk."
+    },
+    {
+      "question": "Did the Digital Omnibus remove the AI literacy obligation?",
+      "answer": "No. The Commission's guidance says the amendment keeps the obligation on providers and deployers. What changed is that it no longer points to a specific or sufficient level of literacy, and the Commission and Member States took on duties to support companies."
+    }
+  ],
+  "related": [
+    "cybersecurity",
+    "ai-consulting",
+    "ai-readiness-assessment"
+  ],
+  "sources": [
+    {
+      "title": "European Commission, AI Act Service Desk: Article 4, AI literacy",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4"
+    },
+    {
+      "title": "European Commission: AI Literacy, Questions and Answers",
+      "url": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers"
+    }
+  ]
+}
